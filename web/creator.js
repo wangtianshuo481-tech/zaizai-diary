@@ -6,6 +6,9 @@
 // 独立成轨，收入全归平台逐笔入账（kind='promo'、creatorCents=0）。
 const P = ZaizaiPlatform
 const { store, t, esc, join, price, day } = P
+// 金额口径：流水/分成是钱数，0 也须显示 ¥0.00，不许用 price() 的「免费」
+// （那是给领养价 0 元用的）。眼审实证：三项总额曾全显示「免费」。
+const money = cents => '¥' + ((Number(cents) || 0) / 100).toFixed(2)
 const PROMO_YUAN_PER_DAY = 10
 let settleNote = ''
 
@@ -54,9 +57,9 @@ function render() {
     <small>${esc(t('creator_kicker'))}</small>
     <h1>${esc(t('creator_title'))}</h1>
     <div class="pf-totals">
-      <div><small>${esc(t('c_total_gross'))}</small><b>${price(center.total.gross)}</b></div>
-      <div><small>${esc(t('c_total_creator'))}</small><b>${price(center.total.creator)}</b></div>
-      <div><small>${esc(t('c_total_platform'))}</small><b>${price(center.total.platform)}</b></div>
+      <div><small>${esc(t('c_total_gross'))}</small><b>${money(center.total.gross)}</b></div>
+      <div><small>${esc(t('c_total_creator'))}</small><b>${money(center.total.creator)}</b></div>
+      <div><small>${esc(t('c_total_platform'))}</small><b>${money(center.total.platform)}</b></div>
     </div>
   </section>
   <h2>${esc(t('c_my_works'))}</h2>
@@ -75,7 +78,7 @@ function render() {
       return `<li>${esc(day(e.at))} · ${esc(t('c_ledger_line', {
         kind: e.kind === 'promo' ? t('c_ledger_kind_promo') : t('c_ledger_kind_adopt'),
         work: w ? w.title : e.workId,
-        gross: price(e.grossCents), creator: price(e.creatorCents), platform: price(e.platformCents)
+        gross: money(e.grossCents), creator: money(e.creatorCents), platform: money(e.platformCents)
       }))} · ${esc(e.orderNo || '')}</li>`
     })}</ul>` : `<p>${esc(t('c_ledger_empty'))}</p>`}
   </section>

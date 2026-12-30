@@ -1,6 +1,8 @@
 /* 平台页共享样式（榜单/作品/投稿/创作者中心）：只用 style.css 既有色板
    变量与圆角，不另起一套视觉。浅色底、深色字、高对比。 */
-.pf-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+/* style.css 的 nav{} 是主 SPA 的底部固定导航，会把平台页页头导航劫持到
+   屏幕底部并遮挡内容；平台页在此夺回：导航回到页头流内。 */
+.pf-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:static;transform:none;width:auto;background:none;box-shadow:none;padding:0;border-radius:0;z-index:auto}
 .pf-nav a.btn.active{background:var(--pink);color:var(--color-text-inverse)}
 .pf-head-extra{display:flex;gap:6px;align-items:center;margin-left:auto}
 section{background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:16px var(--space-5);margin:0 0 14px}
