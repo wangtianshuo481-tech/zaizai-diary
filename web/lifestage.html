@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日子过久了的样子 · 崽崽 Diary</title>
+<link rel="stylesheet" href="lifestage.css">
+</head>
+<body>
+<main class="lifestage-page">
+<div id="lifestage-boot" role="status" style="padding:32px 20px;text-align:center;color:#444"><p style="font-size:17px;margin:0 0 8px">正在打开日子过久了的样子…</p></div>
+<p class="lifestage-kicker">崽崽 Diary · 生命阶段</p>
+<h1>日子过久了，它在家里的样子慢慢变了</h1>
+<p>它不会变大，也不会变厉害。变的只是日子感：从客气到熟络，从熟络到不用多说。到了哪一段，由你们一起过的日子和一起经历过的事说了算，谁也买不到、催不了。</p>
+<div id="lifestage-pets" class="lifestage-pets"></div>
+<section class="lifestage-face" id="face-stage" data-face="stage"></section>
+<section class="lifestage-face" id="face-actions" data-face="actions"></section>
+<section class="lifestage-face" id="face-line" data-face="line"></section>
+<section class="lifestage-face" id="face-habit" data-face="habit"></section>
+<section class="lifestage-face" id="face-shared" data-face="shared"></section>
+<section class="lifestage-face" id="face-floor" data-face="floor"></section>
+<p class="lifestage-note">这里只数真实发生过的事：一起过的日子、它带回来的宝物、游历归来的见闻、和好友结伴的经历。没发生过的事，一件也不添。</p>
+</main>
+<noscript>请启用 JavaScript</noscript>
+<script src="../shared/profiles.js"></script>
+<script src="../shared/pet.js"></script>
+<script src="../shared/memory.js"></script>
+<script src="../shared/life_stage.js"></script>
+<script src="../shared/life_stage_wire.js"></script>
+<script src="lifestage.js"></script>
+<script>
+setTimeout(function () {
+  var boot = document.getElementById('lifestage-boot')
+  if (!boot) return
+  boot.innerHTML = '<p style="font-size:17px;margin:0 0 8px">页面加载失败了</p>' +
+    '<p style="margin:0 0 14px">需要的页面文件没能加载进来，可能是网络不稳定。数据都还在，请重新加载试试。</p>' +
+    '<button type="button" onclick="location.reload()" style="background:#1a1a1a;color:#fff;border:0;border-radius:6px;padding:9px 22px;font-size:15px;cursor:pointer">重新加载</button>'
+}, 1000)
+</script>
+</body>
+</html>

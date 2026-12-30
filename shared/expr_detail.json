@@ -1,0 +1,4263 @@
+{
+ "version": "1.0",
+ "generatedAt": "2026-12-28",
+ "note": "全员表情细节波统一注册表: 18 只 x 28 种 (目录口径)。2026-12-29 表情语义对齐微信聊天波: expressions 已按聊天使用频率重排 (chatRank), name 对齐微信/QQ 面板名与大众叫法, align=keep 保留 / rename 改名对齐 / sub 降级 (usage=status 退出聊天专辑主位, 留状态卡用); 对齐表正本 docs/shots_expr_align/DONE.md。 2026-12-29 表情补缺波: +10 条大众高频 (捂脸/发呆/偷笑/抱拳/鼓掌/大哭/翻白眼/加油/吃瓜/叹气), 共 38 种 x 18 只 = 798 格。 2026-12-30 修复波三：expr_slump 补画批次——11 物种新出图进 detail 格（source=fix3_slump_batch），蓬蓬注册库存渲染件；expressions 口径仍 38（slump 为渲染表既有高频 id，不进 38 目录）。",
+ "expressions": [
+  {
+   "id": "expr_facepalm",
+   "name": "捂脸",
+   "kind": "face",
+   "align": "fill",
+   "usage": "chat",
+   "ref": "微信/QQ[捂脸]",
+   "chatRank": 1
+  },
+  {
+   "id": "expr_agree",
+   "name": "好的",
+   "kind": "pose",
+   "chatRank": 2,
+   "align": "rename",
+   "ref": "微信[好的]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_joy",
+   "name": "呲牙",
+   "kind": "face",
+   "chatRank": 3,
+   "align": "rename",
+   "ref": "微信/QQ[呲牙]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_greeting",
+   "name": "打招呼",
+   "kind": "pose",
+   "chatRank": 4,
+   "align": "keep",
+   "ref": "日常招呼语",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_thanks",
+   "name": "合十",
+   "kind": "pose",
+   "chatRank": 5,
+   "align": "rename",
+   "ref": "微信[合十]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_happy",
+   "name": "笑脸",
+   "kind": "face",
+   "chatRank": 6,
+   "align": "rename",
+   "ref": "微信[笑脸]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_snicker",
+   "name": "偷笑",
+   "kind": "face",
+   "align": "fill",
+   "usage": "chat",
+   "ref": "微信/QQ[偷笑]",
+   "chatRank": 7
+  },
+  {
+   "id": "expr_dazed",
+   "name": "发呆",
+   "kind": "face",
+   "align": "fill",
+   "usage": "chat",
+   "ref": "微信/QQ[发呆]",
+   "chatRank": 8
+  },
+  {
+   "id": "expr_sad",
+   "name": "流泪",
+   "kind": "face",
+   "chatRank": 9,
+   "align": "rename",
+   "ref": "微信/QQ[流泪]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_comfort_give",
+   "name": "拥抱",
+   "kind": "pose",
+   "chatRank": 10,
+   "align": "rename",
+   "ref": "微信[拥抱]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_confused",
+   "name": "疑问",
+   "kind": "pose",
+   "chatRank": 11,
+   "align": "rename",
+   "ref": "微信/QQ[疑问]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_wronged",
+   "name": "委屈",
+   "kind": "face",
+   "chatRank": 12,
+   "align": "keep",
+   "ref": "微信/QQ[委屈]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_embarrassed",
+   "name": "尴尬",
+   "kind": "pose",
+   "chatRank": 13,
+   "align": "rename",
+   "ref": "微信/QQ[尴尬]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_annoyed",
+   "name": "无语",
+   "kind": "face",
+   "chatRank": 14,
+   "align": "rename",
+   "ref": "微信[无语]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_eyeroll",
+   "name": "翻白眼",
+   "kind": "face",
+   "align": "fill",
+   "usage": "chat",
+   "ref": "微信/QQ[白眼/翻白眼]",
+   "chatRank": 15
+  },
+  {
+   "id": "expr_shy_love",
+   "name": "色",
+   "kind": "face",
+   "chatRank": 16,
+   "align": "rename",
+   "ref": "微信/QQ[色]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_dismissive",
+   "name": "敷衍",
+   "kind": "pose",
+   "chatRank": 17,
+   "align": "rename",
+   "ref": "聊天日常语(嗯嗯/敷衍)",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_comfort_seek",
+   "name": "可怜",
+   "kind": "pose",
+   "chatRank": 18,
+   "align": "rename",
+   "ref": "微信/QQ[可怜]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_kiss",
+   "name": "飞吻",
+   "kind": "face",
+   "chatRank": 19,
+   "align": "keep",
+   "ref": "微信/QQ[飞吻]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_applause",
+   "name": "鼓掌",
+   "kind": "pose",
+   "align": "fill",
+   "usage": "chat",
+   "ref": "微信/QQ[鼓掌]",
+   "chatRank": 20
+  },
+  {
+   "id": "expr_fist_salute",
+   "name": "抱拳",
+   "kind": "pose",
+   "align": "fill",
+   "usage": "chat",
+   "ref": "微信/QQ[抱拳]",
+   "chatRank": 21
+  },
+  {
+   "id": "expr_celebrate",
+   "name": "庆祝",
+   "kind": "pose",
+   "chatRank": 22,
+   "align": "keep",
+   "ref": "微信[庆祝]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_proud",
+   "name": "得意",
+   "kind": "pose",
+   "chatRank": 23,
+   "align": "keep",
+   "ref": "微信/QQ[得意]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_surprised",
+   "name": "惊讶",
+   "kind": "face",
+   "chatRank": 24,
+   "align": "keep",
+   "ref": "微信/QQ[惊讶]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_wail",
+   "name": "大哭",
+   "kind": "face",
+   "align": "fill",
+   "usage": "chat",
+   "ref": "QQ[大哭]",
+   "chatRank": 25
+  },
+  {
+   "id": "expr_cheer_on",
+   "name": "加油",
+   "kind": "pose",
+   "align": "fill",
+   "usage": "chat",
+   "ref": "微信[加油]",
+   "chatRank": 26
+  },
+  {
+   "id": "expr_goodnight",
+   "name": "晚安",
+   "kind": "pose",
+   "chatRank": 27,
+   "align": "keep",
+   "ref": "日常收尾语",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_angry",
+   "name": "发怒",
+   "kind": "face",
+   "chatRank": 28,
+   "align": "rename",
+   "ref": "微信/QQ[发怒]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_tired",
+   "name": "累了",
+   "kind": "face",
+   "chatRank": 29,
+   "align": "keep",
+   "ref": "日常语",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_sigh",
+   "name": "叹气",
+   "kind": "face",
+   "align": "fill",
+   "usage": "chat",
+   "ref": "QQ[叹气]",
+   "chatRank": 30
+  },
+  {
+   "id": "expr_yawn",
+   "name": "哈欠",
+   "kind": "face",
+   "chatRank": 31,
+   "align": "rename",
+   "ref": "微信/QQ[哈欠]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_lieflat",
+   "name": "躺平",
+   "kind": "pose",
+   "chatRank": 32,
+   "align": "keep",
+   "ref": "大众流行语",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_star_eyes",
+   "name": "星星眼",
+   "kind": "face",
+   "chatRank": 33,
+   "align": "keep",
+   "ref": "大众网络语",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_spectate",
+   "name": "吃瓜",
+   "kind": "pose",
+   "align": "fill",
+   "usage": "chat",
+   "ref": "大众网络语(吃瓜群众)",
+   "chatRank": 34
+  },
+  {
+   "id": "expr_refuse",
+   "name": "拒绝",
+   "kind": "pose",
+   "chatRank": 35,
+   "align": "keep",
+   "ref": "日常语",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_dizzy",
+   "name": "晕",
+   "kind": "face",
+   "chatRank": 36,
+   "align": "rename",
+   "ref": "微信/QQ[晕]",
+   "usage": "chat"
+  },
+  {
+   "id": "expr_thinking",
+   "name": "思考中",
+   "kind": "face",
+   "chatRank": 37,
+   "align": "sub",
+   "ref": "≈微信[Emm], 与疑问语义重复",
+   "usage": "status"
+  },
+  {
+   "id": "expr_busywait",
+   "name": "忙碌中",
+   "kind": "pose",
+   "chatRank": 38,
+   "align": "sub",
+   "ref": "状态语(非聊天面板名)",
+   "usage": "status"
+  }
+ ],
+ "characters": {
+  "cat": {
+   "name": "呆毛尖尾猫",
+   "kind": "species",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_species/cat_expr_happy.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_happy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_species/cat_expr_joy.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_joy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_species/cat_expr_shy_love.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_shy_love.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_species/cat_expr_star_eyes.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_star_eyes.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_species/cat_expr_tired.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_tired.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_species/cat_expr_yawn.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_yawn.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_species/cat_expr_annoyed.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_annoyed.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_species/cat_expr_angry.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_angry.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_species/cat_expr_sad.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_sad.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_species/cat_expr_wronged.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_wronged.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_species/cat_expr_surprised.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_surprised.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_species/cat_expr_dizzy.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_dizzy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_species/cat_expr_thinking.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_thinking.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_species/cat_expr_kiss.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_kiss.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_greeting": {
+     "main": "assets/cat/expr/greeting/vertex.png",
+     "gif": "assets/cat/expr/greeting/anim.gif",
+     "fxDir": "assets/cat/expr/greeting/fx",
+     "source": "existing_species"
+    },
+    "expr_agree": {
+     "main": "assets/cat/expr/agree/vertex.png",
+     "gif": "assets/cat/expr/agree/anim.gif",
+     "fxDir": "assets/cat/expr/agree/fx",
+     "source": "existing_species"
+    },
+    "expr_thanks": {
+     "main": "assets/cat/expr/thanks/vertex.png",
+     "gif": "assets/cat/expr/thanks/anim.gif",
+     "fxDir": "assets/cat/expr/thanks/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_give": {
+     "main": "assets/cat/expr/comfort_give/vertex.png",
+     "gif": "assets/cat/expr/comfort_give/anim.gif",
+     "fxDir": "assets/cat/expr/comfort_give/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/cat/expr/comfort_seek/vertex.png",
+     "gif": "assets/cat/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/cat/expr/comfort_seek/fx",
+     "source": "existing_species"
+    },
+    "expr_proud": {
+     "main": "assets/cat/expr/proud/vertex.png",
+     "gif": "assets/cat/expr/proud/anim.gif",
+     "fxDir": "assets/cat/expr/proud/fx",
+     "source": "existing_species"
+    },
+    "expr_celebrate": {
+     "main": "assets/cat/expr/celebrate/vertex.png",
+     "gif": "assets/cat/expr/celebrate/anim.gif",
+     "fxDir": "assets/cat/expr/celebrate/fx",
+     "source": "existing_species"
+    },
+    "expr_embarrassed": {
+     "main": "assets/cat/expr/embarrassed/vertex.png",
+     "gif": "assets/cat/expr/embarrassed/anim.gif",
+     "fxDir": "assets/cat/expr/embarrassed/fx",
+     "source": "existing_species"
+    },
+    "expr_goodnight": {
+     "main": "assets/cat/expr/goodnight/vertex.png",
+     "gif": "assets/cat/expr/goodnight/anim.gif",
+     "fxDir": "assets/cat/expr/goodnight/fx",
+     "source": "existing_species"
+    },
+    "expr_lieflat": {
+     "main": "assets/cat/expr/lieflat/vertex.png",
+     "gif": "assets/cat/expr/lieflat/anim.gif",
+     "fxDir": "assets/cat/expr/lieflat/fx",
+     "source": "existing_species"
+    },
+    "expr_confused": {
+     "main": "assets/cat/expr/confused/vertex.png",
+     "gif": "assets/cat/expr/confused/anim.gif",
+     "fxDir": "assets/cat/expr/confused/fx",
+     "source": "existing_species"
+    },
+    "expr_dismissive": {
+     "main": "assets/cat/expr/dismissive/vertex.png",
+     "gif": "assets/cat/expr/dismissive/anim.gif",
+     "fxDir": "assets/cat/expr/dismissive/fx",
+     "source": "existing_species"
+    },
+    "expr_refuse": {
+     "main": "assets/cat/expr/refuse/vertex.png",
+     "gif": "assets/cat/expr/refuse/anim.gif",
+     "fxDir": "assets/cat/expr/refuse/fx",
+     "source": "existing_species"
+    },
+    "expr_busywait": {
+     "main": "assets/cat/expr/busywait/vertex.png",
+     "gif": "assets/cat/expr/busywait/anim.gif",
+     "fxDir": "assets/cat/expr/busywait/fx",
+     "source": "existing_species"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_species/cat_expr_facepalm.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_species/cat_expr_dazed.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_species/cat_expr_snicker.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_species/cat_expr_wail.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_species/cat_expr_eyeroll.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_species/cat_expr_sigh.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/cat/expr/applause/vertex.png",
+     "gif": "assets/cat/expr/applause/anim.gif",
+     "fxDir": "assets/cat/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/cat/expr/fist_salute/vertex.png",
+     "gif": "assets/cat/expr/fist_salute/anim.gif",
+     "fxDir": "assets/cat/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/cat/expr/cheer_on/vertex.png",
+     "gif": "assets/cat/expr/cheer_on/anim.gif",
+     "fxDir": "assets/cat/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/cat/expr/spectate/vertex.png",
+     "gif": "assets/cat/expr/spectate/anim.gif",
+     "fxDir": "assets/cat/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_slump": {
+     "main": "assets/expr_faces_species/cat_expr_slump.png",
+     "alpha": "assets/expr_faces_species_alpha/cat_expr_slump.png",
+     "source": "fix3_slump_batch"
+    }
+   }
+  },
+  "dog": {
+   "name": "垂耳眉点狗",
+   "kind": "species",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_species/dog_expr_happy.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_happy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_species/dog_expr_joy.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_joy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_species/dog_expr_shy_love.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_shy_love.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_species/dog_expr_star_eyes.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_star_eyes.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_species/dog_expr_tired.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_tired.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_species/dog_expr_yawn.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_yawn.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_species/dog_expr_annoyed.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_annoyed.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_species/dog_expr_angry.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_angry.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_species/dog_expr_sad.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_sad.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_species/dog_expr_wronged.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_wronged.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_species/dog_expr_surprised.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_surprised.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_species/dog_expr_dizzy.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_dizzy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_species/dog_expr_thinking.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_thinking.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_species/dog_expr_kiss.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_kiss.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_greeting": {
+     "main": "assets/dog/expr/greeting/vertex.png",
+     "gif": "assets/dog/expr/greeting/anim.gif",
+     "fxDir": "assets/dog/expr/greeting/fx",
+     "source": "existing_species"
+    },
+    "expr_agree": {
+     "main": "assets/dog/expr/agree/vertex.png",
+     "gif": "assets/dog/expr/agree/anim.gif",
+     "fxDir": "assets/dog/expr/agree/fx",
+     "source": "existing_species"
+    },
+    "expr_thanks": {
+     "main": "assets/dog/expr/thanks/vertex.png",
+     "gif": "assets/dog/expr/thanks/anim.gif",
+     "fxDir": "assets/dog/expr/thanks/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_give": {
+     "main": "assets/dog/expr/comfort_give/vertex.png",
+     "gif": "assets/dog/expr/comfort_give/anim.gif",
+     "fxDir": "assets/dog/expr/comfort_give/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/dog/expr/comfort_seek/vertex.png",
+     "gif": "assets/dog/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/dog/expr/comfort_seek/fx",
+     "source": "existing_species"
+    },
+    "expr_proud": {
+     "main": "assets/dog/expr/proud/vertex.png",
+     "gif": "assets/dog/expr/proud/anim.gif",
+     "fxDir": "assets/dog/expr/proud/fx",
+     "source": "existing_species"
+    },
+    "expr_celebrate": {
+     "main": "assets/dog/expr/celebrate/vertex.png",
+     "gif": "assets/dog/expr/celebrate/anim.gif",
+     "fxDir": "assets/dog/expr/celebrate/fx",
+     "source": "existing_species"
+    },
+    "expr_embarrassed": {
+     "main": "assets/dog/expr/embarrassed/vertex.png",
+     "gif": "assets/dog/expr/embarrassed/anim.gif",
+     "fxDir": "assets/dog/expr/embarrassed/fx",
+     "source": "existing_species"
+    },
+    "expr_goodnight": {
+     "main": "assets/dog/expr/goodnight/vertex.png",
+     "gif": "assets/dog/expr/goodnight/anim.gif",
+     "fxDir": "assets/dog/expr/goodnight/fx",
+     "source": "existing_species"
+    },
+    "expr_lieflat": {
+     "main": "assets/dog/expr/lieflat/vertex.png",
+     "gif": "assets/dog/expr/lieflat/anim.gif",
+     "fxDir": "assets/dog/expr/lieflat/fx",
+     "source": "existing_species"
+    },
+    "expr_confused": {
+     "main": "assets/dog/expr/confused/vertex.png",
+     "gif": "assets/dog/expr/confused/anim.gif",
+     "fxDir": "assets/dog/expr/confused/fx",
+     "source": "existing_species"
+    },
+    "expr_dismissive": {
+     "main": "assets/dog/expr/dismissive/vertex.png",
+     "gif": "assets/dog/expr/dismissive/anim.gif",
+     "fxDir": "assets/dog/expr/dismissive/fx",
+     "source": "existing_species"
+    },
+    "expr_refuse": {
+     "main": "assets/dog/expr/refuse/vertex.png",
+     "gif": "assets/dog/expr/refuse/anim.gif",
+     "fxDir": "assets/dog/expr/refuse/fx",
+     "source": "existing_species"
+    },
+    "expr_busywait": {
+     "main": "assets/dog/expr/busywait/vertex.png",
+     "gif": "assets/dog/expr/busywait/anim.gif",
+     "fxDir": "assets/dog/expr/busywait/fx",
+     "source": "existing_species"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_species/dog_expr_facepalm.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_species/dog_expr_dazed.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_species/dog_expr_snicker.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_species/dog_expr_wail.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_species/dog_expr_eyeroll.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_species/dog_expr_sigh.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/dog/expr/applause/vertex.png",
+     "gif": "assets/dog/expr/applause/anim.gif",
+     "fxDir": "assets/dog/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/dog/expr/fist_salute/vertex.png",
+     "gif": "assets/dog/expr/fist_salute/anim.gif",
+     "fxDir": "assets/dog/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/dog/expr/cheer_on/vertex.png",
+     "gif": "assets/dog/expr/cheer_on/anim.gif",
+     "fxDir": "assets/dog/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/dog/expr/spectate/vertex.png",
+     "gif": "assets/dog/expr/spectate/anim.gif",
+     "fxDir": "assets/dog/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_slump": {
+     "main": "assets/expr_faces_species/dog_expr_slump.png",
+     "alpha": "assets/expr_faces_species_alpha/dog_expr_slump.png",
+     "source": "fix3_slump_batch"
+    }
+   }
+  },
+  "spoon_rabbit": {
+   "name": "折耳兔",
+   "kind": "species",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_happy.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_happy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_joy.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_joy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_shy_love.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_shy_love.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_star_eyes.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_star_eyes.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_tired.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_tired.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_yawn.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_yawn.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_annoyed.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_annoyed.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_angry.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_angry.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_sad.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_sad.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_wronged.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_wronged.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_surprised.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_surprised.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_dizzy.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_dizzy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_thinking.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_thinking.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_kiss.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_kiss.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_greeting": {
+     "main": "assets/rabbit/expr/greeting/vertex.png",
+     "gif": "assets/rabbit/expr/greeting/anim.gif",
+     "fxDir": "assets/rabbit/expr/greeting/fx",
+     "source": "existing_species"
+    },
+    "expr_agree": {
+     "main": "assets/rabbit/expr/agree/vertex.png",
+     "gif": "assets/rabbit/expr/agree/anim.gif",
+     "fxDir": "assets/rabbit/expr/agree/fx",
+     "source": "existing_species"
+    },
+    "expr_thanks": {
+     "main": "assets/rabbit/expr/thanks/vertex.png",
+     "gif": "assets/rabbit/expr/thanks/anim.gif",
+     "fxDir": "assets/rabbit/expr/thanks/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_give": {
+     "main": "assets/rabbit/expr/comfort_give/vertex.png",
+     "gif": "assets/rabbit/expr/comfort_give/anim.gif",
+     "fxDir": "assets/rabbit/expr/comfort_give/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/rabbit/expr/comfort_seek/vertex.png",
+     "gif": "assets/rabbit/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/rabbit/expr/comfort_seek/fx",
+     "source": "existing_species"
+    },
+    "expr_proud": {
+     "main": "assets/rabbit/expr/proud/vertex.png",
+     "gif": "assets/rabbit/expr/proud/anim.gif",
+     "fxDir": "assets/rabbit/expr/proud/fx",
+     "source": "existing_species"
+    },
+    "expr_celebrate": {
+     "main": "assets/rabbit/expr/celebrate/vertex.png",
+     "gif": "assets/rabbit/expr/celebrate/anim.gif",
+     "fxDir": "assets/rabbit/expr/celebrate/fx",
+     "source": "existing_species"
+    },
+    "expr_embarrassed": {
+     "main": "assets/rabbit/expr/embarrassed/vertex.png",
+     "gif": "assets/rabbit/expr/embarrassed/anim.gif",
+     "fxDir": "assets/rabbit/expr/embarrassed/fx",
+     "source": "existing_species"
+    },
+    "expr_goodnight": {
+     "main": "assets/rabbit/expr/goodnight/vertex.png",
+     "gif": "assets/rabbit/expr/goodnight/anim.gif",
+     "fxDir": "assets/rabbit/expr/goodnight/fx",
+     "source": "existing_species"
+    },
+    "expr_lieflat": {
+     "main": "assets/rabbit/expr/lieflat/vertex.png",
+     "gif": "assets/rabbit/expr/lieflat/anim.gif",
+     "fxDir": "assets/rabbit/expr/lieflat/fx",
+     "source": "existing_species"
+    },
+    "expr_confused": {
+     "main": "assets/rabbit/expr/confused/vertex.png",
+     "gif": "assets/rabbit/expr/confused/anim.gif",
+     "fxDir": "assets/rabbit/expr/confused/fx",
+     "source": "existing_species"
+    },
+    "expr_dismissive": {
+     "main": "assets/rabbit/expr/dismissive/vertex.png",
+     "gif": "assets/rabbit/expr/dismissive/anim.gif",
+     "fxDir": "assets/rabbit/expr/dismissive/fx",
+     "source": "existing_species"
+    },
+    "expr_refuse": {
+     "main": "assets/rabbit/expr/refuse/vertex.png",
+     "gif": "assets/rabbit/expr/refuse/anim.gif",
+     "fxDir": "assets/rabbit/expr/refuse/fx",
+     "source": "existing_species"
+    },
+    "expr_busywait": {
+     "main": "assets/rabbit/expr/busywait/vertex.png",
+     "gif": "assets/rabbit/expr/busywait/anim.gif",
+     "fxDir": "assets/rabbit/expr/busywait/fx",
+     "source": "existing_species"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_facepalm.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_dazed.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_snicker.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_wail.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_eyeroll.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_sigh.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/rabbit/expr/applause/vertex.png",
+     "gif": "assets/rabbit/expr/applause/anim.gif",
+     "fxDir": "assets/rabbit/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/rabbit/expr/fist_salute/vertex.png",
+     "gif": "assets/rabbit/expr/fist_salute/anim.gif",
+     "fxDir": "assets/rabbit/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/rabbit/expr/cheer_on/vertex.png",
+     "gif": "assets/rabbit/expr/cheer_on/anim.gif",
+     "fxDir": "assets/rabbit/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/rabbit/expr/spectate/vertex.png",
+     "gif": "assets/rabbit/expr/spectate/anim.gif",
+     "fxDir": "assets/rabbit/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_slump": {
+     "main": "assets/expr_faces_species/spoon_rabbit_expr_slump.png",
+     "alpha": "assets/expr_faces_species_alpha/spoon_rabbit_expr_slump.png",
+     "source": "fix3_slump_batch"
+    }
+   }
+  },
+  "koala": {
+   "name": "圆耳大鼻考拉",
+   "kind": "species",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_species/koala_expr_happy.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_happy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_species/koala_expr_joy.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_joy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_species/koala_expr_shy_love.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_shy_love.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_species/koala_expr_star_eyes.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_star_eyes.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_species/koala_expr_tired.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_tired.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_species/koala_expr_yawn.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_yawn.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_species/koala_expr_annoyed.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_annoyed.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_species/koala_expr_angry.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_angry.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_species/koala_expr_sad.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_sad.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_species/koala_expr_wronged.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_wronged.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_species/koala_expr_surprised.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_surprised.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_species/koala_expr_dizzy.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_dizzy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_species/koala_expr_thinking.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_thinking.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_species/koala_expr_kiss.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_kiss.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_greeting": {
+     "main": "assets/koala/expr/greeting/vertex.png",
+     "gif": "assets/koala/expr/greeting/anim.gif",
+     "fxDir": "assets/koala/expr/greeting/fx",
+     "source": "existing_species"
+    },
+    "expr_agree": {
+     "main": "assets/koala/expr/agree/vertex.png",
+     "gif": "assets/koala/expr/agree/anim.gif",
+     "fxDir": "assets/koala/expr/agree/fx",
+     "source": "existing_species"
+    },
+    "expr_thanks": {
+     "main": "assets/koala/expr/thanks/vertex.png",
+     "gif": "assets/koala/expr/thanks/anim.gif",
+     "fxDir": "assets/koala/expr/thanks/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_give": {
+     "main": "assets/koala/expr/comfort_give/vertex.png",
+     "gif": "assets/koala/expr/comfort_give/anim.gif",
+     "fxDir": "assets/koala/expr/comfort_give/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/koala/expr/comfort_seek/vertex.png",
+     "gif": "assets/koala/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/koala/expr/comfort_seek/fx",
+     "source": "existing_species"
+    },
+    "expr_proud": {
+     "main": "assets/koala/expr/proud/vertex.png",
+     "gif": "assets/koala/expr/proud/anim.gif",
+     "fxDir": "assets/koala/expr/proud/fx",
+     "source": "existing_species"
+    },
+    "expr_celebrate": {
+     "main": "assets/koala/expr/celebrate/vertex.png",
+     "gif": "assets/koala/expr/celebrate/anim.gif",
+     "fxDir": "assets/koala/expr/celebrate/fx",
+     "source": "existing_species"
+    },
+    "expr_embarrassed": {
+     "main": "assets/koala/expr/embarrassed/vertex.png",
+     "gif": "assets/koala/expr/embarrassed/anim.gif",
+     "fxDir": "assets/koala/expr/embarrassed/fx",
+     "source": "existing_species"
+    },
+    "expr_goodnight": {
+     "main": "assets/koala/expr/goodnight/vertex.png",
+     "gif": "assets/koala/expr/goodnight/anim.gif",
+     "fxDir": "assets/koala/expr/goodnight/fx",
+     "source": "existing_species"
+    },
+    "expr_lieflat": {
+     "main": "assets/koala/expr/lieflat/vertex.png",
+     "gif": "assets/koala/expr/lieflat/anim.gif",
+     "fxDir": "assets/koala/expr/lieflat/fx",
+     "source": "existing_species"
+    },
+    "expr_confused": {
+     "main": "assets/koala/expr/confused/vertex.png",
+     "gif": "assets/koala/expr/confused/anim.gif",
+     "fxDir": "assets/koala/expr/confused/fx",
+     "source": "existing_species"
+    },
+    "expr_dismissive": {
+     "main": "assets/koala/expr/dismissive/vertex.png",
+     "gif": "assets/koala/expr/dismissive/anim.gif",
+     "fxDir": "assets/koala/expr/dismissive/fx",
+     "source": "existing_species"
+    },
+    "expr_refuse": {
+     "main": "assets/koala/expr/refuse/vertex.png",
+     "gif": "assets/koala/expr/refuse/anim.gif",
+     "fxDir": "assets/koala/expr/refuse/fx",
+     "source": "existing_species"
+    },
+    "expr_busywait": {
+     "main": "assets/koala/expr/busywait/vertex.png",
+     "gif": "assets/koala/expr/busywait/anim.gif",
+     "fxDir": "assets/koala/expr/busywait/fx",
+     "source": "existing_species"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_species/koala_expr_facepalm.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_species/koala_expr_dazed.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_species/koala_expr_snicker.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_species/koala_expr_wail.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_species/koala_expr_eyeroll.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_species/koala_expr_sigh.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/koala/expr/applause/vertex.png",
+     "gif": "assets/koala/expr/applause/anim.gif",
+     "fxDir": "assets/koala/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/koala/expr/fist_salute/vertex.png",
+     "gif": "assets/koala/expr/fist_salute/anim.gif",
+     "fxDir": "assets/koala/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/koala/expr/cheer_on/vertex.png",
+     "gif": "assets/koala/expr/cheer_on/anim.gif",
+     "fxDir": "assets/koala/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/koala/expr/spectate/vertex.png",
+     "gif": "assets/koala/expr/spectate/anim.gif",
+     "fxDir": "assets/koala/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_slump": {
+     "main": "assets/expr_faces_species/koala_expr_slump.png",
+     "alpha": "assets/expr_faces_species_alpha/koala_expr_slump.png",
+     "source": "fix3_slump_batch"
+    }
+   }
+  },
+  "hedgehog": {
+   "name": "圆丘背刺猬",
+   "kind": "species",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_species/hedgehog_expr_happy.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_happy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_species/hedgehog_expr_joy.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_joy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_species/hedgehog_expr_shy_love.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_shy_love.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_species/hedgehog_expr_star_eyes.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_star_eyes.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_species/hedgehog_expr_tired.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_tired.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_species/hedgehog_expr_yawn.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_yawn.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_species/hedgehog_expr_annoyed.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_annoyed.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_species/hedgehog_expr_angry.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_angry.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_species/hedgehog_expr_sad.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_sad.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_species/hedgehog_expr_wronged.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_wronged.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_species/hedgehog_expr_surprised.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_surprised.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_species/hedgehog_expr_dizzy.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_dizzy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_species/hedgehog_expr_thinking.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_thinking.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_species/hedgehog_expr_kiss.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_kiss.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_greeting": {
+     "main": "assets/hedgehog/expr/greeting/vertex.png",
+     "gif": "assets/hedgehog/expr/greeting/anim.gif",
+     "fxDir": "assets/hedgehog/expr/greeting/fx",
+     "source": "existing_species"
+    },
+    "expr_agree": {
+     "main": "assets/hedgehog/expr/agree/vertex.png",
+     "gif": "assets/hedgehog/expr/agree/anim.gif",
+     "fxDir": "assets/hedgehog/expr/agree/fx",
+     "source": "existing_species"
+    },
+    "expr_thanks": {
+     "main": "assets/hedgehog/expr/thanks/vertex.png",
+     "gif": "assets/hedgehog/expr/thanks/anim.gif",
+     "fxDir": "assets/hedgehog/expr/thanks/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_give": {
+     "main": "assets/hedgehog/expr/comfort_give/vertex.png",
+     "gif": "assets/hedgehog/expr/comfort_give/anim.gif",
+     "fxDir": "assets/hedgehog/expr/comfort_give/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/hedgehog/expr/comfort_seek/vertex.png",
+     "gif": "assets/hedgehog/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/hedgehog/expr/comfort_seek/fx",
+     "source": "existing_species"
+    },
+    "expr_proud": {
+     "main": "assets/hedgehog/expr/proud/vertex.png",
+     "gif": "assets/hedgehog/expr/proud/anim.gif",
+     "fxDir": "assets/hedgehog/expr/proud/fx",
+     "source": "existing_species"
+    },
+    "expr_celebrate": {
+     "main": "assets/hedgehog/expr/celebrate/vertex.png",
+     "gif": "assets/hedgehog/expr/celebrate/anim.gif",
+     "fxDir": "assets/hedgehog/expr/celebrate/fx",
+     "source": "existing_species"
+    },
+    "expr_embarrassed": {
+     "main": "assets/hedgehog/expr/embarrassed/vertex.png",
+     "gif": "assets/hedgehog/expr/embarrassed/anim.gif",
+     "fxDir": "assets/hedgehog/expr/embarrassed/fx",
+     "source": "existing_species"
+    },
+    "expr_goodnight": {
+     "main": "assets/hedgehog/expr/goodnight/vertex.png",
+     "gif": "assets/hedgehog/expr/goodnight/anim.gif",
+     "fxDir": "assets/hedgehog/expr/goodnight/fx",
+     "source": "existing_species"
+    },
+    "expr_lieflat": {
+     "main": "assets/hedgehog/expr/lieflat/vertex.png",
+     "gif": "assets/hedgehog/expr/lieflat/anim.gif",
+     "fxDir": "assets/hedgehog/expr/lieflat/fx",
+     "source": "existing_species"
+    },
+    "expr_confused": {
+     "main": "assets/hedgehog/expr/confused/vertex.png",
+     "gif": "assets/hedgehog/expr/confused/anim.gif",
+     "fxDir": "assets/hedgehog/expr/confused/fx",
+     "source": "existing_species"
+    },
+    "expr_dismissive": {
+     "main": "assets/hedgehog/expr/dismissive/vertex.png",
+     "gif": "assets/hedgehog/expr/dismissive/anim.gif",
+     "fxDir": "assets/hedgehog/expr/dismissive/fx",
+     "source": "existing_species"
+    },
+    "expr_refuse": {
+     "main": "assets/hedgehog/expr/refuse/vertex.png",
+     "gif": "assets/hedgehog/expr/refuse/anim.gif",
+     "fxDir": "assets/hedgehog/expr/refuse/fx",
+     "source": "existing_species"
+    },
+    "expr_busywait": {
+     "main": "assets/hedgehog/expr/busywait/vertex.png",
+     "gif": "assets/hedgehog/expr/busywait/anim.gif",
+     "fxDir": "assets/hedgehog/expr/busywait/fx",
+     "source": "existing_species"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_species/hedgehog_expr_facepalm.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_species/hedgehog_expr_dazed.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_species/hedgehog_expr_snicker.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_species/hedgehog_expr_wail.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_species/hedgehog_expr_eyeroll.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_species/hedgehog_expr_sigh.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/hedgehog/expr/applause/vertex.png",
+     "gif": "assets/hedgehog/expr/applause/anim.gif",
+     "fxDir": "assets/hedgehog/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/hedgehog/expr/fist_salute/vertex.png",
+     "gif": "assets/hedgehog/expr/fist_salute/anim.gif",
+     "fxDir": "assets/hedgehog/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/hedgehog/expr/cheer_on/vertex.png",
+     "gif": "assets/hedgehog/expr/cheer_on/anim.gif",
+     "fxDir": "assets/hedgehog/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/hedgehog/expr/spectate/vertex.png",
+     "gif": "assets/hedgehog/expr/spectate/anim.gif",
+     "fxDir": "assets/hedgehog/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_slump": {
+     "main": "assets/expr_faces_species/hedgehog_expr_slump.png",
+     "alpha": "assets/expr_faces_species_alpha/hedgehog_expr_slump.png",
+     "source": "fix3_slump_batch"
+    }
+   }
+  },
+  "elephant": {
+   "name": "短勺鼻小象",
+   "kind": "species",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_species/elephant_expr_happy.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_happy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_species/elephant_expr_joy.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_joy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_species/elephant_expr_shy_love.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_shy_love.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_species/elephant_expr_star_eyes.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_star_eyes.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_species/elephant_expr_tired.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_tired.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_species/elephant_expr_yawn.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_yawn.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_species/elephant_expr_annoyed.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_annoyed.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_species/elephant_expr_angry.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_angry.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_species/elephant_expr_sad.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_sad.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_species/elephant_expr_wronged.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_wronged.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_species/elephant_expr_surprised.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_surprised.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_species/elephant_expr_dizzy.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_dizzy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_species/elephant_expr_thinking.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_thinking.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_species/elephant_expr_kiss.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_kiss.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_greeting": {
+     "main": "assets/elephant/expr/greeting/vertex.png",
+     "gif": "assets/elephant/expr/greeting/anim.gif",
+     "fxDir": "assets/elephant/expr/greeting/fx",
+     "source": "existing_species"
+    },
+    "expr_agree": {
+     "main": "assets/elephant/expr/agree/vertex.png",
+     "gif": "assets/elephant/expr/agree/anim.gif",
+     "fxDir": "assets/elephant/expr/agree/fx",
+     "source": "existing_species"
+    },
+    "expr_thanks": {
+     "main": "assets/elephant/expr/thanks/vertex.png",
+     "gif": "assets/elephant/expr/thanks/anim.gif",
+     "fxDir": "assets/elephant/expr/thanks/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_give": {
+     "main": "assets/elephant/expr/comfort_give/vertex.png",
+     "gif": "assets/elephant/expr/comfort_give/anim.gif",
+     "fxDir": "assets/elephant/expr/comfort_give/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/elephant/expr/comfort_seek/vertex.png",
+     "gif": "assets/elephant/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/elephant/expr/comfort_seek/fx",
+     "source": "existing_species"
+    },
+    "expr_proud": {
+     "main": "assets/elephant/expr/proud/vertex.png",
+     "gif": "assets/elephant/expr/proud/anim.gif",
+     "fxDir": "assets/elephant/expr/proud/fx",
+     "source": "existing_species"
+    },
+    "expr_celebrate": {
+     "main": "assets/elephant/expr/celebrate/vertex.png",
+     "gif": "assets/elephant/expr/celebrate/anim.gif",
+     "fxDir": "assets/elephant/expr/celebrate/fx",
+     "source": "existing_species"
+    },
+    "expr_embarrassed": {
+     "main": "assets/elephant/expr/embarrassed/vertex.png",
+     "gif": "assets/elephant/expr/embarrassed/anim.gif",
+     "fxDir": "assets/elephant/expr/embarrassed/fx",
+     "source": "existing_species"
+    },
+    "expr_goodnight": {
+     "main": "assets/elephant/expr/goodnight/vertex.png",
+     "gif": "assets/elephant/expr/goodnight/anim.gif",
+     "fxDir": "assets/elephant/expr/goodnight/fx",
+     "source": "existing_species"
+    },
+    "expr_lieflat": {
+     "main": "assets/elephant/expr/lieflat/vertex.png",
+     "gif": "assets/elephant/expr/lieflat/anim.gif",
+     "fxDir": "assets/elephant/expr/lieflat/fx",
+     "source": "existing_species"
+    },
+    "expr_confused": {
+     "main": "assets/elephant/expr/confused/vertex.png",
+     "gif": "assets/elephant/expr/confused/anim.gif",
+     "fxDir": "assets/elephant/expr/confused/fx",
+     "source": "existing_species"
+    },
+    "expr_dismissive": {
+     "main": "assets/elephant/expr/dismissive/vertex.png",
+     "gif": "assets/elephant/expr/dismissive/anim.gif",
+     "fxDir": "assets/elephant/expr/dismissive/fx",
+     "source": "existing_species"
+    },
+    "expr_refuse": {
+     "main": "assets/elephant/expr/refuse/vertex.png",
+     "gif": "assets/elephant/expr/refuse/anim.gif",
+     "fxDir": "assets/elephant/expr/refuse/fx",
+     "source": "existing_species"
+    },
+    "expr_busywait": {
+     "main": "assets/elephant/expr/busywait/vertex.png",
+     "gif": "assets/elephant/expr/busywait/anim.gif",
+     "fxDir": "assets/elephant/expr/busywait/fx",
+     "source": "existing_species"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_species/elephant_expr_facepalm.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_species/elephant_expr_dazed.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_species/elephant_expr_snicker.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_species/elephant_expr_wail.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_species/elephant_expr_eyeroll.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_species/elephant_expr_sigh.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/elephant/expr/applause/vertex.png",
+     "gif": "assets/elephant/expr/applause/anim.gif",
+     "fxDir": "assets/elephant/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/elephant/expr/fist_salute/vertex.png",
+     "gif": "assets/elephant/expr/fist_salute/anim.gif",
+     "fxDir": "assets/elephant/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/elephant/expr/cheer_on/vertex.png",
+     "gif": "assets/elephant/expr/cheer_on/anim.gif",
+     "fxDir": "assets/elephant/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/elephant/expr/spectate/vertex.png",
+     "gif": "assets/elephant/expr/spectate/anim.gif",
+     "fxDir": "assets/elephant/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_slump": {
+     "main": "assets/expr_faces_species/elephant_expr_slump.png",
+     "alpha": "assets/expr_faces_species_alpha/elephant_expr_slump.png",
+     "source": "fix3_slump_batch"
+    }
+   }
+  },
+  "owl": {
+   "name": "眉月羽冠猫头鹰",
+   "kind": "species",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_species/owl_expr_happy.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_happy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_species/owl_expr_joy.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_joy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_species/owl_expr_shy_love.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_shy_love.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_species/owl_expr_star_eyes.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_star_eyes.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_species/owl_expr_tired.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_tired.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_species/owl_expr_yawn.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_yawn.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_species/owl_expr_annoyed.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_annoyed.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_species/owl_expr_angry.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_angry.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_species/owl_expr_sad.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_sad.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_species/owl_expr_wronged.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_wronged.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_species/owl_expr_surprised.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_surprised.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_species/owl_expr_dizzy.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_dizzy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_species/owl_expr_thinking.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_thinking.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_species/owl_expr_kiss.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_kiss.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_greeting": {
+     "main": "assets/owl/expr/greeting/vertex.png",
+     "gif": "assets/owl/expr/greeting/anim.gif",
+     "fxDir": "assets/owl/expr/greeting/fx",
+     "source": "existing_species"
+    },
+    "expr_agree": {
+     "main": "assets/owl/expr/agree/vertex.png",
+     "gif": "assets/owl/expr/agree/anim.gif",
+     "fxDir": "assets/owl/expr/agree/fx",
+     "source": "existing_species"
+    },
+    "expr_thanks": {
+     "main": "assets/owl/expr/thanks/vertex.png",
+     "gif": "assets/owl/expr/thanks/anim.gif",
+     "fxDir": "assets/owl/expr/thanks/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_give": {
+     "main": "assets/owl/expr/comfort_give/vertex.png",
+     "gif": "assets/owl/expr/comfort_give/anim.gif",
+     "fxDir": "assets/owl/expr/comfort_give/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/owl/expr/comfort_seek/vertex.png",
+     "gif": "assets/owl/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/owl/expr/comfort_seek/fx",
+     "source": "existing_species"
+    },
+    "expr_proud": {
+     "main": "assets/owl/expr/proud/vertex.png",
+     "gif": "assets/owl/expr/proud/anim.gif",
+     "fxDir": "assets/owl/expr/proud/fx",
+     "source": "existing_species"
+    },
+    "expr_celebrate": {
+     "main": "assets/owl/expr/celebrate/vertex.png",
+     "gif": "assets/owl/expr/celebrate/anim.gif",
+     "fxDir": "assets/owl/expr/celebrate/fx",
+     "source": "existing_species"
+    },
+    "expr_embarrassed": {
+     "main": "assets/owl/expr/embarrassed/vertex.png",
+     "gif": "assets/owl/expr/embarrassed/anim.gif",
+     "fxDir": "assets/owl/expr/embarrassed/fx",
+     "source": "existing_species"
+    },
+    "expr_goodnight": {
+     "main": "assets/owl/expr/goodnight/vertex.png",
+     "gif": "assets/owl/expr/goodnight/anim.gif",
+     "fxDir": "assets/owl/expr/goodnight/fx",
+     "source": "existing_species"
+    },
+    "expr_lieflat": {
+     "main": "assets/owl/expr/lieflat/vertex.png",
+     "gif": "assets/owl/expr/lieflat/anim.gif",
+     "fxDir": "assets/owl/expr/lieflat/fx",
+     "source": "existing_species"
+    },
+    "expr_confused": {
+     "main": "assets/owl/expr/confused/vertex.png",
+     "gif": "assets/owl/expr/confused/anim.gif",
+     "fxDir": "assets/owl/expr/confused/fx",
+     "source": "existing_species"
+    },
+    "expr_dismissive": {
+     "main": "assets/owl/expr/dismissive/vertex.png",
+     "gif": "assets/owl/expr/dismissive/anim.gif",
+     "fxDir": "assets/owl/expr/dismissive/fx",
+     "source": "existing_species"
+    },
+    "expr_refuse": {
+     "main": "assets/owl/expr/refuse/vertex.png",
+     "gif": "assets/owl/expr/refuse/anim.gif",
+     "fxDir": "assets/owl/expr/refuse/fx",
+     "source": "existing_species"
+    },
+    "expr_busywait": {
+     "main": "assets/owl/expr/busywait/vertex.png",
+     "gif": "assets/owl/expr/busywait/anim.gif",
+     "fxDir": "assets/owl/expr/busywait/fx",
+     "source": "existing_species"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_species/owl_expr_facepalm.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_species/owl_expr_dazed.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_species/owl_expr_snicker.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_species/owl_expr_wail.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_species/owl_expr_eyeroll.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_species/owl_expr_sigh.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/owl/expr/applause/vertex.png",
+     "gif": "assets/owl/expr/applause/anim.gif",
+     "fxDir": "assets/owl/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/owl/expr/fist_salute/vertex.png",
+     "gif": "assets/owl/expr/fist_salute/anim.gif",
+     "fxDir": "assets/owl/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/owl/expr/cheer_on/vertex.png",
+     "gif": "assets/owl/expr/cheer_on/anim.gif",
+     "fxDir": "assets/owl/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/owl/expr/spectate/vertex.png",
+     "gif": "assets/owl/expr/spectate/anim.gif",
+     "fxDir": "assets/owl/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_slump": {
+     "main": "assets/expr_faces_species/owl_expr_slump.png",
+     "alpha": "assets/expr_faces_species_alpha/owl_expr_slump.png",
+     "source": "fix3_slump_batch"
+    }
+   }
+  },
+  "otter": {
+   "name": "抱石腮托水獭",
+   "kind": "species",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_species/otter_expr_happy.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_happy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_species/otter_expr_joy.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_joy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_species/otter_expr_shy_love.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_shy_love.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_species/otter_expr_star_eyes.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_star_eyes.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_species/otter_expr_tired.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_tired.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_species/otter_expr_yawn.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_yawn.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_species/otter_expr_annoyed.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_annoyed.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_species/otter_expr_angry.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_angry.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_species/otter_expr_sad.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_sad.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_species/otter_expr_wronged.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_wronged.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_species/otter_expr_surprised.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_surprised.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_species/otter_expr_dizzy.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_dizzy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_species/otter_expr_thinking.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_thinking.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_species/otter_expr_kiss.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_kiss.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_greeting": {
+     "main": "assets/otter/expr/greeting/vertex.png",
+     "gif": "assets/otter/expr/greeting/anim.gif",
+     "fxDir": "assets/otter/expr/greeting/fx",
+     "source": "existing_species"
+    },
+    "expr_agree": {
+     "main": "assets/otter/expr/agree/vertex.png",
+     "gif": "assets/otter/expr/agree/anim.gif",
+     "fxDir": "assets/otter/expr/agree/fx",
+     "source": "existing_species"
+    },
+    "expr_thanks": {
+     "main": "assets/otter/expr/thanks/vertex.png",
+     "gif": "assets/otter/expr/thanks/anim.gif",
+     "fxDir": "assets/otter/expr/thanks/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_give": {
+     "main": "assets/otter/expr/comfort_give/vertex.png",
+     "gif": "assets/otter/expr/comfort_give/anim.gif",
+     "fxDir": "assets/otter/expr/comfort_give/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/otter/expr/comfort_seek/vertex.png",
+     "gif": "assets/otter/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/otter/expr/comfort_seek/fx",
+     "source": "existing_species"
+    },
+    "expr_proud": {
+     "main": "assets/otter/expr/proud/vertex.png",
+     "gif": "assets/otter/expr/proud/anim.gif",
+     "fxDir": "assets/otter/expr/proud/fx",
+     "source": "existing_species"
+    },
+    "expr_celebrate": {
+     "main": "assets/otter/expr/celebrate/vertex.png",
+     "gif": "assets/otter/expr/celebrate/anim.gif",
+     "fxDir": "assets/otter/expr/celebrate/fx",
+     "source": "existing_species"
+    },
+    "expr_embarrassed": {
+     "main": "assets/otter/expr/embarrassed/vertex.png",
+     "gif": "assets/otter/expr/embarrassed/anim.gif",
+     "fxDir": "assets/otter/expr/embarrassed/fx",
+     "source": "existing_species"
+    },
+    "expr_goodnight": {
+     "main": "assets/otter/expr/goodnight/vertex.png",
+     "gif": "assets/otter/expr/goodnight/anim.gif",
+     "fxDir": "assets/otter/expr/goodnight/fx",
+     "source": "existing_species"
+    },
+    "expr_lieflat": {
+     "main": "assets/otter/expr/lieflat/vertex.png",
+     "gif": "assets/otter/expr/lieflat/anim.gif",
+     "fxDir": "assets/otter/expr/lieflat/fx",
+     "source": "existing_species"
+    },
+    "expr_confused": {
+     "main": "assets/otter/expr/confused/vertex.png",
+     "gif": "assets/otter/expr/confused/anim.gif",
+     "fxDir": "assets/otter/expr/confused/fx",
+     "source": "existing_species"
+    },
+    "expr_dismissive": {
+     "main": "assets/otter/expr/dismissive/vertex.png",
+     "gif": "assets/otter/expr/dismissive/anim.gif",
+     "fxDir": "assets/otter/expr/dismissive/fx",
+     "source": "existing_species"
+    },
+    "expr_refuse": {
+     "main": "assets/otter/expr/refuse/vertex.png",
+     "gif": "assets/otter/expr/refuse/anim.gif",
+     "fxDir": "assets/otter/expr/refuse/fx",
+     "source": "existing_species"
+    },
+    "expr_busywait": {
+     "main": "assets/otter/expr/busywait/vertex.png",
+     "gif": "assets/otter/expr/busywait/anim.gif",
+     "fxDir": "assets/otter/expr/busywait/fx",
+     "source": "existing_species"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_species/otter_expr_facepalm.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_species/otter_expr_dazed.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_species/otter_expr_snicker.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_species/otter_expr_wail.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_species/otter_expr_eyeroll.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_species/otter_expr_sigh.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/otter/expr/applause/vertex.png",
+     "gif": "assets/otter/expr/applause/anim.gif",
+     "fxDir": "assets/otter/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/otter/expr/fist_salute/vertex.png",
+     "gif": "assets/otter/expr/fist_salute/anim.gif",
+     "fxDir": "assets/otter/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/otter/expr/cheer_on/vertex.png",
+     "gif": "assets/otter/expr/cheer_on/anim.gif",
+     "fxDir": "assets/otter/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/otter/expr/spectate/vertex.png",
+     "gif": "assets/otter/expr/spectate/anim.gif",
+     "fxDir": "assets/otter/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_slump": {
+     "main": "assets/expr_faces_species/otter_expr_slump.png",
+     "alpha": "assets/expr_faces_species_alpha/otter_expr_slump.png",
+     "source": "fix3_slump_batch"
+    }
+   }
+  },
+  "hamster": {
+   "name": "满兜颊仓鼠",
+   "kind": "species",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_species/hamster_expr_happy.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_happy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_species/hamster_expr_joy.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_joy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_species/hamster_expr_shy_love.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_shy_love.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_species/hamster_expr_star_eyes.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_star_eyes.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_species/hamster_expr_tired.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_tired.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_species/hamster_expr_yawn.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_yawn.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_species/hamster_expr_annoyed.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_annoyed.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_species/hamster_expr_angry.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_angry.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_species/hamster_expr_sad.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_sad.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_species/hamster_expr_wronged.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_wronged.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_species/hamster_expr_surprised.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_surprised.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_species/hamster_expr_dizzy.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_dizzy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_species/hamster_expr_thinking.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_thinking.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_species/hamster_expr_kiss.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_kiss.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_greeting": {
+     "main": "assets/hamster/expr/greeting/vertex.png",
+     "gif": "assets/hamster/expr/greeting/anim.gif",
+     "fxDir": "assets/hamster/expr/greeting/fx",
+     "source": "existing_species"
+    },
+    "expr_agree": {
+     "main": "assets/hamster/expr/agree/vertex.png",
+     "gif": "assets/hamster/expr/agree/anim.gif",
+     "fxDir": "assets/hamster/expr/agree/fx",
+     "source": "existing_species"
+    },
+    "expr_thanks": {
+     "main": "assets/hamster/expr/thanks/vertex.png",
+     "gif": "assets/hamster/expr/thanks/anim.gif",
+     "fxDir": "assets/hamster/expr/thanks/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_give": {
+     "main": "assets/hamster/expr/comfort_give/vertex.png",
+     "gif": "assets/hamster/expr/comfort_give/anim.gif",
+     "fxDir": "assets/hamster/expr/comfort_give/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/hamster/expr/comfort_seek/vertex.png",
+     "gif": "assets/hamster/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/hamster/expr/comfort_seek/fx",
+     "source": "existing_species"
+    },
+    "expr_proud": {
+     "main": "assets/hamster/expr/proud/vertex.png",
+     "gif": "assets/hamster/expr/proud/anim.gif",
+     "fxDir": "assets/hamster/expr/proud/fx",
+     "source": "existing_species"
+    },
+    "expr_celebrate": {
+     "main": "assets/hamster/expr/celebrate/vertex.png",
+     "gif": "assets/hamster/expr/celebrate/anim.gif",
+     "fxDir": "assets/hamster/expr/celebrate/fx",
+     "source": "existing_species"
+    },
+    "expr_embarrassed": {
+     "main": "assets/hamster/expr/embarrassed/vertex.png",
+     "gif": "assets/hamster/expr/embarrassed/anim.gif",
+     "fxDir": "assets/hamster/expr/embarrassed/fx",
+     "source": "existing_species"
+    },
+    "expr_goodnight": {
+     "main": "assets/hamster/expr/goodnight/vertex.png",
+     "gif": "assets/hamster/expr/goodnight/anim.gif",
+     "fxDir": "assets/hamster/expr/goodnight/fx",
+     "source": "existing_species"
+    },
+    "expr_lieflat": {
+     "main": "assets/hamster/expr/lieflat/vertex.png",
+     "gif": "assets/hamster/expr/lieflat/anim.gif",
+     "fxDir": "assets/hamster/expr/lieflat/fx",
+     "source": "existing_species"
+    },
+    "expr_confused": {
+     "main": "assets/hamster/expr/confused/vertex.png",
+     "gif": "assets/hamster/expr/confused/anim.gif",
+     "fxDir": "assets/hamster/expr/confused/fx",
+     "source": "existing_species"
+    },
+    "expr_dismissive": {
+     "main": "assets/hamster/expr/dismissive/vertex.png",
+     "gif": "assets/hamster/expr/dismissive/anim.gif",
+     "fxDir": "assets/hamster/expr/dismissive/fx",
+     "source": "existing_species"
+    },
+    "expr_refuse": {
+     "main": "assets/hamster/expr/refuse/vertex.png",
+     "gif": "assets/hamster/expr/refuse/anim.gif",
+     "fxDir": "assets/hamster/expr/refuse/fx",
+     "source": "existing_species"
+    },
+    "expr_busywait": {
+     "main": "assets/hamster/expr/busywait/vertex.png",
+     "gif": "assets/hamster/expr/busywait/anim.gif",
+     "fxDir": "assets/hamster/expr/busywait/fx",
+     "source": "existing_species"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_species/hamster_expr_facepalm.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_species/hamster_expr_dazed.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_species/hamster_expr_snicker.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_species/hamster_expr_wail.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_species/hamster_expr_eyeroll.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_species/hamster_expr_sigh.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/hamster/expr/applause/vertex.png",
+     "gif": "assets/hamster/expr/applause/anim.gif",
+     "fxDir": "assets/hamster/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/hamster/expr/fist_salute/vertex.png",
+     "gif": "assets/hamster/expr/fist_salute/anim.gif",
+     "fxDir": "assets/hamster/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/hamster/expr/cheer_on/vertex.png",
+     "gif": "assets/hamster/expr/cheer_on/anim.gif",
+     "fxDir": "assets/hamster/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/hamster/expr/spectate/vertex.png",
+     "gif": "assets/hamster/expr/spectate/anim.gif",
+     "fxDir": "assets/hamster/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_slump": {
+     "main": "assets/expr_faces_species/hamster_expr_slump.png",
+     "alpha": "assets/expr_faces_species_alpha/hamster_expr_slump.png",
+     "source": "fix3_slump_batch"
+    }
+   }
+  },
+  "parrot": {
+   "name": "扇冠羽鹦鹉",
+   "kind": "species",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_species/parrot_expr_happy.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_happy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_species/parrot_expr_joy.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_joy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_species/parrot_expr_shy_love.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_shy_love.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_species/parrot_expr_star_eyes.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_star_eyes.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_species/parrot_expr_tired.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_tired.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_species/parrot_expr_yawn.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_yawn.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_species/parrot_expr_annoyed.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_annoyed.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_species/parrot_expr_angry.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_angry.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_species/parrot_expr_sad.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_sad.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_species/parrot_expr_wronged.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_wronged.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_species/parrot_expr_surprised.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_surprised.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_species/parrot_expr_dizzy.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_dizzy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_species/parrot_expr_thinking.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_thinking.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_species/parrot_expr_kiss.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_kiss.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_greeting": {
+     "main": "assets/parrot/expr/greeting/vertex.png",
+     "gif": "assets/parrot/expr/greeting/anim.gif",
+     "fxDir": "assets/parrot/expr/greeting/fx",
+     "source": "existing_species"
+    },
+    "expr_agree": {
+     "main": "assets/parrot/expr/agree/vertex.png",
+     "gif": "assets/parrot/expr/agree/anim.gif",
+     "fxDir": "assets/parrot/expr/agree/fx",
+     "source": "existing_species"
+    },
+    "expr_thanks": {
+     "main": "assets/parrot/expr/thanks/vertex.png",
+     "gif": "assets/parrot/expr/thanks/anim.gif",
+     "fxDir": "assets/parrot/expr/thanks/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_give": {
+     "main": "assets/parrot/expr/comfort_give/vertex.png",
+     "gif": "assets/parrot/expr/comfort_give/anim.gif",
+     "fxDir": "assets/parrot/expr/comfort_give/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/parrot/expr/comfort_seek/vertex.png",
+     "gif": "assets/parrot/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/parrot/expr/comfort_seek/fx",
+     "source": "existing_species"
+    },
+    "expr_proud": {
+     "main": "assets/parrot/expr/proud/vertex.png",
+     "gif": "assets/parrot/expr/proud/anim.gif",
+     "fxDir": "assets/parrot/expr/proud/fx",
+     "source": "existing_species"
+    },
+    "expr_celebrate": {
+     "main": "assets/parrot/expr/celebrate/vertex.png",
+     "gif": "assets/parrot/expr/celebrate/anim.gif",
+     "fxDir": "assets/parrot/expr/celebrate/fx",
+     "source": "existing_species"
+    },
+    "expr_embarrassed": {
+     "main": "assets/parrot/expr/embarrassed/vertex.png",
+     "gif": "assets/parrot/expr/embarrassed/anim.gif",
+     "fxDir": "assets/parrot/expr/embarrassed/fx",
+     "source": "existing_species"
+    },
+    "expr_goodnight": {
+     "main": "assets/parrot/expr/goodnight/vertex.png",
+     "gif": "assets/parrot/expr/goodnight/anim.gif",
+     "fxDir": "assets/parrot/expr/goodnight/fx",
+     "source": "existing_species"
+    },
+    "expr_lieflat": {
+     "main": "assets/parrot/expr/lieflat/vertex.png",
+     "gif": "assets/parrot/expr/lieflat/anim.gif",
+     "fxDir": "assets/parrot/expr/lieflat/fx",
+     "source": "existing_species"
+    },
+    "expr_confused": {
+     "main": "assets/parrot/expr/confused/vertex.png",
+     "gif": "assets/parrot/expr/confused/anim.gif",
+     "fxDir": "assets/parrot/expr/confused/fx",
+     "source": "existing_species"
+    },
+    "expr_dismissive": {
+     "main": "assets/parrot/expr/dismissive/vertex.png",
+     "gif": "assets/parrot/expr/dismissive/anim.gif",
+     "fxDir": "assets/parrot/expr/dismissive/fx",
+     "source": "existing_species"
+    },
+    "expr_refuse": {
+     "main": "assets/parrot/expr/refuse/vertex.png",
+     "gif": "assets/parrot/expr/refuse/anim.gif",
+     "fxDir": "assets/parrot/expr/refuse/fx",
+     "source": "existing_species"
+    },
+    "expr_busywait": {
+     "main": "assets/parrot/expr/busywait/vertex.png",
+     "gif": "assets/parrot/expr/busywait/anim.gif",
+     "fxDir": "assets/parrot/expr/busywait/fx",
+     "source": "existing_species"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_species/parrot_expr_facepalm.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_species/parrot_expr_dazed.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_species/parrot_expr_snicker.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_species/parrot_expr_wail.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_species/parrot_expr_eyeroll.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_species/parrot_expr_sigh.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/parrot/expr/applause/vertex.png",
+     "gif": "assets/parrot/expr/applause/anim.gif",
+     "fxDir": "assets/parrot/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/parrot/expr/fist_salute/vertex.png",
+     "gif": "assets/parrot/expr/fist_salute/anim.gif",
+     "fxDir": "assets/parrot/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/parrot/expr/cheer_on/vertex.png",
+     "gif": "assets/parrot/expr/cheer_on/anim.gif",
+     "fxDir": "assets/parrot/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/parrot/expr/spectate/vertex.png",
+     "gif": "assets/parrot/expr/spectate/anim.gif",
+     "fxDir": "assets/parrot/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_slump": {
+     "main": "assets/expr_faces_species/parrot_expr_slump.png",
+     "alpha": "assets/expr_faces_species_alpha/parrot_expr_slump.png",
+     "source": "fix3_slump_batch"
+    }
+   }
+  },
+  "jiutuan": {
+   "name": "揪团",
+   "kind": "species",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_species/jiutuan_expr_happy.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_happy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_species/jiutuan_expr_joy.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_joy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_species/jiutuan_expr_shy_love.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_shy_love.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_species/jiutuan_expr_star_eyes.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_star_eyes.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_species/jiutuan_expr_tired.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_tired.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_species/jiutuan_expr_yawn.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_yawn.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_species/jiutuan_expr_annoyed.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_annoyed.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_species/jiutuan_expr_angry.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_angry.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_species/jiutuan_expr_sad.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_sad.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_species/jiutuan_expr_wronged.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_wronged.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_species/jiutuan_expr_surprised.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_surprised.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_species/jiutuan_expr_dizzy.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_dizzy.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_species/jiutuan_expr_thinking.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_thinking.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_species/jiutuan_expr_kiss.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_kiss.png",
+     "source": "expr_detail_wave"
+    },
+    "expr_greeting": {
+     "main": "assets/jiutuan/expr/greeting/vertex.png",
+     "gif": "assets/jiutuan/expr/greeting/anim.gif",
+     "fxDir": "assets/jiutuan/expr/greeting/fx",
+     "source": "existing_species"
+    },
+    "expr_agree": {
+     "main": "assets/jiutuan/expr/agree/vertex.png",
+     "gif": "assets/jiutuan/expr/agree/anim.gif",
+     "fxDir": "assets/jiutuan/expr/agree/fx",
+     "source": "existing_species"
+    },
+    "expr_thanks": {
+     "main": "assets/jiutuan/expr/thanks/vertex.png",
+     "gif": "assets/jiutuan/expr/thanks/anim.gif",
+     "fxDir": "assets/jiutuan/expr/thanks/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_give": {
+     "main": "assets/jiutuan/expr/comfort_give/vertex.png",
+     "gif": "assets/jiutuan/expr/comfort_give/anim.gif",
+     "fxDir": "assets/jiutuan/expr/comfort_give/fx",
+     "source": "existing_species"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/jiutuan/expr/comfort_seek/vertex.png",
+     "gif": "assets/jiutuan/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/jiutuan/expr/comfort_seek/fx",
+     "source": "existing_species"
+    },
+    "expr_proud": {
+     "main": "assets/jiutuan/expr/proud/vertex.png",
+     "gif": "assets/jiutuan/expr/proud/anim.gif",
+     "fxDir": "assets/jiutuan/expr/proud/fx",
+     "source": "existing_species"
+    },
+    "expr_celebrate": {
+     "main": "assets/jiutuan/expr/celebrate/vertex.png",
+     "gif": "assets/jiutuan/expr/celebrate/anim.gif",
+     "fxDir": "assets/jiutuan/expr/celebrate/fx",
+     "source": "existing_species"
+    },
+    "expr_embarrassed": {
+     "main": "assets/jiutuan/expr/embarrassed/vertex.png",
+     "gif": "assets/jiutuan/expr/embarrassed/anim.gif",
+     "fxDir": "assets/jiutuan/expr/embarrassed/fx",
+     "source": "existing_species"
+    },
+    "expr_goodnight": {
+     "main": "assets/jiutuan/expr/goodnight/vertex.png",
+     "gif": "assets/jiutuan/expr/goodnight/anim.gif",
+     "fxDir": "assets/jiutuan/expr/goodnight/fx",
+     "source": "existing_species"
+    },
+    "expr_lieflat": {
+     "main": "assets/jiutuan/expr/lieflat/vertex.png",
+     "gif": "assets/jiutuan/expr/lieflat/anim.gif",
+     "fxDir": "assets/jiutuan/expr/lieflat/fx",
+     "source": "existing_species"
+    },
+    "expr_confused": {
+     "main": "assets/jiutuan/expr/confused/vertex.png",
+     "gif": "assets/jiutuan/expr/confused/anim.gif",
+     "fxDir": "assets/jiutuan/expr/confused/fx",
+     "source": "existing_species"
+    },
+    "expr_dismissive": {
+     "main": "assets/jiutuan/expr/dismissive/vertex.png",
+     "gif": "assets/jiutuan/expr/dismissive/anim.gif",
+     "fxDir": "assets/jiutuan/expr/dismissive/fx",
+     "source": "existing_species"
+    },
+    "expr_refuse": {
+     "main": "assets/jiutuan/expr/refuse/vertex.png",
+     "gif": "assets/jiutuan/expr/refuse/anim.gif",
+     "fxDir": "assets/jiutuan/expr/refuse/fx",
+     "source": "existing_species"
+    },
+    "expr_busywait": {
+     "main": "assets/jiutuan/expr/busywait/vertex.png",
+     "gif": "assets/jiutuan/expr/busywait/anim.gif",
+     "fxDir": "assets/jiutuan/expr/busywait/fx",
+     "source": "existing_species"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_species/jiutuan_expr_facepalm.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_species/jiutuan_expr_dazed.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_species/jiutuan_expr_snicker.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_species/jiutuan_expr_wail.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_species/jiutuan_expr_eyeroll.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_species/jiutuan_expr_sigh.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/jiutuan/expr/applause/vertex.png",
+     "gif": "assets/jiutuan/expr/applause/anim.gif",
+     "fxDir": "assets/jiutuan/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/jiutuan/expr/fist_salute/vertex.png",
+     "gif": "assets/jiutuan/expr/fist_salute/anim.gif",
+     "fxDir": "assets/jiutuan/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/jiutuan/expr/cheer_on/vertex.png",
+     "gif": "assets/jiutuan/expr/cheer_on/anim.gif",
+     "fxDir": "assets/jiutuan/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/jiutuan/expr/spectate/vertex.png",
+     "gif": "assets/jiutuan/expr/spectate/anim.gif",
+     "fxDir": "assets/jiutuan/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_slump": {
+     "main": "assets/expr_faces_species/jiutuan_expr_slump.png",
+     "alpha": "assets/expr_faces_species_alpha/jiutuan_expr_slump.png",
+     "source": "fix3_slump_batch"
+    }
+   }
+  },
+  "juanjuan": {
+   "name": "卷卷",
+   "kind": "original",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_happy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_happy.png",
+     "source": "rendered"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_joy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_joy.png",
+     "source": "rendered"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_shy_love.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_shy_love.png",
+     "source": "rendered"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_star_eyes.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_star_eyes.png",
+     "source": "rendered"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_tired.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_tired.png",
+     "source": "rendered"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_yawn.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_yawn.png",
+     "source": "rendered"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_annoyed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_annoyed.png",
+     "source": "rendered"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_angry.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_angry.png",
+     "source": "rendered"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_sad.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_sad.png",
+     "source": "rendered"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_wronged.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_wronged.png",
+     "source": "rendered"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_surprised.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_surprised.png",
+     "source": "rendered"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_dizzy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_dizzy.png",
+     "source": "rendered"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_thinking.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_thinking.png",
+     "source": "rendered"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_kiss.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_kiss.png",
+     "source": "rendered"
+    },
+    "expr_greeting": {
+     "main": "assets/orig_expr/juanjuan/expr/greeting/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/greeting/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/greeting/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_agree": {
+     "main": "assets/orig_expr/juanjuan/expr/agree/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/agree/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/agree/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_thanks": {
+     "main": "assets/orig_expr/juanjuan/expr/thanks/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/thanks/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/thanks/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_give": {
+     "main": "assets/orig_expr/juanjuan/expr/comfort_give/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/comfort_give/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/comfort_give/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/orig_expr/juanjuan/expr/comfort_seek/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/comfort_seek/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_proud": {
+     "main": "assets/orig_expr/juanjuan/expr/proud/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/proud/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/proud/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_celebrate": {
+     "main": "assets/orig_expr/juanjuan/expr/celebrate/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/celebrate/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/celebrate/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_embarrassed": {
+     "main": "assets/orig_expr/juanjuan/expr/embarrassed/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/embarrassed/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/embarrassed/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_goodnight": {
+     "main": "assets/orig_expr/juanjuan/expr/goodnight/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/goodnight/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/goodnight/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_lieflat": {
+     "main": "assets/orig_expr/juanjuan/expr/lieflat/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/lieflat/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/lieflat/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_confused": {
+     "main": "assets/orig_expr/juanjuan/expr/confused/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/confused/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/confused/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_dismissive": {
+     "main": "assets/orig_expr/juanjuan/expr/dismissive/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/dismissive/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/dismissive/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_refuse": {
+     "main": "assets/orig_expr/juanjuan/expr/refuse/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/refuse/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/refuse/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_busywait": {
+     "main": "assets/orig_expr/juanjuan/expr/busywait/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/busywait/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/busywait/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_facepalm.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_dazed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_snicker.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_wail.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_eyeroll.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_rendered/juanjuan_expr_sigh.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/juanjuan_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/orig_expr/juanjuan/expr/applause/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/applause/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/orig_expr/juanjuan/expr/fist_salute/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/fist_salute/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/orig_expr/juanjuan/expr/cheer_on/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/cheer_on/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/orig_expr/juanjuan/expr/spectate/vertex.png",
+     "gif": "assets/orig_expr/juanjuan/expr/spectate/anim.gif",
+     "fxDir": "assets/orig_expr/juanjuan/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    }
+   }
+  },
+  "doudou": {
+   "name": "豆豆",
+   "kind": "original",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_rendered/doudou_expr_happy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_happy.png",
+     "source": "rendered"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_rendered/doudou_expr_joy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_joy.png",
+     "source": "rendered"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_rendered/doudou_expr_shy_love.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_shy_love.png",
+     "source": "rendered"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_rendered/doudou_expr_star_eyes.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_star_eyes.png",
+     "source": "rendered"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_rendered/doudou_expr_tired.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_tired.png",
+     "source": "rendered"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_rendered/doudou_expr_yawn.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_yawn.png",
+     "source": "rendered"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_rendered/doudou_expr_annoyed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_annoyed.png",
+     "source": "rendered"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_rendered/doudou_expr_angry.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_angry.png",
+     "source": "rendered"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_rendered/doudou_expr_sad.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_sad.png",
+     "source": "rendered"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_rendered/doudou_expr_wronged.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_wronged.png",
+     "source": "rendered"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_rendered/doudou_expr_surprised.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_surprised.png",
+     "source": "rendered"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_rendered/doudou_expr_dizzy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_dizzy.png",
+     "source": "rendered"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_rendered/doudou_expr_thinking.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_thinking.png",
+     "source": "rendered"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_rendered/doudou_expr_kiss.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_kiss.png",
+     "source": "rendered"
+    },
+    "expr_greeting": {
+     "main": "assets/orig_expr/doudou/expr/greeting/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/greeting/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/greeting/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_agree": {
+     "main": "assets/orig_expr/doudou/expr/agree/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/agree/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/agree/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_thanks": {
+     "main": "assets/orig_expr/doudou/expr/thanks/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/thanks/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/thanks/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_give": {
+     "main": "assets/orig_expr/doudou/expr/comfort_give/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/comfort_give/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/comfort_give/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/orig_expr/doudou/expr/comfort_seek/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/comfort_seek/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_proud": {
+     "main": "assets/orig_expr/doudou/expr/proud/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/proud/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/proud/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_celebrate": {
+     "main": "assets/orig_expr/doudou/expr/celebrate/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/celebrate/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/celebrate/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_embarrassed": {
+     "main": "assets/orig_expr/doudou/expr/embarrassed/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/embarrassed/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/embarrassed/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_goodnight": {
+     "main": "assets/orig_expr/doudou/expr/goodnight/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/goodnight/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/goodnight/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_lieflat": {
+     "main": "assets/orig_expr/doudou/expr/lieflat/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/lieflat/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/lieflat/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_confused": {
+     "main": "assets/orig_expr/doudou/expr/confused/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/confused/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/confused/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_dismissive": {
+     "main": "assets/orig_expr/doudou/expr/dismissive/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/dismissive/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/dismissive/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_refuse": {
+     "main": "assets/orig_expr/doudou/expr/refuse/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/refuse/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/refuse/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_busywait": {
+     "main": "assets/orig_expr/doudou/expr/busywait/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/busywait/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/busywait/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_rendered/doudou_expr_facepalm.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_rendered/doudou_expr_dazed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_rendered/doudou_expr_snicker.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_rendered/doudou_expr_wail.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_rendered/doudou_expr_eyeroll.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_rendered/doudou_expr_sigh.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/doudou_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/orig_expr/doudou/expr/applause/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/applause/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/orig_expr/doudou/expr/fist_salute/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/fist_salute/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/orig_expr/doudou/expr/cheer_on/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/cheer_on/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/orig_expr/doudou/expr/spectate/vertex.png",
+     "gif": "assets/orig_expr/doudou/expr/spectate/anim.gif",
+     "fxDir": "assets/orig_expr/doudou/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    }
+   }
+  },
+  "mitata": {
+   "name": "蜜塌塌",
+   "kind": "original",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_rendered/mitata_expr_happy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_happy.png",
+     "source": "rendered"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_rendered/mitata_expr_joy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_joy.png",
+     "source": "rendered"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_rendered/mitata_expr_shy_love.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_shy_love.png",
+     "source": "rendered"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_rendered/mitata_expr_star_eyes.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_star_eyes.png",
+     "source": "rendered"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_rendered/mitata_expr_tired.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_tired.png",
+     "source": "rendered"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_rendered/mitata_expr_yawn.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_yawn.png",
+     "source": "rendered"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_rendered/mitata_expr_annoyed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_annoyed.png",
+     "source": "rendered"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_rendered/mitata_expr_angry.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_angry.png",
+     "source": "rendered"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_rendered/mitata_expr_sad.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_sad.png",
+     "source": "rendered"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_rendered/mitata_expr_wronged.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_wronged.png",
+     "source": "rendered"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_rendered/mitata_expr_surprised.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_surprised.png",
+     "source": "rendered"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_rendered/mitata_expr_dizzy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_dizzy.png",
+     "source": "rendered"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_rendered/mitata_expr_thinking.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_thinking.png",
+     "source": "rendered"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_rendered/mitata_expr_kiss.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_kiss.png",
+     "source": "rendered"
+    },
+    "expr_greeting": {
+     "main": "assets/orig_expr/mitata/expr/greeting/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/greeting/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/greeting/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_agree": {
+     "main": "assets/orig_expr/mitata/expr/agree/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/agree/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/agree/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_thanks": {
+     "main": "assets/orig_expr/mitata/expr/thanks/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/thanks/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/thanks/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_give": {
+     "main": "assets/orig_expr/mitata/expr/comfort_give/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/comfort_give/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/comfort_give/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/orig_expr/mitata/expr/comfort_seek/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/comfort_seek/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_proud": {
+     "main": "assets/orig_expr/mitata/expr/proud/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/proud/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/proud/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_celebrate": {
+     "main": "assets/orig_expr/mitata/expr/celebrate/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/celebrate/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/celebrate/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_embarrassed": {
+     "main": "assets/orig_expr/mitata/expr/embarrassed/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/embarrassed/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/embarrassed/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_goodnight": {
+     "main": "assets/orig_expr/mitata/expr/goodnight/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/goodnight/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/goodnight/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_lieflat": {
+     "main": "assets/orig_expr/mitata/expr/lieflat/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/lieflat/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/lieflat/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_confused": {
+     "main": "assets/orig_expr/mitata/expr/confused/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/confused/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/confused/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_dismissive": {
+     "main": "assets/orig_expr/mitata/expr/dismissive/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/dismissive/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/dismissive/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_refuse": {
+     "main": "assets/orig_expr/mitata/expr/refuse/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/refuse/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/refuse/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_busywait": {
+     "main": "assets/orig_expr/mitata/expr/busywait/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/busywait/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/busywait/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_rendered/mitata_expr_facepalm.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_rendered/mitata_expr_dazed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_rendered/mitata_expr_snicker.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_rendered/mitata_expr_wail.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_rendered/mitata_expr_eyeroll.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_rendered/mitata_expr_sigh.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mitata_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/orig_expr/mitata/expr/applause/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/applause/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/orig_expr/mitata/expr/fist_salute/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/fist_salute/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/orig_expr/mitata/expr/cheer_on/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/cheer_on/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/orig_expr/mitata/expr/spectate/vertex.png",
+     "gif": "assets/orig_expr/mitata/expr/spectate/anim.gif",
+     "fxDir": "assets/orig_expr/mitata/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    }
+   }
+  },
+  "tuanjiu": {
+   "name": "团啾",
+   "kind": "original",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_happy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_happy.png",
+     "source": "rendered"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_joy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_joy.png",
+     "source": "rendered"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_shy_love.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_shy_love.png",
+     "source": "rendered"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_star_eyes.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_star_eyes.png",
+     "source": "rendered"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_tired.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_tired.png",
+     "source": "rendered"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_yawn.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_yawn.png",
+     "source": "rendered"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_annoyed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_annoyed.png",
+     "source": "rendered"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_angry.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_angry.png",
+     "source": "rendered"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_sad.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_sad.png",
+     "source": "rendered"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_wronged.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_wronged.png",
+     "source": "rendered"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_surprised.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_surprised.png",
+     "source": "rendered"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_dizzy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_dizzy.png",
+     "source": "rendered"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_thinking.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_thinking.png",
+     "source": "rendered"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_kiss.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_kiss.png",
+     "source": "rendered"
+    },
+    "expr_greeting": {
+     "main": "assets/orig_expr/tuanjiu/expr/greeting/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/greeting/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/greeting/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_agree": {
+     "main": "assets/orig_expr/tuanjiu/expr/agree/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/agree/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/agree/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_thanks": {
+     "main": "assets/orig_expr/tuanjiu/expr/thanks/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/thanks/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/thanks/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_give": {
+     "main": "assets/orig_expr/tuanjiu/expr/comfort_give/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/comfort_give/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/comfort_give/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/orig_expr/tuanjiu/expr/comfort_seek/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/comfort_seek/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_proud": {
+     "main": "assets/orig_expr/tuanjiu/expr/proud/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/proud/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/proud/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_celebrate": {
+     "main": "assets/orig_expr/tuanjiu/expr/celebrate/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/celebrate/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/celebrate/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_embarrassed": {
+     "main": "assets/orig_expr/tuanjiu/expr/embarrassed/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/embarrassed/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/embarrassed/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_goodnight": {
+     "main": "assets/orig_expr/tuanjiu/expr/goodnight/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/goodnight/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/goodnight/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_lieflat": {
+     "main": "assets/orig_expr/tuanjiu/expr/lieflat/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/lieflat/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/lieflat/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_confused": {
+     "main": "assets/orig_expr/tuanjiu/expr/confused/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/confused/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/confused/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_dismissive": {
+     "main": "assets/orig_expr/tuanjiu/expr/dismissive/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/dismissive/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/dismissive/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_refuse": {
+     "main": "assets/orig_expr/tuanjiu/expr/refuse/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/refuse/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/refuse/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_busywait": {
+     "main": "assets/orig_expr/tuanjiu/expr/busywait/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/busywait/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/busywait/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_facepalm.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_dazed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_snicker.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_wail.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_eyeroll.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_rendered/tuanjiu_expr_sigh.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/tuanjiu_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/orig_expr/tuanjiu/expr/applause/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/applause/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/orig_expr/tuanjiu/expr/fist_salute/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/fist_salute/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/orig_expr/tuanjiu/expr/cheer_on/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/cheer_on/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/orig_expr/tuanjiu/expr/spectate/vertex.png",
+     "gif": "assets/orig_expr/tuanjiu/expr/spectate/anim.gif",
+     "fxDir": "assets/orig_expr/tuanjiu/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    }
+   }
+  },
+  "mianmian": {
+   "name": "棉棉",
+   "kind": "original",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_happy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_happy.png",
+     "source": "rendered"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_joy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_joy.png",
+     "source": "rendered"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_shy_love.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_shy_love.png",
+     "source": "rendered"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_star_eyes.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_star_eyes.png",
+     "source": "rendered"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_tired.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_tired.png",
+     "source": "rendered"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_yawn.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_yawn.png",
+     "source": "rendered"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_annoyed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_annoyed.png",
+     "source": "rendered"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_angry.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_angry.png",
+     "source": "rendered"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_sad.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_sad.png",
+     "source": "rendered"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_wronged.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_wronged.png",
+     "source": "rendered"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_surprised.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_surprised.png",
+     "source": "rendered"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_dizzy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_dizzy.png",
+     "source": "rendered"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_thinking.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_thinking.png",
+     "source": "rendered"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_kiss.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_kiss.png",
+     "source": "rendered"
+    },
+    "expr_greeting": {
+     "main": "assets/orig_expr/mianmian/expr/greeting/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/greeting/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/greeting/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_agree": {
+     "main": "assets/orig_expr/mianmian/expr/agree/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/agree/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/agree/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_thanks": {
+     "main": "assets/orig_expr/mianmian/expr/thanks/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/thanks/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/thanks/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_give": {
+     "main": "assets/orig_expr/mianmian/expr/comfort_give/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/comfort_give/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/comfort_give/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/orig_expr/mianmian/expr/comfort_seek/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/comfort_seek/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_proud": {
+     "main": "assets/orig_expr/mianmian/expr/proud/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/proud/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/proud/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_celebrate": {
+     "main": "assets/orig_expr/mianmian/expr/celebrate/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/celebrate/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/celebrate/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_embarrassed": {
+     "main": "assets/orig_expr/mianmian/expr/embarrassed/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/embarrassed/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/embarrassed/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_goodnight": {
+     "main": "assets/orig_expr/mianmian/expr/goodnight/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/goodnight/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/goodnight/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_lieflat": {
+     "main": "assets/orig_expr/mianmian/expr/lieflat/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/lieflat/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/lieflat/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_confused": {
+     "main": "assets/orig_expr/mianmian/expr/confused/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/confused/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/confused/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_dismissive": {
+     "main": "assets/orig_expr/mianmian/expr/dismissive/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/dismissive/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/dismissive/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_refuse": {
+     "main": "assets/orig_expr/mianmian/expr/refuse/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/refuse/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/refuse/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_busywait": {
+     "main": "assets/orig_expr/mianmian/expr/busywait/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/busywait/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/busywait/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_facepalm.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_dazed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_snicker.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_wail.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_eyeroll.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_rendered/mianmian_expr_sigh.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/mianmian_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/orig_expr/mianmian/expr/applause/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/applause/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/orig_expr/mianmian/expr/fist_salute/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/fist_salute/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/orig_expr/mianmian/expr/cheer_on/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/cheer_on/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/orig_expr/mianmian/expr/spectate/vertex.png",
+     "gif": "assets/orig_expr/mianmian/expr/spectate/anim.gif",
+     "fxDir": "assets/orig_expr/mianmian/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    }
+   }
+  },
+  "wenwen": {
+   "name": "温温",
+   "kind": "original",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_happy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_happy.png",
+     "source": "rendered"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_joy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_joy.png",
+     "source": "rendered"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_shy_love.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_shy_love.png",
+     "source": "rendered"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_star_eyes.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_star_eyes.png",
+     "source": "rendered"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_tired.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_tired.png",
+     "source": "rendered"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_yawn.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_yawn.png",
+     "source": "rendered"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_annoyed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_annoyed.png",
+     "source": "rendered"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_angry.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_angry.png",
+     "source": "rendered"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_sad.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_sad.png",
+     "source": "rendered"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_wronged.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_wronged.png",
+     "source": "rendered"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_surprised.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_surprised.png",
+     "source": "rendered"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_dizzy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_dizzy.png",
+     "source": "rendered"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_thinking.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_thinking.png",
+     "source": "rendered"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_kiss.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_kiss.png",
+     "source": "rendered"
+    },
+    "expr_greeting": {
+     "main": "assets/orig_expr/wenwen/expr/greeting/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/greeting/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/greeting/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_agree": {
+     "main": "assets/orig_expr/wenwen/expr/agree/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/agree/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/agree/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_thanks": {
+     "main": "assets/orig_expr/wenwen/expr/thanks/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/thanks/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/thanks/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_give": {
+     "main": "assets/orig_expr/wenwen/expr/comfort_give/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/comfort_give/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/comfort_give/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/orig_expr/wenwen/expr/comfort_seek/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/comfort_seek/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_proud": {
+     "main": "assets/orig_expr/wenwen/expr/proud/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/proud/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/proud/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_celebrate": {
+     "main": "assets/orig_expr/wenwen/expr/celebrate/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/celebrate/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/celebrate/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_embarrassed": {
+     "main": "assets/orig_expr/wenwen/expr/embarrassed/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/embarrassed/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/embarrassed/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_goodnight": {
+     "main": "assets/orig_expr/wenwen/expr/goodnight/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/goodnight/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/goodnight/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_lieflat": {
+     "main": "assets/orig_expr/wenwen/expr/lieflat/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/lieflat/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/lieflat/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_confused": {
+     "main": "assets/orig_expr/wenwen/expr/confused/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/confused/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/confused/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_dismissive": {
+     "main": "assets/orig_expr/wenwen/expr/dismissive/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/dismissive/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/dismissive/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_refuse": {
+     "main": "assets/orig_expr/wenwen/expr/refuse/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/refuse/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/refuse/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_busywait": {
+     "main": "assets/orig_expr/wenwen/expr/busywait/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/busywait/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/busywait/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_facepalm.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_dazed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_snicker.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_wail.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_eyeroll.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_rendered/wenwen_expr_sigh.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/wenwen_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/orig_expr/wenwen/expr/applause/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/applause/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/orig_expr/wenwen/expr/fist_salute/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/fist_salute/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/orig_expr/wenwen/expr/cheer_on/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/cheer_on/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/orig_expr/wenwen/expr/spectate/vertex.png",
+     "gif": "assets/orig_expr/wenwen/expr/spectate/anim.gif",
+     "fxDir": "assets/orig_expr/wenwen/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    }
+   }
+  },
+  "pengpeng": {
+   "name": "蓬蓬",
+   "kind": "original",
+   "cells": {
+    "expr_happy": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_happy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_happy.png",
+     "source": "rendered"
+    },
+    "expr_joy": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_joy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_joy.png",
+     "source": "rendered"
+    },
+    "expr_shy_love": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_shy_love.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_shy_love.png",
+     "source": "rendered"
+    },
+    "expr_star_eyes": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_star_eyes.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_star_eyes.png",
+     "source": "rendered"
+    },
+    "expr_tired": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_tired.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_tired.png",
+     "source": "rendered"
+    },
+    "expr_yawn": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_yawn.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_yawn.png",
+     "source": "rendered"
+    },
+    "expr_annoyed": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_annoyed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_annoyed.png",
+     "source": "rendered"
+    },
+    "expr_angry": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_angry.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_angry.png",
+     "source": "rendered"
+    },
+    "expr_sad": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_sad.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_sad.png",
+     "source": "rendered"
+    },
+    "expr_wronged": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_wronged.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_wronged.png",
+     "source": "rendered"
+    },
+    "expr_surprised": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_surprised.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_surprised.png",
+     "source": "rendered"
+    },
+    "expr_dizzy": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_dizzy.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_dizzy.png",
+     "source": "rendered"
+    },
+    "expr_thinking": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_thinking.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_thinking.png",
+     "source": "rendered"
+    },
+    "expr_kiss": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_kiss.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_kiss.png",
+     "source": "rendered"
+    },
+    "expr_greeting": {
+     "main": "assets/orig_expr/pengpeng/expr/greeting/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/greeting/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/greeting/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_agree": {
+     "main": "assets/orig_expr/pengpeng/expr/agree/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/agree/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/agree/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_thanks": {
+     "main": "assets/orig_expr/pengpeng/expr/thanks/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/thanks/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/thanks/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_give": {
+     "main": "assets/orig_expr/pengpeng/expr/comfort_give/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/comfort_give/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/comfort_give/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_comfort_seek": {
+     "main": "assets/orig_expr/pengpeng/expr/comfort_seek/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/comfort_seek/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/comfort_seek/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_proud": {
+     "main": "assets/orig_expr/pengpeng/expr/proud/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/proud/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/proud/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_celebrate": {
+     "main": "assets/orig_expr/pengpeng/expr/celebrate/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/celebrate/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/celebrate/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_embarrassed": {
+     "main": "assets/orig_expr/pengpeng/expr/embarrassed/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/embarrassed/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/embarrassed/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_goodnight": {
+     "main": "assets/orig_expr/pengpeng/expr/goodnight/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/goodnight/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/goodnight/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_lieflat": {
+     "main": "assets/orig_expr/pengpeng/expr/lieflat/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/lieflat/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/lieflat/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_confused": {
+     "main": "assets/orig_expr/pengpeng/expr/confused/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/confused/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/confused/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_dismissive": {
+     "main": "assets/orig_expr/pengpeng/expr/dismissive/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/dismissive/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/dismissive/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_refuse": {
+     "main": "assets/orig_expr/pengpeng/expr/refuse/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/refuse/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/refuse/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_busywait": {
+     "main": "assets/orig_expr/pengpeng/expr/busywait/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/busywait/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/busywait/fx",
+     "source": "expr_detail_wave"
+    },
+    "expr_facepalm": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_facepalm.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_facepalm.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_dazed": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_dazed.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_dazed.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_snicker": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_snicker.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_snicker.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_wail": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_wail.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_wail.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_eyeroll": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_eyeroll.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_eyeroll.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_sigh": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_sigh.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_sigh.png",
+     "source": "expr_fill_wave"
+    },
+    "expr_applause": {
+     "main": "assets/orig_expr/pengpeng/expr/applause/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/applause/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/applause/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_fist_salute": {
+     "main": "assets/orig_expr/pengpeng/expr/fist_salute/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/fist_salute/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/fist_salute/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_cheer_on": {
+     "main": "assets/orig_expr/pengpeng/expr/cheer_on/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/cheer_on/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/cheer_on/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_spectate": {
+     "main": "assets/orig_expr/pengpeng/expr/spectate/vertex.png",
+     "gif": "assets/orig_expr/pengpeng/expr/spectate/anim.gif",
+     "fxDir": "assets/orig_expr/pengpeng/expr/spectate/fx",
+     "source": "expr_fill_wave"
+    },
+    "expr_slump": {
+     "main": "assets/expr_faces_rendered/pengpeng_expr_slump.webp",
+     "alpha": "assets/expr_faces_rendered_alpha/pengpeng_expr_slump.png",
+     "source": "rendered"
+    }
+   }
+  }
+ }
+}

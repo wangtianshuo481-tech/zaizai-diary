@@ -1,0 +1,414 @@
+{
+ "version": "1.0",
+ "generatedAt": "2026-12-28",
+ "scenes": [
+  {
+   "id": "sakura",
+   "catalogId": "cat_backdrop_01",
+   "name": "樱花树下",
+   "file": "assets/scenes/sakura.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-76b3d74a-de56-4585-92ac-972fd82fa21f.webp",
+   "ground": {
+    "floorY": 0.88,
+    "petH": 690,
+    "light": "left",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "beach_sunset",
+   "catalogId": "cat_backdrop_02",
+   "name": "海边黄昏",
+   "file": "assets/scenes/beach_sunset.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-d62e905e-d5c3-41e8-b442-0c510ee6d9c6.webp",
+   "ground": {
+    "floorY": 0.9,
+    "petH": 660,
+    "light": "center",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "starry_night",
+   "catalogId": "cat_backdrop_03",
+   "name": "星空夜幕",
+   "file": "assets/scenes/starry_night.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-ac287fed-e5a9-4d49-bde6-d39e4743ff65.webp",
+   "ground": {
+    "floorY": 0.86,
+    "petH": 660,
+    "light": "right",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "rainbow_meadow",
+   "catalogId": "cat_backdrop_04",
+   "name": "彩虹草地",
+   "file": "assets/scenes/rainbow_meadow.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-bf6944ff-c20e-437f-b94a-694145a03bd2.webp",
+   "ground": {
+    "floorY": 0.88,
+    "petH": 650,
+    "light": "center",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "snow_town",
+   "catalogId": "cat_backdrop_05",
+   "name": "雪夜小镇",
+   "file": "assets/scenes/snow_town.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-0e7d86df-96b8-4664-8d16-c5aa21b6ac9e.webp",
+   "ground": {
+    "floorY": 0.88,
+    "petH": 680,
+    "light": "left",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "cafe_window",
+   "catalogId": "cat_backdrop_06",
+   "name": "咖啡馆窗边",
+   "file": "assets/scenes/cafe_window.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-b1471be7-dbda-4a0c-9895-13080672053a.webp",
+   "ground": {
+    "floorY": 0.9,
+    "petH": 660,
+    "light": "left",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "library_corner",
+   "catalogId": "cat_backdrop_07",
+   "name": "图书馆角",
+   "file": "assets/scenes/library_corner.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-e72e7083-ff5e-4299-90d7-e6e509258b56.webp",
+   "ground": {
+    "floorY": 0.88,
+    "petH": 650,
+    "light": "right",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "park_gate",
+   "catalogId": "cat_backdrop_08",
+   "name": "游乐园门口",
+   "file": "assets/scenes/park_gate.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-df562a5d-4abd-4677-aa8b-40a7aae14080.webp",
+   "ground": {
+    "floorY": 0.88,
+    "petH": 670,
+    "light": "center",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "rice_field",
+   "catalogId": "cat_backdrop_09",
+   "name": "稻田乡间",
+   "file": "assets/scenes/rice_field.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-a2f4669f-79bb-42df-92dd-a26d4893e369.webp",
+   "ground": {
+    "floorY": 0.9,
+    "petH": 630,
+    "light": "right",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "stage_spotlight",
+   "catalogId": "cat_backdrop_10",
+   "name": "舞台聚光灯",
+   "file": "assets/scenes/stage_spotlight.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-dd301df1-409d-4215-8a7f-b1566d33d2f7.webp",
+   "ground": {
+    "floorY": 0.84,
+    "petH": 620,
+    "light": "center",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "picnic_spring",
+   "catalogId": null,
+   "name": "春日野餐",
+   "file": "assets/scenes/picnic_spring.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": false,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-5608029f-89fb-4997-861e-9c5d41eb757e.webp",
+   "ground": {
+    "floorY": 0.86,
+    "petH": 670,
+    "light": "left",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "moon_camp",
+   "catalogId": null,
+   "name": "月夜露营",
+   "file": "assets/scenes/moon_camp.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": false,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-27ec2f48-3193-41a4-b2d5-a562f08bf4da.webp",
+   "ground": {
+    "floorY": 0.88,
+    "petH": 660,
+    "light": "center",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "th_picnic",
+   "catalogId": "cat_scene_01",
+   "name": "春日野餐·花海",
+   "file": "assets/scenes/th_picnic.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-69e9d0c7-3c15-44fd-b6a5-9dab94011093.webp",
+   "wave": 4,
+   "ground": {
+    "floorY": 0.86,
+    "petH": 670,
+    "light": "left",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "th_island",
+   "catalogId": "cat_scene_02",
+   "name": "夏日海岛",
+   "file": "assets/scenes/th_island.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-5d742f72-f62e-46bb-815e-72669c1910e9.webp",
+   "wave": 4,
+   "ground": {
+    "floorY": 0.88,
+    "petH": 660,
+    "light": "left",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "th_maple",
+   "catalogId": "cat_scene_03",
+   "name": "秋日枫林",
+   "file": "assets/scenes/th_maple.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-21322fb6-488d-4737-abc4-f09248bfd041.webp",
+   "wave": 4,
+   "ground": {
+    "floorY": 0.9,
+    "petH": 660,
+    "light": "center",
+    "grade": 1.0
+   },
+   "note_fix4": "新底板光源在画面中央远景, ground.light 由 right 修正为 center (目检)"
+  },
+  {
+   "id": "th_winterroom",
+   "catalogId": "cat_scene_04",
+   "name": "冬日暖屋",
+   "file": "assets/scenes/th_winterroom.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-47da4f40-7919-42c5-8547-c0666cfcf078.webp",
+   "wave": 4,
+   "ground": {
+    "floorY": 0.9,
+    "petH": 650,
+    "light": "left",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "th_birthday",
+   "catalogId": "cat_scene_05",
+   "name": "生日派对",
+   "file": "assets/scenes/th_birthday.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-13aa0690-676b-406b-9514-1fccd0f97fae.webp",
+   "wave": 4,
+   "ground": {
+    "floorY": 0.88,
+    "petH": 670,
+    "light": "center",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "th_fireworks",
+   "catalogId": "cat_scene_06",
+   "name": "跨年烟花",
+   "file": "assets/scenes/th_fireworks.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-7868c365-217d-4e8a-9808-347786a112e2.webp",
+   "wave": 4,
+   "ground": {
+    "floorY": 0.9,
+    "petH": 640,
+    "light": "center",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "th_graduation",
+   "catalogId": "cat_scene_07",
+   "name": "毕业纪念",
+   "file": "assets/scenes/th_graduation.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-9f0b0612-ac93-40a4-b8b5-79d336b09acd.webp",
+   "wave": 4,
+   "ground": {
+    "floorY": 0.88,
+    "petH": 670,
+    "light": "left",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "th_mooncamp",
+   "catalogId": "cat_scene_08",
+   "name": "月夜露营·星河",
+   "file": "assets/scenes/th_mooncamp.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": true,
+   "style": "肉色+3D 定版渲染 (2026-12-30 修复波四按暖屋样板规格逐张重出: 地面线/中央落点/光向/奶油暖调)",
+   "sourceGrid": "media-generation-empty-background-plate-for-a-c-0-e01f6596-961a-42d7-b912-5ddb4ba0344a.webp",
+   "wave": 4,
+   "ground": {
+    "floorY": 0.88,
+    "petH": 660,
+    "light": "right",
+    "grade": 1.0
+   }
+  },
+  {
+   "id": "home_warm",
+   "catalogId": "cat_scene_09",
+   "name": "暖屋客厅",
+   "file": "assets/scenes/home_warm.webp",
+   "size": [
+    1312,
+    960
+   ],
+   "inMatrix": false,
+   "style": "肉色+3D 定版渲染 (2026-12-30 场景融合整改样板:地板面/光向/留白按接地规格出图)",
+   "ground": {
+    "floorY": 0.865,
+    "petH": 640,
+    "light": "left",
+    "grade": 0.4
+   },
+   "note": "主场景样板:宠物站在地毯上,脚线 floorY=0.865;其余场景底板重做照此规格(见 docs/shots_ground_touch/DONE.md)"
+  }
+ ]
+}

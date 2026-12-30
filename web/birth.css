@@ -1,0 +1,18 @@
+/* 生崽独立页样式：浅底深字高对比，只服务 birth.html，不改全局样式。 */
+.birth-page { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px;
+  color: #1a1a1a; background: #fffdf5; font-size: 16px; line-height: 1.65; }
+.birth-page h1 { font-size: 24px; margin: 8px 0 4px; }
+.birth-page h2 { font-size: 19px; margin: 0 0 6px; }
+.birth-kicker { color: #6b5d1e; font-size: 13px; letter-spacing: .08em; }
+.birth-face { background: #ffffff; border: 1px solid #e5ddc3; border-radius: 12px;
+  padding: 16px 18px; margin: 14px 0; box-shadow: 0 1px 3px rgba(60,50,10,.08); }
+.birth-face .tag { display: inline-block; background: #ffda62; color: #1a1a1a;
+  border-radius: 999px; padding: 1px 10px; font-size: 13px; margin-bottom: 6px; }
+.birth-face blockquote { margin: 8px 0; padding: 8px 12px; background: #fff8dc;
+  border-left: 4px solid #ffda62; border-radius: 0 8px 8px 0; }
+.birth-face ul { margin: 6px 0; padding-left: 20px; }
+.birth-pets { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+.birth-pets button { background: #ffffff; color: #1a1a1a; border: 1px solid #cbbf8f;
+  border-radius: 999px; padding: 7px 16px; font-size: 15px; cursor: pointer; }
+.birth-pets button.active { background: #1a1a1a; color: #ffffff; border-color: #1a1a1a; }
+.birth-note { color: #555; font-size: 14px; }

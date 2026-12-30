@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>家里添新成员 · 崽崽 Diary</title>
+<link rel="stylesheet" href="birth.css">
+</head>
+<body>
+<main class="birth-page">
+<div id="birth-boot" role="status" style="padding:32px 20px;text-align:center;color:#444"><p style="font-size:17px;margin:0 0 8px">正在打开新成员这一页…</p></div>
+<p class="birth-kicker">崽崽 Diary · 新成员</p>
+<h1>日子一起过得多了，家里添新成员</h1>
+<p>新成员是两只宠物一起过日子结出的果子：它们一起出门、一起收着小宝物、一起带回见闻，经历攒在一起，家里就会迎来一个有自己脾气的小家伙。选两只宠物，看看它们一起走到了哪一步。</p>
+<div id="birth-pets" class="birth-pets"></div>
+<section class="birth-face" id="face-progress" data-face="progress"></section>
+<section class="birth-face" id="face-birth" data-face="birth"></section>
+<section class="birth-face" id="face-child" data-face="child"></section>
+<p class="birth-note">新成员只看两只宠物一起真实过过的日子：一起的经历都在各自的账本里记着，这里只是把它们摆在一起看。日子由它们自己慢慢过，这页只负责把走到的地方如实摆出来。</p>
+</main>
+<noscript>请启用 JavaScript</noscript>
+<script src="../shared/profiles.js"></script>
+<script src="../shared/pet.js"></script>
+<script src="../shared/petPersona.js"></script>
+<script src="../shared/never_disappoint.js"></script>
+<script src="../shared/memory.js"></script>
+<script src="../shared/birth.js"></script>
+<script src="../shared/birth_wire.js"></script>
+<script src="birth.js"></script>
+<script>
+setTimeout(function () {
+  var boot = document.getElementById('birth-boot')
+  if (!boot) return
+  boot.innerHTML = '<p style="font-size:17px;margin:0 0 8px">页面加载失败了</p>' +
+    '<p style="margin:0 0 14px">需要的页面文件没能加载进来，可能是网络不稳定。数据都还在，请重新加载试试。</p>' +
+    '<button type="button" onclick="location.reload()" style="background:#1a1a1a;color:#fff;border:0;border-radius:6px;padding:9px 22px;font-size:15px;cursor:pointer">重新加载</button>'
+}, 1000)
+</script>
+</body>
+</html>

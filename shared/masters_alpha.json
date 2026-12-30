@@ -1,0 +1,190 @@
+{
+ "version": "5.0",
+ "generatedAt": "2026-12-28",
+ "pipeline": "tools/chroma_masters.py",
+ "note": "带 alpha 的母图正本 (base+dressed); v5 品红底色键抠图(逐图采样键色+去溢色), 根治 v3/v4 白毛贴奶油底的系统性咬缺。合成链优先消费本目录。",
+ "masters": [
+  {
+   "char": "doudou",
+   "name": "豆豆",
+   "kind": "base",
+   "file": "assets/masters_alpha/02_doudou_base.png",
+   "size": [
+    1408,
+    1760
+   ],
+   "fgFrac": 0.383,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-3e8de3fa-32a7-4e7d-9437-7fb00f566821.webp"
+  },
+  {
+   "char": "doudou",
+   "name": "豆豆",
+   "kind": "dressed",
+   "file": "assets/masters_alpha/02_doudou_dressed.png",
+   "size": [
+    1408,
+    1760
+   ],
+   "fgFrac": 0.414,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-0d35c515-dd3f-4b37-b81e-ddd0d3f31084.webp"
+  },
+  {
+   "char": "juanjuan",
+   "name": "卷卷",
+   "kind": "base",
+   "file": "assets/masters_alpha/01_juanjuan_base.png",
+   "size": [
+    1408,
+    1760
+   ],
+   "fgFrac": 0.464,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-088a3af5-b3cb-469e-9ff3-ed55b27efe51.webp"
+  },
+  {
+   "char": "juanjuan",
+   "name": "卷卷",
+   "kind": "dressed",
+   "file": "assets/masters_alpha/01_juanjuan_dressed.png",
+   "size": [
+    1408,
+    1760
+   ],
+   "fgFrac": 0.467,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-03c8ea9a-1962-42a9-93bc-fc716ae15852.webp"
+  },
+  {
+   "char": "mianmian",
+   "name": "棉棉",
+   "kind": "base",
+   "file": "assets/masters_alpha/05_mianmian_base.png",
+   "size": [
+    1600,
+    1600
+   ],
+   "fgFrac": 0.291,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-6dc712fb-3a04-4217-ae92-8a3b5dc42729.webp"
+  },
+  {
+   "char": "mianmian",
+   "name": "棉棉",
+   "kind": "dressed",
+   "file": "assets/masters_alpha/05_mianmian_dressed.png",
+   "size": [
+    1600,
+    1600
+   ],
+   "fgFrac": 0.303,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-b7ca5732-5fbf-44d2-b2fb-8aa07ab9149b.webp"
+  },
+  {
+   "char": "mitata",
+   "name": "蜜塌塌",
+   "kind": "base",
+   "file": "assets/masters_alpha/03_mitata_base.png",
+   "size": [
+    1408,
+    1760
+   ],
+   "fgFrac": 0.376,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-f1a86e50-e2ee-43da-8bea-f648796b72c1.webp"
+  },
+  {
+   "char": "mitata",
+   "name": "蜜塌塌",
+   "kind": "dressed",
+   "file": "assets/masters_alpha/03_mitata_dressed.png",
+   "size": [
+    1408,
+    1760
+   ],
+   "fgFrac": 0.383,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-47a2e9dd-1e7c-419a-ab43-d9ab7df92c6f.webp"
+  },
+  {
+   "char": "pengpeng",
+   "name": "蓬蓬",
+   "kind": "base",
+   "file": "assets/masters_alpha/07_pengpeng_base.png",
+   "size": [
+    1600,
+    1600
+   ],
+   "fgFrac": 0.476,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-c8611c0f-c2f2-4310-8ab4-008fbbbd0a2d.webp"
+  },
+  {
+   "char": "pengpeng",
+   "name": "蓬蓬",
+   "kind": "dressed",
+   "file": "assets/masters_alpha/07_pengpeng_dressed.png",
+   "size": [
+    1600,
+    1600
+   ],
+   "fgFrac": 0.477,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-9e25ebe5-dc0e-418e-a838-1675981ae2f3.webp"
+  },
+  {
+   "char": "tuanjiu",
+   "name": "团啾",
+   "kind": "base",
+   "file": "assets/masters_alpha/04_tuanjiu_base.png",
+   "size": [
+    1600,
+    1600
+   ],
+   "fgFrac": 0.379,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-8eefa897-2513-4978-b885-e865b8204727.webp"
+  },
+  {
+   "char": "tuanjiu",
+   "name": "团啾",
+   "kind": "dressed",
+   "file": "assets/masters_alpha/04_tuanjiu_dressed.png",
+   "size": [
+    1600,
+    1600
+   ],
+   "fgFrac": 0.381,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-be92c47b-df16-48d4-b47d-ddb17643fafd.webp"
+  },
+  {
+   "char": "wenwen",
+   "name": "温温",
+   "kind": "base",
+   "file": "assets/masters_alpha/06_wenwen_base.png",
+   "size": [
+    1792,
+    1344
+   ],
+   "fgFrac": 0.466,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-ef2f30b1-18fb-4819-a3c2-e2843a2d64e3.webp"
+  },
+  {
+   "char": "wenwen",
+   "name": "温温",
+   "kind": "dressed",
+   "file": "assets/masters_alpha/06_wenwen_dressed.png",
+   "size": [
+    1792,
+    1344
+   ],
+   "fgFrac": 0.468,
+   "pipeline": "tools/chroma_masters.py",
+   "source": "assets_src/magenta/media-generation-take-the-plush-character-in-th-0-b9e39c71-9a0a-47b8-aa24-0997d925fafd.webp"
+  }
+ ]
+}

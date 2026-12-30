@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>崽崽 Diary</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="share.css">
+<link rel="preload" href="../assets/rabbit/masters/peek.png" as="image">
+</head>
+<body>
+<header>
+<a class="brand" href="#/home"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffda62" stroke="currentColor" stroke-width="2" d="M20 5Q32 -4 32 10Q46 15 35 23Q39 37 26 33Q18 45 12 33Q-2 35 5 22Q-4 12 9 10Q10 -3 20 5Z"/><path d="M14 15v3m11-3v3m-11 5q6 6 11 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>崽崽 Diary</a>
+<select id="user" aria-label="切换演示账号"></select>
+<a class="btn" href="chart.html">崽崽榜</a>
+<a class="btn" href="submit.html">投稿</a>
+<a class="btn" href="creator.html">创作者</a>
+<button data-do="new">＋ 新建</button>
+</header>
+<form id="new-account" hidden><label>演示账号昵称<input name="nickname" maxlength="12" required></label><button>创建账号</button></form>
+<div role="status" hidden></div>
+<main><div id="boot-state" role="status" style="padding:32px 20px;text-align:center;color:#444"><p style="font-size:17px;margin:0 0 8px">正在打开崽崽 Diary…</p><p style="margin:0">正在加载你的小屋和宠物，请稍等一下。</p></div></main>
+<nav aria-label="主导航"></nav>
+<noscript>请启用 JavaScript</noscript>
+<script src="../shared/date.js"></script>
+<script src="../shared/states.js"></script>
+<script src="../shared/personas.js"></script>
+<script src="../shared/questions.js"></script>
+<script src="../shared/tags.js"></script>
+<script src="../shared/avatarParts.js"></script>
+<script src="../shared/characters.js"></script>
+<script src="../shared/stickerManifest.js"></script>
+<script src="../shared/rabbit.js"></script>
+<script src="../shared/manifest_jiutuan.js"></script>
+<script src="../shared/manifest_koala.js"></script>
+<script src="../shared/manifest_hedgehog.js"></script>
+<script src="../shared/manifest_elephant.js"></script>
+<script src="../shared/manifest_owl.js"></script>
+<script src="../shared/manifest_otter.js"></script>
+<script src="../shared/manifest_cat.js"></script>
+<script src="../shared/manifest_dog.js"></script>
+<script src="../shared/manifest_hamster.js"></script>
+<script src="../shared/manifest_parrot.js"></script>
+<script src="../shared/species.js"></script>
+<script src="../shared/facets.js"></script>
+<script src="../shared/lively.js"></script>
+<script src="../shared/lively_config.js"></script>
+<script src="../shared/denVisual.js"></script>
+<script src="../shared/identity.js"></script>
+<script src="../shared/overlayAnchors.js"></script>
+<script src="../shared/wornCanvas.js"></script>
+<script src="../shared/renderedDress.js"></script>
+<script src="../shared/illustratedAvatar.js"></script>
+<script src="../shared/profiles.js"></script>
+<script src="../shared/daylife.js"></script>
+<script src="../shared/pet.js"></script>
+<script src="../shared/petPersona.js"></script>
+<script src="../shared/sceneMatrix.js"></script>
+<script src="../shared/autolife.js"></script>
+<script src="../shared/chat.js"></script>
+<script src="../shared/travel.js"></script>
+<script src="../shared/imprint.js"></script>
+<script src="../shared/journey.js"></script>
+<script src="../shared/journal.js"></script>
+<script src="../shared/shop.js"></script>
+<script src="../shared/analytics.js"></script>
+<script src="../shared/paywall.js"></script>
+<script src="../shared/echo.js"></script>
+<script src="../shared/share.js"></script>
+<script src="../shared/relations.js"></script>
+<script src="../shared/copet.js"></script>
+<script src="../shared/petlink.js"></script>
+<script src="../shared/comeback.js"></script>
+<script src="../shared/ritual.js"></script>
+<script src="../shared/visiting.js"></script>
+<script src="../shared/never_disappoint.js"></script>
+<script src="../shared/memory.js"></script>
+<script src="../shared/life_stage.js"></script>
+<script src="../shared/life_stage_wire.js"></script>
+<script src="../shared/treasure.js"></script>
+<script src="../shared/chart.js"></script>
+<script src="../shared/store.js"></script>
+<script src="data.js"></script>
+<script src="cards.js"></script>
+<script src="stickers.js"></script>
+<script src="share-card.js"></script>
+<script src="rabbit-stage.js"></script>
+<script src="lively-stage.js"></script>
+<script src="echo.js"></script>
+<script src="invitations.js"></script>
+<script src="app.js"></script>
+<script src="worn-canvas.js"></script>
+<script>
+// 内联兜底（不依赖任何外链脚本）：真实渲染会替换 main 内容并移除 #boot-state；
+// 若外链脚本全部加载失败，main 里只剩加载指示，定时检查到点后换成错误提示＋重试。
+setTimeout(function () {
+  var boot = document.getElementById('boot-state')
+  if (!boot) return
+  boot.innerHTML = '<p style="font-size:17px;margin:0 0 8px">页面加载失败了</p>' +
+    '<p style="margin:0 0 14px">需要的页面文件没能加载进来，可能是网络不稳定或连接中断。小屋和宠物的数据都还在，请重新加载试试。</p>' +
+    '<button type="button" onclick="location.reload()" style="background:#1a1a1a;color:#fff;border:0;border-radius:6px;padding:9px 22px;font-size:15px;cursor:pointer">重新加载</button>'
+}, 1000)
+</script>
+</body>
+</html>

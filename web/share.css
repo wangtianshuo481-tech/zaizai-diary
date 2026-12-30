@@ -1,0 +1,24 @@
+.share-page{padding-top:clamp(18px,6vh,64px)}
+.share-page footer{position:fixed;inset:auto 0 0;padding:14px 8px calc(14px + env(safe-area-inset-bottom));border-top:1px dashed #d8cdd1;background:#fff;text-align:center;color:#73676e;font-size:14px;pointer-events:none}
+.share-card,.share-closed{margin:0 auto 18px;max-width:370px;background:white;border:none;border-radius:28px;box-shadow:var(--shadow-card);text-align:center;overflow-wrap:anywhere}
+/* U09 朋友圈 1:1 仅为构图候选，顶点帧完整放入方形，文案不压图。 */
+.share-card img{display:block;margin:auto;width:100%;aspect-ratio:1 / 1;object-fit:contain;border-radius:28px 28px 0 0}
+.share-copy{padding:20px}
+.share-copy h2{font-size:23px;line-height:1.45;white-space:pre-wrap;margin:0 0 6px}
+.share-copy time,.share-names span{font-size:14px;color:#76616a}
+.share-names{font-weight:700;margin-top:12px}
+.share-names span{font-weight:400;padding:0 4px}
+.share-names .mbti-chip{display:inline-block;border-radius:20px;background:var(--mbti-color,#8B7CF0);color:#fff;padding:2px 10px;font-size:13px;font-weight:700;vertical-align:middle}
+.share-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.share-tags span{background:#fff1dc;border-radius:14px;padding:4px 12px;color:#85451f;font-size:14px}
+.share-copy p{margin:16px 0 0;padding-top:16px;border-top:1px dashed #eddace;white-space:pre-wrap;color:#604c53;text-align:left}
+.share-closed{padding:48px 18px;color:var(--ink)}
+.share-options label{display:block}
+.share-options #share-image{margin-bottom:16px}
+.share-options input[type=text]{width:100%;height:auto;padding:12px;margin:6px 0 10px;border:1px solid var(--color-line);border-radius:14px}
+.share-options .primary{background:#925225;box-shadow:none}
+.share-options p{color:#675459;font-size:14px}
+.share-live{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+.share-live a{flex:1;color:#78401f;text-decoration:underline;text-underline-offset:4px}
+.share-live button{flex:none}
+.share-page footer a{pointer-events:auto;display:block;color:#78401f;text-decoration:underline}

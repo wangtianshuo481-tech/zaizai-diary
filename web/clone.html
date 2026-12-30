@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>分身游历 · 崽崽 Diary</title>
+<link rel="stylesheet" href="clone.css">
+</head>
+<body>
+<main class="clone-page">
+<div id="clone-boot" role="status" style="padding:32px 20px;text-align:center;color:#444"><p style="font-size:17px;margin:0 0 8px">正在打开分身游历…</p></div>
+<p class="clone-kicker">崽崽 Diary · 分身</p>
+<h1>分身去游历，本体陪着你</h1>
+<p>它分出一个分身去游历、去串门；本体一直留在你身边，从不缺席。分身在外面攒下见闻，回来时把经历汇回本体记忆——归来的是分身，本体一直都在家。</p>
+<div id="clone-pets" class="clone-pets"></div>
+<section class="clone-face" id="face-main-home" data-face="main-home"></section>
+<section class="clone-face" id="face-clone-away" data-face="clone-away"></section>
+<section class="clone-face" id="face-sent-back" data-face="sent-back"></section>
+<section class="clone-face" id="face-merged" data-face="merged-memory"></section>
+<p class="clone-note">分身只是本体分出去的一份影子：不能单独喂养、不能单独付费、不能单独改名；你在分身在外时和它说的话、摸摸头，都记在本体名下，不另开一本账。</p>
+</main>
+<noscript>请启用 JavaScript</noscript>
+<script src="../shared/profiles.js"></script>
+<script src="../shared/pet.js"></script>
+<script src="../shared/facets.js"></script>
+<script src="../shared/petPersona.js"></script>
+<script src="../shared/travel.js"></script>
+<script src="../shared/never_disappoint.js"></script>
+<script src="../shared/memory.js"></script>
+<script src="../shared/clone_travel.js"></script>
+<script src="clone.js"></script>
+<script>
+setTimeout(function () {
+  var boot = document.getElementById('clone-boot')
+  if (!boot) return
+  boot.innerHTML = '<p style="font-size:17px;margin:0 0 8px">页面加载失败了</p>' +
+    '<p style="margin:0 0 14px">需要的页面文件没能加载进来，可能是网络不稳定。数据都还在，请重新加载试试。</p>' +
+    '<button type="button" onclick="location.reload()" style="background:#1a1a1a;color:#fff;border:0;border-radius:6px;padding:9px 22px;font-size:15px;cursor:pointer">重新加载</button>'
+}, 1000)
+</script>
+</body>
+</html>

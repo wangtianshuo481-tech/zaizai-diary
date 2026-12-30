@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今日状态卡</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="share.css">
+</head>
+<body class="share-page">
+<main aria-live="polite"><div id="share-boot" style="padding:32px 20px;text-align:center;color:#444"><p style="font-size:17px;margin:0 0 8px">正在打开这张分享卡…</p><p style="margin:0">正在加载分享内容，请稍等一下。</p></div></main>
+<!-- 仅 Web 演示固定入口。小程序单页由平台提供。 -->
+<footer id="platform-entry">平台固定样式占位 · 前往小程序</footer>
+<script src="../shared/stickerManifest.js"></script>
+<script src="../shared/tags.js"></script>
+<script src="../shared/rabbit.js"></script>
+<script src="../shared/manifest_koala.js"></script>
+<script src="../shared/manifest_hedgehog.js"></script>
+<script src="../shared/manifest_elephant.js"></script>
+<script src="../shared/manifest_owl.js"></script>
+<script src="../shared/manifest_otter.js"></script>
+<script src="../shared/manifest_cat.js"></script>
+<script src="../shared/manifest_dog.js"></script>
+<script src="../shared/manifest_hamster.js"></script>
+<script src="../shared/manifest_parrot.js"></script>
+<script src="../shared/species.js"></script>
+<script src="../shared/share.js"></script>
+<script src="share-card.js"></script>
+<script src="share.js"></script>
+<script>
+// 内联兜底（不依赖任何外链脚本）：share.js 成功时会替换 main 内容并移除 #share-boot；
+// 若脚本全部加载失败，到点换成中文说明，并以 DOM API 生成重试与返回入口
+//（本页为只读匿名单页，静态源码不放任何交互元素，入口只在失败时由本脚本生成）。
+setTimeout(function () {
+  var boot = document.getElementById('share-boot')
+  if (!boot) return
+  var title = document.createElement('p')
+  title.style.cssText = 'font-size:17px;margin:0 0 8px'
+  title.textContent = '这张分享卡没能打开'
+  var note = document.createElement('p')
+  note.style.cssText = 'margin:0 0 14px'
+  note.textContent = '需要的页面文件没能加载进来，可能是网络不稳定或连接中断，所以暂时看不到分享的内容。请重新加载试试；如果还是打不开，可以让分享的人重新发一张新的卡片。'
+  var retry = document.createElement('button')
+  retry.type = 'button'
+  retry.style.cssText = 'background:#1a1a1a;color:#fff;border:0;border-radius:6px;padding:9px 22px;font-size:15px;cursor:pointer;margin-right:10px'
+  retry.textContent = '重新加载'
+  retry.addEventListener('click', function () { location.reload() })
+  var home = document.createElement('a')
+  home.href = 'index.html'
+  home.style.color = '#1a1a1a'
+  home.textContent = '先去崽崽 Diary 首页看看'
+  boot.replaceChildren(title, note, retry, home)
+}, 1000)
+</script>
+</body>
+</html>

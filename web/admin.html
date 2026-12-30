@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>后台管理 · 崽崽 Diary</title>
+<style>
+  body { margin:0; background:#f7f7f5; color:#1a1a1a; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  header { background:#ffffff; border-bottom:2px solid #1a1a1a; padding:14px 20px; }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; color:#444; font-size:13px; }
+  main { max-width:960px; margin:0 auto; padding:16px; display:grid; gap:16px; }
+  section { background:#ffffff; border:1px solid #ccc; border-radius:8px; padding:14px 16px; }
+  section h2 { margin:0 0 10px; font-size:17px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { border:1px solid #bbb; padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:#eeeeee; }
+  button { background:#1a1a1a; color:#ffffff; border:0; border-radius:6px; padding:5px 10px; margin:2px; cursor:pointer; font-size:13px; }
+  button.alt { background:#ffffff; color:#1a1a1a; border:1px solid #1a1a1a; }
+  .crisis { border:2px solid #b00020; background:#fff5f5; padding:10px 12px; border-radius:6px; margin-bottom:10px; }
+  .crisis strong { color:#b00020; }
+  .tag { display:inline-block; border:1px solid #666; border-radius:4px; padding:0 5px; font-size:12px; }
+  .warn { color:#b00020; font-weight:bold; }
+  pre { background:#f0f0f0; padding:10px; overflow:auto; font-size:13px; }
+  input, select { padding:5px; font-size:14px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>后台管理（本地演示）</h1>
+  <p>数据只在本页内存中，沙箱口径：不真实扣款、不真实封禁外部账号。处理人固定为演示管理员。</p>
+</header>
+<main>
+  <div id="admin-boot" role="status" style="background:#ffffff;border:1px solid #ccc;border-radius:8px;padding:14px 16px;color:#444">正在加载后台数据…请稍等一下。</div>
+  <section id="sec-review"><h2>1 · 举报审核</h2><div id="review"></div></section>
+  <section id="sec-takedown"><h2>2 · 内容下架</h2><div id="takedown"></div></section>
+  <section id="sec-orders"><h2>3 · 订单退款</h2><div id="orders"></div></section>
+  <section id="sec-content"><h2>4 · 文案 / 题目</h2><div id="content"></div></section>
+  <section id="sec-stats"><h2>5 · 数据统计</h2><div id="stats"></div></section>
+</main>
+<script src="../shared/states.js"></script>
+<script src="../shared/questions.js"></script>
+<script src="../shared/shop.js"></script>
+<script src="../shared/analytics.js"></script>
+<script src="../shared/admin.js"></script>
+<script src="admin.js"></script>
+<script>
+// 内联兜底（不依赖任何外链脚本）：admin.js 成功时会填充各数据区；
+// 若脚本全部加载失败，数据区为空，到点把提示换成中文错误说明＋重试。
+setTimeout(function () {
+  var boot = document.getElementById('admin-boot')
+  if (!boot) return
+  var review = document.getElementById('review')
+  if (review && review.innerHTML.trim()) { boot.remove(); return }
+  boot.innerHTML = '<strong>后台数据加载失败了。</strong>需要的页面文件没能加载进来，可能是网络不稳定或连接中断，所以下面各区暂时没有数据。请 <button type="button" onclick="location.reload()" style="background:#1a1a1a;color:#ffffff;border:0;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:13px">重新加载</button> 试试。'
+}, 1000)
+</script>
+</body>
+</html>

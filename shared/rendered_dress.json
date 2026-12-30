@@ -1,0 +1,2456 @@
+{
+ "version": "1.3",
+ "generatedAt": "2026-12-28",
+ "note": "目录候选真渲染成品 (肉色+3D 定版风格, 生成网格裁切, 非示意图标); 第一批过门见 docs/shots_backend2/items_qc.json, 第三波见 docs/shots_backend3/items_qc.json",
+ "items": [
+  {
+   "id": "cat_hat_01",
+   "name": "奶油草莓帽",
+   "catalogCategory": "hat",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hat_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "62bba9cd",
+   "cell": 0
+  },
+  {
+   "id": "cat_hat_02",
+   "name": "渔夫遮阳帽",
+   "catalogCategory": "hat",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hat_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "62bba9cd",
+   "cell": 1
+  },
+  {
+   "id": "cat_hat_03",
+   "name": "棒球小帽",
+   "catalogCategory": "hat",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hat_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "62bba9cd",
+   "cell": 2
+  },
+  {
+   "id": "cat_hat_04",
+   "name": "贝雷帽",
+   "catalogCategory": "hat",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hat_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "62bba9cd",
+   "cell": 3
+  },
+  {
+   "id": "cat_hat_05",
+   "name": "毛线针织帽",
+   "catalogCategory": "hat",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hat_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "3bbdd53e",
+   "cell": 0
+  },
+  {
+   "id": "cat_hat_06",
+   "name": "星星发箍帽",
+   "catalogCategory": "hat",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hat_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "3bbdd53e",
+   "cell": 1
+  },
+  {
+   "id": "cat_hat_07",
+   "name": "皇冠小帽",
+   "catalogCategory": "hat",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hat_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "3bbdd53e",
+   "cell": 2
+  },
+  {
+   "id": "cat_hat_08",
+   "name": "厨师高帽",
+   "catalogCategory": "hat",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hat_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "3bbdd53e",
+   "cell": 3
+  },
+  {
+   "id": "cat_hat_09",
+   "name": "睡帽软角",
+   "catalogCategory": "hat",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hat_09.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "09aceb83",
+   "cell": 0
+  },
+  {
+   "id": "cat_hat_10",
+   "name": "花环头冠",
+   "catalogCategory": "hat",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hat_10.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "09aceb83",
+   "cell": 1
+  },
+  {
+   "id": "cat_hat_11",
+   "name": "牛仔宽檐帽",
+   "catalogCategory": "hat",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hat_11.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "09aceb83",
+   "cell": 2
+  },
+  {
+   "id": "cat_hat_12",
+   "name": "圣诞小红帽",
+   "catalogCategory": "hat",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hat_12.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "09aceb83",
+   "cell": 3
+  },
+  {
+   "id": "cat_face_01",
+   "name": "圆框眼镜",
+   "catalogCategory": "face",
+   "slot": "face",
+   "file": "assets/dress_items/cat_face_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "9066726d",
+   "cell": 0
+  },
+  {
+   "id": "cat_face_02",
+   "name": "墨镜耍酷",
+   "catalogCategory": "face",
+   "slot": "face",
+   "file": "assets/dress_items/cat_face_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "9066726d",
+   "cell": 1
+  },
+  {
+   "id": "cat_face_03",
+   "name": "星星墨镜",
+   "catalogCategory": "face",
+   "slot": "face",
+   "file": "assets/dress_items/cat_face_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "9066726d",
+   "cell": 2
+  },
+  {
+   "id": "cat_face_04",
+   "name": "爱心眼镜",
+   "catalogCategory": "face",
+   "slot": "face",
+   "file": "assets/dress_items/cat_face_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "9066726d",
+   "cell": 3
+  },
+  {
+   "id": "cat_face_05",
+   "name": "单片眼镜",
+   "catalogCategory": "face",
+   "slot": "face",
+   "file": "assets/dress_items/cat_face_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "a69127ea",
+   "cell": 0
+  },
+  {
+   "id": "cat_face_06",
+   "name": "睡眠眼罩",
+   "catalogCategory": "face",
+   "slot": "face",
+   "file": "assets/dress_items/cat_face_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "a69127ea",
+   "cell": 1
+  },
+  {
+   "id": "cat_face_07",
+   "name": "腮红贴贴",
+   "catalogCategory": "face",
+   "slot": "face",
+   "file": "assets/dress_items/cat_face_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "a69127ea",
+   "cell": 2
+  },
+  {
+   "id": "cat_face_08",
+   "name": "小胡子贴",
+   "catalogCategory": "face",
+   "slot": "face",
+   "file": "assets/dress_items/cat_face_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "a69127ea",
+   "cell": 3
+  },
+  {
+   "id": "cat_face_09",
+   "name": "创可贴脸贴",
+   "catalogCategory": "face",
+   "slot": "face",
+   "file": "assets/dress_items/cat_face_09.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0c4dd467",
+   "cell": 0
+  },
+  {
+   "id": "cat_face_10",
+   "name": "泪痣小星",
+   "catalogCategory": "face",
+   "slot": "face",
+   "file": "assets/dress_items/cat_face_10.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0c4dd467",
+   "cell": 1
+  },
+  {
+   "id": "cat_hand_01",
+   "name": "冰淇淋筒",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0c4dd467",
+   "cell": 2
+  },
+  {
+   "id": "cat_hand_02",
+   "name": "珍珠奶茶",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0c4dd467",
+   "cell": 3
+  },
+  {
+   "id": "cat_hand_03",
+   "name": "小旗子",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "04e397d4",
+   "cell": 0
+  },
+  {
+   "id": "cat_hand_04",
+   "name": "魔法棒",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "04e397d4",
+   "cell": 1
+  },
+  {
+   "id": "cat_hand_05",
+   "name": "气球小狗",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "04e397d4",
+   "cell": 2
+  },
+  {
+   "id": "cat_hand_06",
+   "name": "书本一册",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "04e397d4",
+   "cell": 3
+  },
+  {
+   "id": "cat_hand_07",
+   "name": "麦克风",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "529313f7",
+   "cell": 0
+  },
+  {
+   "id": "cat_hand_08",
+   "name": "小提琴",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "529313f7",
+   "cell": 1
+  },
+  {
+   "id": "cat_hand_09",
+   "name": "钓鱼竿",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_09.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "529313f7",
+   "cell": 2
+  },
+  {
+   "id": "cat_hand_10",
+   "name": "棒棒糖",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_10.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "529313f7",
+   "cell": 3
+  },
+  {
+   "id": "cat_outfit_01",
+   "name": "列车员制服套装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "ee77b244",
+   "cell": 0,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_02",
+   "name": "森林漫步套装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "ee77b244",
+   "cell": 1,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_03",
+   "name": "草莓奶油裙装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "ee77b244",
+   "cell": 2,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_04",
+   "name": "水手服套装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "ee77b244",
+   "cell": 3,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_05",
+   "name": "恐龙连体装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "ae7d2990",
+   "cell": 0,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_06",
+   "name": "蜜蜂条纹装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "ae7d2990",
+   "cell": 1,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_07",
+   "name": "宇航员套装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "ae7d2990",
+   "cell": 2,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_08",
+   "name": "小厨师围裙装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "ae7d2990",
+   "cell": 3,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_09",
+   "name": "雨衣小黄鸭装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_09.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "1f7bfb1b",
+   "cell": 0,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_10",
+   "name": "睡衣星星装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_10.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "1f7bfb1b",
+   "cell": 1,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_pack_01",
+   "name": "小熊背包",
+   "catalogCategory": "pack",
+   "slot": "back",
+   "file": "assets/dress_items/cat_pack_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "1f7bfb1b",
+   "cell": 2,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_pack_02",
+   "name": "翅膀小书包",
+   "catalogCategory": "pack",
+   "slot": "back",
+   "file": "assets/dress_items/cat_pack_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "1f7bfb1b",
+   "cell": 3,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_pack_03",
+   "name": "胡萝卜斜挎包",
+   "catalogCategory": "pack",
+   "slot": "back",
+   "file": "assets/dress_items/cat_pack_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "d266bfbd",
+   "cell": 0,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_pack_04",
+   "name": "星星单肩包",
+   "catalogCategory": "pack",
+   "slot": "back",
+   "file": "assets/dress_items/cat_pack_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "d266bfbd",
+   "cell": 1,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_pack_05",
+   "name": "相机小包",
+   "catalogCategory": "pack",
+   "slot": "back",
+   "file": "assets/dress_items/cat_pack_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "d266bfbd",
+   "cell": 2,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_pack_06",
+   "name": "气球一束",
+   "catalogCategory": "pack",
+   "slot": "back",
+   "file": "assets/dress_items/cat_pack_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "d266bfbd",
+   "cell": 3,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_pack_07",
+   "name": "雨伞背带",
+   "catalogCategory": "pack",
+   "slot": "back",
+   "file": "assets/dress_items/cat_pack_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "d3f8ace0",
+   "cell": 0,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_pack_08",
+   "name": "画板背夹",
+   "catalogCategory": "pack",
+   "slot": "back",
+   "file": "assets/dress_items/cat_pack_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "d3f8ace0",
+   "cell": 1,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_neck_01",
+   "name": "红围巾",
+   "catalogCategory": "neck",
+   "slot": "neck",
+   "file": "assets/dress_items/cat_neck_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "d3f8ace0",
+   "cell": 2,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_neck_02",
+   "name": "珊瑚粉领结",
+   "catalogCategory": "neck",
+   "slot": "neck",
+   "file": "assets/dress_items/cat_neck_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "d3f8ace0",
+   "cell": 3,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_neck_03",
+   "name": "红绳金铃铛项圈",
+   "catalogCategory": "neck",
+   "slot": "neck",
+   "file": "assets/dress_items/cat_neck_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "6716e695",
+   "cell": 0,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_neck_04",
+   "name": "珍珠小项链",
+   "catalogCategory": "neck",
+   "slot": "neck",
+   "file": "assets/dress_items/cat_neck_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "6716e695",
+   "cell": 1,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_neck_05",
+   "name": "星星吊坠链",
+   "catalogCategory": "neck",
+   "slot": "neck",
+   "file": "assets/dress_items/cat_neck_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "6716e695",
+   "cell": 2,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_neck_06",
+   "name": "花环围脖",
+   "catalogCategory": "neck",
+   "slot": "neck",
+   "file": "assets/dress_items/cat_neck_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "6716e695",
+   "cell": 3,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_neck_07",
+   "name": "格纹小围巾",
+   "catalogCategory": "neck",
+   "slot": "neck",
+   "file": "assets/dress_items/cat_neck_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0a195d28",
+   "cell": 0,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_neck_08",
+   "name": "小领结黑缎",
+   "catalogCategory": "neck",
+   "slot": "neck",
+   "file": "assets/dress_items/cat_neck_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0a195d28",
+   "cell": 1,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_wing_01",
+   "name": "小蝴蝶翅膀",
+   "catalogCategory": "wing",
+   "slot": "back",
+   "file": "assets/dress_items/cat_wing_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0a195d28",
+   "cell": 2,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_wing_02",
+   "name": "天使小翅膀",
+   "catalogCategory": "wing",
+   "slot": "back",
+   "file": "assets/dress_items/cat_wing_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0a195d28",
+   "cell": 3,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_wing_03",
+   "name": "恶魔小翅膀",
+   "catalogCategory": "wing",
+   "slot": "back",
+   "file": "assets/dress_items/cat_wing_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "985a4e5b",
+   "cell": 0,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_wing_04",
+   "name": "蜜蜂翅膀",
+   "catalogCategory": "wing",
+   "slot": "back",
+   "file": "assets/dress_items/cat_wing_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "985a4e5b",
+   "cell": 1,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_wing_05",
+   "name": "星星尾巴",
+   "catalogCategory": "wing",
+   "slot": "back",
+   "file": "assets/dress_items/cat_wing_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "985a4e5b",
+   "cell": 2,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_wing_06",
+   "name": "松鼠大尾巴",
+   "catalogCategory": "wing",
+   "slot": "back",
+   "file": "assets/dress_items/cat_wing_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "985a4e5b",
+   "cell": 3,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_wing_07",
+   "name": "小恐龙尾巴",
+   "catalogCategory": "wing",
+   "slot": "back",
+   "file": "assets/dress_items/cat_wing_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "4e003022",
+   "cell": 0,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_wing_08",
+   "name": "彩虹拖尾",
+   "catalogCategory": "wing",
+   "slot": "back",
+   "file": "assets/dress_items/cat_wing_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "4e003022",
+   "cell": 1,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_01",
+   "name": "云朵小床",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "4e003022",
+   "cell": 2,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_02",
+   "name": "蘑菇小凳",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "4e003022",
+   "cell": 3,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_03",
+   "name": "书架满满",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "049a875f",
+   "cell": 0,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_04",
+   "name": "茶几下午茶",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "049a875f",
+   "cell": 1,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_05",
+   "name": "落地小灯",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "049a875f",
+   "cell": 2,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_06",
+   "name": "地毯圆圆",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "049a875f",
+   "cell": 3,
+   "wave": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_11",
+   "name": "和风小浴衣",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_11.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "039299c9",
+   "cell": 0,
+   "wave": 3,
+   "spare": true
+  },
+  {
+   "id": "cat_outfit_12",
+   "name": "运动卫衣套装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_12.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "039299c9",
+   "cell": 1,
+   "wave": 3,
+   "spare": true
+  },
+  {
+   "id": "cat_furniture_08",
+   "name": "小木马",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "039299c9",
+   "cell": 3,
+   "wave": 3,
+   "spare": true
+  },
+  {
+   "id": "cat_hair_01",
+   "name": "呆毛翘翘",
+   "catalogCategory": "hair",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hair_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "668a700b",
+   "cell": 0,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_hair_02",
+   "name": "双丸子头",
+   "catalogCategory": "hair",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hair_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "668a700b",
+   "cell": 1,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_hair_03",
+   "name": "蝴蝶结发带",
+   "catalogCategory": "hair",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hair_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "668a700b",
+   "cell": 2,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_hair_04",
+   "name": "爆炸蓬蓬头",
+   "catalogCategory": "hair",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hair_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "668a700b",
+   "cell": 3,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_hair_05",
+   "name": "小辫子一对",
+   "catalogCategory": "hair",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hair_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "12372271",
+   "cell": 0,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_hair_06",
+   "name": "星星发夹组",
+   "catalogCategory": "hair",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hair_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "12372271",
+   "cell": 1,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_hair_07",
+   "name": "彩虹挑染撮",
+   "catalogCategory": "hair",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hair_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "12372271",
+   "cell": 2,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_hair_08",
+   "name": "猫耳发箍",
+   "catalogCategory": "hair",
+   "slot": "head",
+   "file": "assets/dress_items/cat_hair_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "12372271",
+   "cell": 3,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_zodiac_badge_01",
+   "name": "白羊座胸标",
+   "catalogCategory": "id_zodiac_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_zodiac_badge_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "89630ded",
+   "cell": 0,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_zodiac_badge_02",
+   "name": "金牛座胸标",
+   "catalogCategory": "id_zodiac_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_zodiac_badge_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "89630ded",
+   "cell": 1,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_zodiac_badge_03",
+   "name": "双子座胸标",
+   "catalogCategory": "id_zodiac_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_zodiac_badge_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "89630ded",
+   "cell": 2,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_zodiac_badge_04",
+   "name": "巨蟹座胸标",
+   "catalogCategory": "id_zodiac_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_zodiac_badge_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "89630ded",
+   "cell": 3,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_zodiac_badge_05",
+   "name": "狮子座胸标",
+   "catalogCategory": "id_zodiac_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_zodiac_badge_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "e1f6995f",
+   "cell": 0,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_zodiac_badge_06",
+   "name": "处女座胸标",
+   "catalogCategory": "id_zodiac_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_zodiac_badge_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "e1f6995f",
+   "cell": 1,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_zodiac_badge_07",
+   "name": "天秤座胸标",
+   "catalogCategory": "id_zodiac_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_zodiac_badge_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "e1f6995f",
+   "cell": 2,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_zodiac_badge_08",
+   "name": "天蝎座胸标",
+   "catalogCategory": "id_zodiac_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_zodiac_badge_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "e1f6995f",
+   "cell": 3,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_zodiac_badge_09",
+   "name": "射手座胸标",
+   "catalogCategory": "id_zodiac_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_zodiac_badge_09.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "64796a17",
+   "cell": 0,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_zodiac_badge_10",
+   "name": "摩羯座胸标",
+   "catalogCategory": "id_zodiac_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_zodiac_badge_10.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "64796a17",
+   "cell": 1,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_zodiac_badge_11",
+   "name": "水瓶座胸标",
+   "catalogCategory": "id_zodiac_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_zodiac_badge_11.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "64796a17",
+   "cell": 2,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_zodiac_badge_12",
+   "name": "双鱼座胸标",
+   "catalogCategory": "id_zodiac_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_zodiac_badge_12.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "64796a17",
+   "cell": 3,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_01",
+   "name": "INTJ 紫老头挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "022bb629",
+   "cell": 0,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_02",
+   "name": "INTP 瓶子姐挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "022bb629",
+   "cell": 1,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_03",
+   "name": "ENTJ 大姐头挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "022bb629",
+   "cell": 2,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_04",
+   "name": "ENTP 骨折眉毛挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "022bb629",
+   "cell": 3,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_05",
+   "name": "INFJ 绿老头挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "807192a1",
+   "cell": 0,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_06",
+   "name": "INFP 小蝴蝶挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "807192a1",
+   "cell": 1,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_07",
+   "name": "ENFJ 宝剑哥挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "807192a1",
+   "cell": 2,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_08",
+   "name": "ENFP 快乐小狗挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "807192a1",
+   "cell": 3,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_09",
+   "name": "ISTJ 蓝老头挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_09.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "94555ed9",
+   "cell": 0,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_10",
+   "name": "ISFJ 小护士挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_10.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "94555ed9",
+   "cell": 1,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_11",
+   "name": "ESTJ 尺子姐挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_11.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "94555ed9",
+   "cell": 2,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_12",
+   "name": "ESFJ 男妈妈挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_12.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "94555ed9",
+   "cell": 3,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_13",
+   "name": "ISTP 电钻哥挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_13.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "c6743897",
+   "cell": 0,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_14",
+   "name": "ISFP 小画家挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_14.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "c6743897",
+   "cell": 1,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_15",
+   "name": "ESTP 墨镜哥挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_15.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "c6743897",
+   "cell": 2,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_id_mbti_badge_16",
+   "name": "ESFP 锤子姐挂座胸标",
+   "catalogCategory": "id_mbti_badge",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_id_mbti_badge_16.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "c6743897",
+   "cell": 3,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_fx_01",
+   "name": "星星环绕",
+   "catalogCategory": "fx",
+   "slot": "fx",
+   "file": "assets/dress_items/cat_fx_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "36b6a28f",
+   "cell": 0,
+   "alphaFile": "assets/dress_items/cat_fx_01.png",
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_fx_02",
+   "name": "花瓣飘落",
+   "catalogCategory": "fx",
+   "slot": "fx",
+   "file": "assets/dress_items/cat_fx_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "36b6a28f",
+   "cell": 1,
+   "alphaFile": "assets/dress_items/cat_fx_02.png",
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_fx_04",
+   "name": "泡泡环绕",
+   "catalogCategory": "fx",
+   "slot": "fx",
+   "file": "assets/dress_items/cat_fx_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "36b6a28f",
+   "cell": 3,
+   "alphaFile": "assets/dress_items/cat_fx_04.png",
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_fx_05",
+   "name": "爱心浮动",
+   "catalogCategory": "fx",
+   "slot": "fx",
+   "file": "assets/dress_items/cat_fx_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "b0dad415",
+   "cell": 0,
+   "alphaFile": "assets/dress_items/cat_fx_05.png",
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_fx_06",
+   "name": "音符跳动",
+   "catalogCategory": "fx",
+   "slot": "fx",
+   "file": "assets/dress_items/cat_fx_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "b0dad415",
+   "cell": 1,
+   "alphaFile": "assets/dress_items/cat_fx_06.png",
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_fx_07",
+   "name": "彩虹光晕",
+   "catalogCategory": "fx",
+   "slot": "fx",
+   "file": "assets/dress_items/cat_fx_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "b0dad415",
+   "cell": 2,
+   "alphaFile": "assets/dress_items/cat_fx_07.png",
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_gesture_01",
+   "name": "挥手打招呼",
+   "catalogCategory": "gesture",
+   "slot": "pose",
+   "file": "assets/dress_items/cat_gesture_01.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "959d045e",
+   "cell": 0,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_gesture_02",
+   "name": "双手比心",
+   "catalogCategory": "gesture",
+   "slot": "pose",
+   "file": "assets/dress_items/cat_gesture_02.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "959d045e",
+   "cell": 1,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_gesture_03",
+   "name": "抱抱张开手",
+   "catalogCategory": "gesture",
+   "slot": "pose",
+   "file": "assets/dress_items/cat_gesture_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "959d045e",
+   "cell": 2,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_gesture_04",
+   "name": "蹦跳庆祝",
+   "catalogCategory": "gesture",
+   "slot": "pose",
+   "file": "assets/dress_items/cat_gesture_04.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "959d045e",
+   "cell": 3,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_gesture_05",
+   "name": "托腮思考",
+   "catalogCategory": "gesture",
+   "slot": "pose",
+   "file": "assets/dress_items/cat_gesture_05.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "33f20198",
+   "cell": 0,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_gesture_06",
+   "name": "敬礼端正",
+   "catalogCategory": "gesture",
+   "slot": "pose",
+   "file": "assets/dress_items/cat_gesture_06.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "33f20198",
+   "cell": 1,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_gesture_07",
+   "name": "叉腰得意",
+   "catalogCategory": "gesture",
+   "slot": "pose",
+   "file": "assets/dress_items/cat_gesture_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "33f20198",
+   "cell": 2,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_gesture_08",
+   "name": "捂嘴偷笑",
+   "catalogCategory": "gesture",
+   "slot": "pose",
+   "file": "assets/dress_items/cat_gesture_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "33f20198",
+   "cell": 3,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_gesture_09",
+   "name": "伸懒腰",
+   "catalogCategory": "gesture",
+   "slot": "pose",
+   "file": "assets/dress_items/cat_gesture_09.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "2e5ec8f6",
+   "cell": 0,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_gesture_10",
+   "name": "原地转圈",
+   "catalogCategory": "gesture",
+   "slot": "pose",
+   "file": "assets/dress_items/cat_gesture_10.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "2e5ec8f6",
+   "cell": 1,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_gesture_11",
+   "name": "鞠躬道谢",
+   "catalogCategory": "gesture",
+   "slot": "pose",
+   "file": "assets/dress_items/cat_gesture_11.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "2e5ec8f6",
+   "cell": 2,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_gesture_12",
+   "name": "飞吻送出",
+   "catalogCategory": "gesture",
+   "slot": "pose",
+   "file": "assets/dress_items/cat_gesture_12.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "2e5ec8f6",
+   "cell": 3,
+   "wave": 4,
+   "spare": false
+  },
+  {
+   "id": "cat_fx_08",
+   "name": "萤火点点",
+   "catalogCategory": "fx",
+   "slot": "fx",
+   "file": "assets/dress_items/cat_fx_08.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "b0dad415",
+   "cell": 3,
+   "alphaFile": "assets/dress_items/cat_fx_08.png",
+   "wave": 5,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_13",
+   "name": "冬日毛衣套装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_13.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "5b400f35",
+   "cell": 0,
+   "wave": 5,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_14",
+   "name": "海岛度假套装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_14.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "5b400f35",
+   "cell": 1,
+   "wave": 5,
+   "spare": false
+  },
+  {
+   "id": "cat_hand_11",
+   "name": "热狗小吃",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_11.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "5b400f35",
+   "cell": 2,
+   "wave": 5,
+   "spare": false
+  },
+  {
+   "id": "cat_hand_12",
+   "name": "应援棒",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_12.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "5b400f35",
+   "cell": 3,
+   "wave": 5,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_09",
+   "name": "壁挂照片墙",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_09.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0d61ee8a",
+   "cell": 0,
+   "wave": 5,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_10",
+   "name": "猫爬架",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_10.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0d61ee8a",
+   "cell": 1,
+   "wave": 5,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_11",
+   "name": "暖炉小火",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_11.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0d61ee8a",
+   "cell": 2,
+   "wave": 5,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_12",
+   "name": "吊床摇摇",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_12.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0d61ee8a",
+   "cell": 3,
+   "wave": 5,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_07",
+   "name": "窗台花盆",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_07.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "wave3",
+   "cell": null,
+   "wave": 5,
+   "spare": false
+  },
+  {
+   "id": "cat_fx_03",
+   "name": "雪花飘飘",
+   "catalogCategory": "fx",
+   "slot": "fx",
+   "file": "assets/dress_items/cat_fx_03.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "36b6a28f",
+   "cell": 2,
+   "alphaFile": "assets/dress_items/cat_fx_03.png",
+   "wave": 6,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_intj",
+   "name": "紫老头长胡子",
+   "catalogCategory": "id_acc",
+   "slot": "neck",
+   "file": "assets/dress_items/cat_idacc_intj.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_entp",
+   "name": "骨折眉毛贴",
+   "catalogCategory": "id_acc",
+   "slot": "face",
+   "file": "assets/dress_items/cat_idacc_entp.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_istj",
+   "name": "蓝老头圆眼镜",
+   "catalogCategory": "id_acc",
+   "slot": "face",
+   "file": "assets/dress_items/cat_idacc_istj.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_estp",
+   "name": "墨镜哥的墨镜",
+   "catalogCategory": "id_acc",
+   "slot": "face",
+   "file": "assets/dress_items/cat_idacc_estp.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_intp",
+   "name": "瓶子姐的药水瓶",
+   "catalogCategory": "id_acc",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_idacc_intp.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_infj",
+   "name": "绿老头茶杯",
+   "catalogCategory": "id_acc",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_idacc_infj.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_enfj",
+   "name": "宝剑哥的小宝剑",
+   "catalogCategory": "id_acc",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_idacc_enfj.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_estj",
+   "name": "尺子姐的直尺",
+   "catalogCategory": "id_acc",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_idacc_estj.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_istp",
+   "name": "电钻哥的螺丝刀",
+   "catalogCategory": "id_acc",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_idacc_istp.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_isfp",
+   "name": "小画家调色盘",
+   "catalogCategory": "id_acc",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_idacc_isfp.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_esfp",
+   "name": "锤子姐的小锤子",
+   "catalogCategory": "id_acc",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_idacc_esfp.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_entj",
+   "name": "大姐头指挥肩章",
+   "catalogCategory": "id_acc",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idacc_entj.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_enfp",
+   "name": "快乐小狗耳朵",
+   "catalogCategory": "id_acc",
+   "slot": "head",
+   "file": "assets/dress_items/cat_idacc_enfp.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_isfj",
+   "name": "小护士十字帽",
+   "catalogCategory": "id_acc",
+   "slot": "head",
+   "file": "assets/dress_items/cat_idacc_isfj.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idacc_esfj",
+   "name": "小蛋糕围裙",
+   "catalogCategory": "id_acc",
+   "slot": "body",
+   "file": "assets/dress_items/cat_idacc_esfj.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idpen_aries",
+   "name": "白羊座符号挂件",
+   "catalogCategory": "id_pendant",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idpen_aries.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idpen_taurus",
+   "name": "金牛座符号挂件",
+   "catalogCategory": "id_pendant",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idpen_taurus.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idpen_gemini",
+   "name": "双子座符号挂件",
+   "catalogCategory": "id_pendant",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idpen_gemini.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idpen_cancer",
+   "name": "巨蟹座符号挂件",
+   "catalogCategory": "id_pendant",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idpen_cancer.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idpen_leo",
+   "name": "狮子座符号挂件",
+   "catalogCategory": "id_pendant",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idpen_leo.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idpen_virgo",
+   "name": "处女座符号挂件",
+   "catalogCategory": "id_pendant",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idpen_virgo.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idpen_libra",
+   "name": "天秤座符号挂件",
+   "catalogCategory": "id_pendant",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idpen_libra.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idpen_scorpio",
+   "name": "天蝎座符号挂件",
+   "catalogCategory": "id_pendant",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idpen_scorpio.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idpen_sagittarius",
+   "name": "射手座符号挂件",
+   "catalogCategory": "id_pendant",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idpen_sagittarius.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idpen_capricorn",
+   "name": "摩羯座符号挂件",
+   "catalogCategory": "id_pendant",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idpen_capricorn.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idpen_aquarius",
+   "name": "水瓶座符号挂件",
+   "catalogCategory": "id_pendant",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idpen_aquarius.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  },
+  {
+   "id": "cat_idpen_pisces",
+   "name": "双鱼座符号挂件",
+   "catalogCategory": "id_pendant",
+   "slot": "chest",
+   "file": "assets/dress_items/cat_idpen_pisces.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "fix2",
+   "cell": null,
+   "wave": 7,
+   "spare": false
+  }
+ ]
+}

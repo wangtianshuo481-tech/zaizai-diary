@@ -1,0 +1,314 @@
+{
+ "expressions": [
+  {
+   "blush": 0.8,
+   "brows": "up",
+   "extras": [],
+   "eyes": "open",
+   "id": "expr_happy",
+   "mouth": "open_smile",
+   "name": "笑脸"
+  },
+  {
+   "blush": 0.9,
+   "brows": "up",
+   "extras": [
+    "sparkles"
+   ],
+   "eyes": "happy_arc",
+   "id": "expr_joy",
+   "mouth": "big_laugh",
+   "name": "呲牙"
+  },
+  {
+   "blush": 1,
+   "brows": "up_soft",
+   "extras": [
+    "hearts"
+   ],
+   "eyes": "heart",
+   "id": "expr_shy_love",
+   "mouth": "smile",
+   "name": "色"
+  },
+  {
+   "blush": 0.7,
+   "brows": "up",
+   "extras": [
+    "sparkles"
+   ],
+   "eyes": "star",
+   "id": "expr_star_eyes",
+   "mouth": "o_small",
+   "name": "星星眼"
+  },
+  {
+   "blush": 0.25,
+   "brows": "droop",
+   "extras": [
+    "eye_bags"
+   ],
+   "eyes": "half",
+   "id": "expr_tired",
+   "mouth": "flat",
+   "name": "累了"
+  },
+  {
+   "blush": 0.3,
+   "brows": "droop",
+   "extras": [
+    "zzz"
+   ],
+   "eyes": "closed_down",
+   "id": "expr_yawn",
+   "mouth": "yawn",
+   "name": "哈欠"
+  },
+  {
+   "blush": 0.3,
+   "brows": "slant",
+   "extras": [
+    "vein_small"
+   ],
+   "eyes": "side",
+   "id": "expr_annoyed",
+   "mouth": "flat_tilt",
+   "name": "无语"
+  },
+  {
+   "blush": 0.95,
+   "brows": "steep",
+   "extras": [
+    "vein"
+   ],
+   "eyes": "angled",
+   "id": "expr_angry",
+   "mouth": "shout",
+   "name": "发怒"
+  },
+  {
+   "blush": 0.35,
+   "brows": "eight",
+   "extras": [
+    "tear"
+   ],
+   "eyes": "wet",
+   "id": "expr_sad",
+   "mouth": "downturn",
+   "name": "流泪"
+  },
+  {
+   "blush": 0.5,
+   "brows": "eight",
+   "extras": [
+    "tear_both"
+   ],
+   "eyes": "wet_up",
+   "id": "expr_wronged",
+   "mouth": "wavy",
+   "name": "委屈"
+  },
+  {
+   "blush": 0.4,
+   "brows": "high",
+   "extras": [
+    "exclaim"
+   ],
+   "eyes": "wide",
+   "id": "expr_surprised",
+   "mouth": "o",
+   "name": "惊讶"
+  },
+  {
+   "blush": 0.4,
+   "brows": "droop",
+   "extras": [
+    "orbit_stars"
+   ],
+   "eyes": "spiral",
+   "id": "expr_dizzy",
+   "mouth": "wavy",
+   "name": "晕"
+  },
+  {
+   "blush": 0.3,
+   "brows": "one_up",
+   "extras": [
+    "question"
+   ],
+   "eyes": "side_up",
+   "id": "expr_thinking",
+   "mouth": "flat_offset",
+   "name": "思考中"
+  },
+  {
+   "blush": 0.85,
+   "brows": "up_soft",
+   "extras": [
+    "heart_side"
+   ],
+   "eyes": "wink",
+   "id": "expr_kiss",
+   "mouth": "kiss",
+   "name": "飞吻"
+  },
+  {
+   "blush": 0.7,
+   "brows": "up_soft",
+   "extras": [],
+   "eyes": "happy_arc",
+   "id": "expr_content",
+   "mouth": "smile",
+   "name": "满足"
+  },
+  {
+   "blush": 0.35,
+   "brows": "one_up",
+   "extras": [],
+   "eyes": "half",
+   "id": "expr_proud",
+   "mouth": "smile",
+   "name": "得意"
+  },
+  {
+   "blush": 1,
+   "brows": "up_soft",
+   "extras": [],
+   "eyes": "side",
+   "id": "expr_embarrassed",
+   "mouth": "smile",
+   "name": "尴尬"
+  },
+  {
+   "blush": 0.6,
+   "brows": "up_soft",
+   "extras": [
+    "paw_cover"
+   ],
+   "eyes": "happy_arc",
+   "id": "expr_facepalm",
+   "mouth": "smile",
+   "name": "捂脸"
+  },
+  {
+   "blush": 0.2,
+   "brows": "flat",
+   "extras": [],
+   "eyes": "blank",
+   "id": "expr_dazed",
+   "mouth": "o_small",
+   "name": "发呆"
+  },
+  {
+   "blush": 0.4,
+   "brows": "one_up",
+   "extras": [],
+   "eyes": "half",
+   "id": "expr_snicker",
+   "mouth": "smirk",
+   "name": "偷笑"
+  },
+  {
+   "blush": 0.3,
+   "brows": "eight",
+   "extras": [
+    "tear_stream"
+   ],
+   "eyes": "closed_down",
+   "id": "expr_wail",
+   "mouth": "yawn",
+   "name": "大哭"
+  },
+  {
+   "blush": 0.15,
+   "brows": "flat",
+   "extras": [],
+   "eyes": "rolled_up",
+   "id": "expr_eyeroll",
+   "mouth": "flat_tilt",
+   "name": "翻白眼"
+  },
+  {
+   "blush": 0.2,
+   "brows": "droop",
+   "extras": [
+    "breath"
+   ],
+   "eyes": "half",
+   "id": "expr_sigh",
+   "mouth": "downturn",
+   "name": "叹气"
+  }
+ ],
+ "generatedAt": "2026-12-28",
+ "note": "参数化表情正本 (第三波): 目录 28 种表情中未进矩阵的 14 种, 以参数拼脸定义 (眼/眉/嘴/腮红/附加件), 同一参数组 x 角色皮肤 = 该角色的这张脸; 渲染器 tools/render_expr_faces.py, 成品 assets/expr_faces/, 合成链以 --source pexpr:<id> 调用。参数语义见 docs/shots_backend3/DONE.md。",
+ "skins": {
+  "doudou": {
+   "blushColor": "#F6A8B8",
+   "body": "#FFFBF1",
+   "name": "豆豆",
+   "nose": "triangle_brown",
+   "shade": "#F1E6D2",
+   "signature": "sesame",
+   "signatureColor": "#CFC8BC"
+  },
+  "juanjuan": {
+   "blushColor": "#F6A8B8",
+   "body": "#FFF7EA",
+   "name": "卷卷",
+   "nose": "none",
+   "shade": "#F3E3CB",
+   "signature": "swirl",
+   "signatureColor": "#F0CE96"
+  },
+  "mianmian": {
+   "blushColor": "#F8B4C0",
+   "body": "#FFFFFF",
+   "cheekStar": "#F2C14E",
+   "name": "棉棉",
+   "nose": "triangle_pink",
+   "shade": "#F0E9DC",
+   "signature": "cloud_edge",
+   "signatureColor": "#FFFFFF"
+  },
+  "mitata": {
+   "blushColor": "#F0BE62",
+   "body": "#F8EAD0",
+   "ears": "long_droop",
+   "name": "蜜塌塌",
+   "nose": "none",
+   "shade": "#EDD9B8",
+   "signature": "honey_drop",
+   "signatureColor": "#E8A83E"
+  },
+  "pengpeng": {
+   "blushColor": "#F6A8B8",
+   "body": "#FFF6E6",
+   "name": "蓬蓬",
+   "nose": "tiny",
+   "shade": "#F3E4C8",
+   "signature": "pompadour",
+   "signatureColor": "#FFFFFF"
+  },
+  "tuanjiu": {
+   "blushColor": "#F6A8B8",
+   "body": "#FCEEC2",
+   "name": "团啾",
+   "nose": "beak",
+   "shade": "#F2DFA6",
+   "signature": "sprout",
+   "signatureColor": "#A9C97E"
+  },
+  "wenwen": {
+   "blushColor": "#F0B9A0",
+   "body": "#EDDCBE",
+   "lidTrace": "#E8A0A8",
+   "name": "温温",
+   "nose": "oval_brown",
+   "shade": "#DECBA6",
+   "signature": "towel",
+   "signatureColor": "#FFFFFF"
+  }
+ },
+ "version": "1.0"
+}

@@ -1,0 +1,172 @@
+{
+ "version": "1.0",
+ "note": "表情补缺波 (2026-12-29): 原创 7 只 x 6 种大众高频新脸, 图面级, 逐张过脸部门。",
+ "expressions": [
+  {
+   "id": "expr_facepalm",
+   "name": "捂脸"
+  },
+  {
+   "id": "expr_snicker",
+   "name": "偷笑"
+  },
+  {
+   "id": "expr_dazed",
+   "name": "发呆"
+  },
+  {
+   "id": "expr_eyeroll",
+   "name": "翻白眼"
+  },
+  {
+   "id": "expr_wail",
+   "name": "大哭"
+  },
+  {
+   "id": "expr_sigh",
+   "name": "叹气"
+  }
+ ],
+ "characters": [
+  {
+   "id": "juanjuan",
+   "name": "卷卷",
+   "faces": {
+    "expr_facepalm": "assets/expr_faces_rendered/juanjuan_expr_facepalm.webp",
+    "expr_dazed": "assets/expr_faces_rendered/juanjuan_expr_dazed.webp",
+    "expr_snicker": "assets/expr_faces_rendered/juanjuan_expr_snicker.webp",
+    "expr_wail": "assets/expr_faces_rendered/juanjuan_expr_wail.webp",
+    "expr_eyeroll": "assets/expr_faces_rendered/juanjuan_expr_eyeroll.webp",
+    "expr_sigh": "assets/expr_faces_rendered/juanjuan_expr_sigh.webp"
+   },
+   "facesAlpha": {
+    "expr_facepalm": "assets/expr_faces_rendered_alpha/juanjuan_expr_facepalm.png",
+    "expr_dazed": "assets/expr_faces_rendered_alpha/juanjuan_expr_dazed.png",
+    "expr_snicker": "assets/expr_faces_rendered_alpha/juanjuan_expr_snicker.png",
+    "expr_wail": "assets/expr_faces_rendered_alpha/juanjuan_expr_wail.png",
+    "expr_eyeroll": "assets/expr_faces_rendered_alpha/juanjuan_expr_eyeroll.png",
+    "expr_sigh": "assets/expr_faces_rendered_alpha/juanjuan_expr_sigh.png"
+   }
+  },
+  {
+   "id": "doudou",
+   "name": "豆豆",
+   "faces": {
+    "expr_facepalm": "assets/expr_faces_rendered/doudou_expr_facepalm.webp",
+    "expr_dazed": "assets/expr_faces_rendered/doudou_expr_dazed.webp",
+    "expr_snicker": "assets/expr_faces_rendered/doudou_expr_snicker.webp",
+    "expr_wail": "assets/expr_faces_rendered/doudou_expr_wail.webp",
+    "expr_eyeroll": "assets/expr_faces_rendered/doudou_expr_eyeroll.webp",
+    "expr_sigh": "assets/expr_faces_rendered/doudou_expr_sigh.webp"
+   },
+   "facesAlpha": {
+    "expr_facepalm": "assets/expr_faces_rendered_alpha/doudou_expr_facepalm.png",
+    "expr_dazed": "assets/expr_faces_rendered_alpha/doudou_expr_dazed.png",
+    "expr_snicker": "assets/expr_faces_rendered_alpha/doudou_expr_snicker.png",
+    "expr_wail": "assets/expr_faces_rendered_alpha/doudou_expr_wail.png",
+    "expr_eyeroll": "assets/expr_faces_rendered_alpha/doudou_expr_eyeroll.png",
+    "expr_sigh": "assets/expr_faces_rendered_alpha/doudou_expr_sigh.png"
+   }
+  },
+  {
+   "id": "mitata",
+   "name": "蜜塌塌",
+   "faces": {
+    "expr_facepalm": "assets/expr_faces_rendered/mitata_expr_facepalm.webp",
+    "expr_dazed": "assets/expr_faces_rendered/mitata_expr_dazed.webp",
+    "expr_snicker": "assets/expr_faces_rendered/mitata_expr_snicker.webp",
+    "expr_wail": "assets/expr_faces_rendered/mitata_expr_wail.webp",
+    "expr_eyeroll": "assets/expr_faces_rendered/mitata_expr_eyeroll.webp",
+    "expr_sigh": "assets/expr_faces_rendered/mitata_expr_sigh.webp"
+   },
+   "facesAlpha": {
+    "expr_facepalm": "assets/expr_faces_rendered_alpha/mitata_expr_facepalm.png",
+    "expr_dazed": "assets/expr_faces_rendered_alpha/mitata_expr_dazed.png",
+    "expr_snicker": "assets/expr_faces_rendered_alpha/mitata_expr_snicker.png",
+    "expr_wail": "assets/expr_faces_rendered_alpha/mitata_expr_wail.png",
+    "expr_eyeroll": "assets/expr_faces_rendered_alpha/mitata_expr_eyeroll.png",
+    "expr_sigh": "assets/expr_faces_rendered_alpha/mitata_expr_sigh.png"
+   }
+  },
+  {
+   "id": "tuanjiu",
+   "name": "团啾",
+   "faces": {
+    "expr_facepalm": "assets/expr_faces_rendered/tuanjiu_expr_facepalm.webp",
+    "expr_dazed": "assets/expr_faces_rendered/tuanjiu_expr_dazed.webp",
+    "expr_snicker": "assets/expr_faces_rendered/tuanjiu_expr_snicker.webp",
+    "expr_wail": "assets/expr_faces_rendered/tuanjiu_expr_wail.webp",
+    "expr_eyeroll": "assets/expr_faces_rendered/tuanjiu_expr_eyeroll.webp",
+    "expr_sigh": "assets/expr_faces_rendered/tuanjiu_expr_sigh.webp"
+   },
+   "facesAlpha": {
+    "expr_facepalm": "assets/expr_faces_rendered_alpha/tuanjiu_expr_facepalm.png",
+    "expr_dazed": "assets/expr_faces_rendered_alpha/tuanjiu_expr_dazed.png",
+    "expr_snicker": "assets/expr_faces_rendered_alpha/tuanjiu_expr_snicker.png",
+    "expr_wail": "assets/expr_faces_rendered_alpha/tuanjiu_expr_wail.png",
+    "expr_eyeroll": "assets/expr_faces_rendered_alpha/tuanjiu_expr_eyeroll.png",
+    "expr_sigh": "assets/expr_faces_rendered_alpha/tuanjiu_expr_sigh.png"
+   }
+  },
+  {
+   "id": "mianmian",
+   "name": "棉棉",
+   "faces": {
+    "expr_facepalm": "assets/expr_faces_rendered/mianmian_expr_facepalm.webp",
+    "expr_dazed": "assets/expr_faces_rendered/mianmian_expr_dazed.webp",
+    "expr_snicker": "assets/expr_faces_rendered/mianmian_expr_snicker.webp",
+    "expr_wail": "assets/expr_faces_rendered/mianmian_expr_wail.webp",
+    "expr_eyeroll": "assets/expr_faces_rendered/mianmian_expr_eyeroll.webp",
+    "expr_sigh": "assets/expr_faces_rendered/mianmian_expr_sigh.webp"
+   },
+   "facesAlpha": {
+    "expr_facepalm": "assets/expr_faces_rendered_alpha/mianmian_expr_facepalm.png",
+    "expr_dazed": "assets/expr_faces_rendered_alpha/mianmian_expr_dazed.png",
+    "expr_snicker": "assets/expr_faces_rendered_alpha/mianmian_expr_snicker.png",
+    "expr_wail": "assets/expr_faces_rendered_alpha/mianmian_expr_wail.png",
+    "expr_eyeroll": "assets/expr_faces_rendered_alpha/mianmian_expr_eyeroll.png",
+    "expr_sigh": "assets/expr_faces_rendered_alpha/mianmian_expr_sigh.png"
+   }
+  },
+  {
+   "id": "wenwen",
+   "name": "温温",
+   "faces": {
+    "expr_facepalm": "assets/expr_faces_rendered/wenwen_expr_facepalm.webp",
+    "expr_dazed": "assets/expr_faces_rendered/wenwen_expr_dazed.webp",
+    "expr_snicker": "assets/expr_faces_rendered/wenwen_expr_snicker.webp",
+    "expr_wail": "assets/expr_faces_rendered/wenwen_expr_wail.webp",
+    "expr_eyeroll": "assets/expr_faces_rendered/wenwen_expr_eyeroll.webp",
+    "expr_sigh": "assets/expr_faces_rendered/wenwen_expr_sigh.webp"
+   },
+   "facesAlpha": {
+    "expr_facepalm": "assets/expr_faces_rendered_alpha/wenwen_expr_facepalm.png",
+    "expr_dazed": "assets/expr_faces_rendered_alpha/wenwen_expr_dazed.png",
+    "expr_snicker": "assets/expr_faces_rendered_alpha/wenwen_expr_snicker.png",
+    "expr_wail": "assets/expr_faces_rendered_alpha/wenwen_expr_wail.png",
+    "expr_eyeroll": "assets/expr_faces_rendered_alpha/wenwen_expr_eyeroll.png",
+    "expr_sigh": "assets/expr_faces_rendered_alpha/wenwen_expr_sigh.png"
+   }
+  },
+  {
+   "id": "pengpeng",
+   "name": "蓬蓬",
+   "faces": {
+    "expr_facepalm": "assets/expr_faces_rendered/pengpeng_expr_facepalm.webp",
+    "expr_dazed": "assets/expr_faces_rendered/pengpeng_expr_dazed.webp",
+    "expr_snicker": "assets/expr_faces_rendered/pengpeng_expr_snicker.webp",
+    "expr_wail": "assets/expr_faces_rendered/pengpeng_expr_wail.webp",
+    "expr_eyeroll": "assets/expr_faces_rendered/pengpeng_expr_eyeroll.webp",
+    "expr_sigh": "assets/expr_faces_rendered/pengpeng_expr_sigh.webp"
+   },
+   "facesAlpha": {
+    "expr_facepalm": "assets/expr_faces_rendered_alpha/pengpeng_expr_facepalm.png",
+    "expr_dazed": "assets/expr_faces_rendered_alpha/pengpeng_expr_dazed.png",
+    "expr_snicker": "assets/expr_faces_rendered_alpha/pengpeng_expr_snicker.png",
+    "expr_wail": "assets/expr_faces_rendered_alpha/pengpeng_expr_wail.png",
+    "expr_eyeroll": "assets/expr_faces_rendered_alpha/pengpeng_expr_eyeroll.png",
+    "expr_sigh": "assets/expr_faces_rendered_alpha/pengpeng_expr_sigh.png"
+   }
+  }
+ ]
+}

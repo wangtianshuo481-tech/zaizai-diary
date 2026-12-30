@@ -1,0 +1,157 @@
+{
+ "version": "1.0",
+ "generatedAt": "2026-12-28",
+ "note": "图面级表情 (第四波): 6 只定稿 x 6 种高频表情 + 团啾 5 种进矩阵 (合成链 pexpr: 优先消费), 替换同 id 的参数化矢量拼脸版; expr_slump 为新增 id (颓)。蓬蓬 6 种与团啾生气因透明版抠图失败被排除 (见 excluded), 回退矢量版。",
+ "expressions": [
+  {
+   "id": "expr_happy",
+   "name": "笑脸"
+  },
+  {
+   "id": "expr_slump",
+   "name": "颓"
+  },
+  {
+   "id": "expr_tired",
+   "name": "累了"
+  },
+  {
+   "id": "expr_surprised",
+   "name": "惊讶"
+  },
+  {
+   "id": "expr_shy_love",
+   "name": "色"
+  },
+  {
+   "id": "expr_angry",
+   "name": "发怒"
+  }
+ ],
+ "characters": [
+  {
+   "id": "juanjuan",
+   "faces": {
+    "expr_happy": "assets/expr_faces_rendered/juanjuan_expr_happy.webp",
+    "expr_slump": "assets/expr_faces_rendered/juanjuan_expr_slump.webp",
+    "expr_tired": "assets/expr_faces_rendered/juanjuan_expr_tired.webp",
+    "expr_surprised": "assets/expr_faces_rendered/juanjuan_expr_surprised.webp",
+    "expr_shy_love": "assets/expr_faces_rendered/juanjuan_expr_shy_love.webp",
+    "expr_angry": "assets/expr_faces_rendered/juanjuan_expr_angry.webp"
+   },
+   "facesAlpha": {
+    "expr_happy": "assets/expr_faces_rendered_alpha/juanjuan_expr_happy.png",
+    "expr_slump": "assets/expr_faces_rendered_alpha/juanjuan_expr_slump.png",
+    "expr_tired": "assets/expr_faces_rendered_alpha/juanjuan_expr_tired.png",
+    "expr_surprised": "assets/expr_faces_rendered_alpha/juanjuan_expr_surprised.png",
+    "expr_shy_love": "assets/expr_faces_rendered_alpha/juanjuan_expr_shy_love.png",
+    "expr_angry": "assets/expr_faces_rendered_alpha/juanjuan_expr_angry.png"
+   }
+  },
+  {
+   "id": "doudou",
+   "faces": {
+    "expr_happy": "assets/expr_faces_rendered/doudou_expr_happy.webp",
+    "expr_slump": "assets/expr_faces_rendered/doudou_expr_slump.webp",
+    "expr_tired": "assets/expr_faces_rendered/doudou_expr_tired.webp",
+    "expr_surprised": "assets/expr_faces_rendered/doudou_expr_surprised.webp",
+    "expr_shy_love": "assets/expr_faces_rendered/doudou_expr_shy_love.webp",
+    "expr_angry": "assets/expr_faces_rendered/doudou_expr_angry.webp"
+   },
+   "facesAlpha": {
+    "expr_happy": "assets/expr_faces_rendered_alpha/doudou_expr_happy.png",
+    "expr_slump": "assets/expr_faces_rendered_alpha/doudou_expr_slump.png",
+    "expr_tired": "assets/expr_faces_rendered_alpha/doudou_expr_tired.png",
+    "expr_surprised": "assets/expr_faces_rendered_alpha/doudou_expr_surprised.png",
+    "expr_shy_love": "assets/expr_faces_rendered_alpha/doudou_expr_shy_love.png",
+    "expr_angry": "assets/expr_faces_rendered_alpha/doudou_expr_angry.png"
+   }
+  },
+  {
+   "id": "mitata",
+   "faces": {
+    "expr_happy": "assets/expr_faces_rendered/mitata_expr_happy.webp",
+    "expr_slump": "assets/expr_faces_rendered/mitata_expr_slump.webp",
+    "expr_tired": "assets/expr_faces_rendered/mitata_expr_tired.webp",
+    "expr_surprised": "assets/expr_faces_rendered/mitata_expr_surprised.webp",
+    "expr_shy_love": "assets/expr_faces_rendered/mitata_expr_shy_love.webp",
+    "expr_angry": "assets/expr_faces_rendered/mitata_expr_angry.webp"
+   },
+   "facesAlpha": {
+    "expr_happy": "assets/expr_faces_rendered_alpha/mitata_expr_happy.png",
+    "expr_slump": "assets/expr_faces_rendered_alpha/mitata_expr_slump.png",
+    "expr_tired": "assets/expr_faces_rendered_alpha/mitata_expr_tired.png",
+    "expr_surprised": "assets/expr_faces_rendered_alpha/mitata_expr_surprised.png",
+    "expr_shy_love": "assets/expr_faces_rendered_alpha/mitata_expr_shy_love.png",
+    "expr_angry": "assets/expr_faces_rendered_alpha/mitata_expr_angry.png"
+   }
+  },
+  {
+   "id": "tuanjiu",
+   "faces": {
+    "expr_happy": "assets/expr_faces_rendered/tuanjiu_expr_happy.webp",
+    "expr_slump": "assets/expr_faces_rendered/tuanjiu_expr_slump.webp",
+    "expr_tired": "assets/expr_faces_rendered/tuanjiu_expr_tired.webp",
+    "expr_surprised": "assets/expr_faces_rendered/tuanjiu_expr_surprised.webp",
+    "expr_shy_love": "assets/expr_faces_rendered/tuanjiu_expr_shy_love.webp"
+   },
+   "facesAlpha": {
+    "expr_happy": "assets/expr_faces_rendered_alpha/tuanjiu_expr_happy.png",
+    "expr_slump": "assets/expr_faces_rendered_alpha/tuanjiu_expr_slump.png",
+    "expr_tired": "assets/expr_faces_rendered_alpha/tuanjiu_expr_tired.png",
+    "expr_surprised": "assets/expr_faces_rendered_alpha/tuanjiu_expr_surprised.png",
+    "expr_shy_love": "assets/expr_faces_rendered_alpha/tuanjiu_expr_shy_love.png"
+   }
+  },
+  {
+   "id": "mianmian",
+   "faces": {
+    "expr_happy": "assets/expr_faces_rendered/mianmian_expr_happy.webp",
+    "expr_slump": "assets/expr_faces_rendered/mianmian_expr_slump.webp",
+    "expr_tired": "assets/expr_faces_rendered/mianmian_expr_tired.webp",
+    "expr_surprised": "assets/expr_faces_rendered/mianmian_expr_surprised.webp",
+    "expr_shy_love": "assets/expr_faces_rendered/mianmian_expr_shy_love.webp",
+    "expr_angry": "assets/expr_faces_rendered/mianmian_expr_angry.webp"
+   },
+   "facesAlpha": {
+    "expr_happy": "assets/expr_faces_rendered_alpha/mianmian_expr_happy.png",
+    "expr_slump": "assets/expr_faces_rendered_alpha/mianmian_expr_slump.png",
+    "expr_tired": "assets/expr_faces_rendered_alpha/mianmian_expr_tired.png",
+    "expr_surprised": "assets/expr_faces_rendered_alpha/mianmian_expr_surprised.png",
+    "expr_shy_love": "assets/expr_faces_rendered_alpha/mianmian_expr_shy_love.png",
+    "expr_angry": "assets/expr_faces_rendered_alpha/mianmian_expr_angry.png"
+   }
+  },
+  {
+   "id": "wenwen",
+   "faces": {
+    "expr_happy": "assets/expr_faces_rendered/wenwen_expr_happy.webp",
+    "expr_slump": "assets/expr_faces_rendered/wenwen_expr_slump.webp",
+    "expr_tired": "assets/expr_faces_rendered/wenwen_expr_tired.webp",
+    "expr_surprised": "assets/expr_faces_rendered/wenwen_expr_surprised.webp",
+    "expr_shy_love": "assets/expr_faces_rendered/wenwen_expr_shy_love.webp",
+    "expr_angry": "assets/expr_faces_rendered/wenwen_expr_angry.webp"
+   },
+   "facesAlpha": {
+    "expr_happy": "assets/expr_faces_rendered_alpha/wenwen_expr_happy.png",
+    "expr_slump": "assets/expr_faces_rendered_alpha/wenwen_expr_slump.png",
+    "expr_tired": "assets/expr_faces_rendered_alpha/wenwen_expr_tired.png",
+    "expr_surprised": "assets/expr_faces_rendered_alpha/wenwen_expr_surprised.png",
+    "expr_shy_love": "assets/expr_faces_rendered_alpha/wenwen_expr_shy_love.png",
+    "expr_angry": "assets/expr_faces_rendered_alpha/wenwen_expr_angry.png"
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "char": "pengpeng",
+   "expr": "all",
+   "reason": "透明版抠图两法皆败 (特写抠图近全不透明/全身抠图把白色爆炸头当背景撕碎, 见 alpha_check_dark.png 第 7 行与 compose_pengpeng_ALPHA_FAIL.png); 展示版保留在 assets/expr_faces_rendered/ 作库存, 矩阵内回退参数化矢量版"
+  },
+  {
+   "char": "tuanjiu",
+   "expr": "expr_angry",
+   "reason": "全身抠图在腹部撕出破洞 (见 alpha_check_dark.png 第 4 行第 6 格); 单种回退参数化矢量版"
+  }
+ ]
+}

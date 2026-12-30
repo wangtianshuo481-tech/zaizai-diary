@@ -1,0 +1,59 @@
+/* 平台页共享样式（榜单/作品/投稿/创作者中心）：只用 style.css 既有色板
+   变量与圆角，不另起一套视觉。浅色底、深色字、高对比。 */
+.pf-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pf-nav a.btn.active{background:var(--pink);color:var(--color-text-inverse)}
+.pf-head-extra{display:flex;gap:6px;align-items:center;margin-left:auto}
+section{background:var(--color-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:16px var(--space-5);margin:0 0 14px}
+.chart-season small{display:block}
+.chart-work{padding:14px var(--space-5)}
+.chart-row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;padding:0;min-height:0;text-align:left;cursor:pointer;color:inherit;text-decoration:none}
+.chart-rank{flex:none;width:34px;height:34px;border-radius:50%;background:var(--color-surface-soft);color:var(--color-text);font-weight:800;display:grid;place-items:center;font-size:16px}
+.chart-rank.top{background:var(--pink);color:var(--color-text-inverse)}
+.chart-thumb{flex:none;width:64px;height:64px;object-fit:cover;border-radius:16px;background:var(--color-surface-soft)}
+.chart-main{flex:1;min-width:0}
+.chart-main b{display:block;font-size:16px;overflow-wrap:anywhere}
+.chart-meta{color:var(--color-text-secondary);font-size:13px;overflow-wrap:anywhere}
+.chart-nums{flex:none;text-align:right;font-size:13px;color:var(--color-text-secondary)}
+.chart-nums b{display:block;color:var(--color-text);font-size:15px}
+.chart-detail{border-top:1px dashed var(--color-line);margin-top:12px;padding-top:12px}
+.chart-detail .story{color:var(--color-text);margin:6px 0}
+.chart-scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:10px 0}
+.chart-scenes img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--color-surface-soft)}
+.chart-master{width:100%;border-radius:18px;background:var(--color-surface-soft)}
+.badge{display:inline-block;border-radius:var(--radius-pill);padding:1px 9px;font-size:12px;font-weight:700;background:var(--color-action-soft);color:var(--color-action);margin:2px 4px 2px 0;vertical-align:middle}
+.badge.debut{background:var(--pink);color:var(--color-text-inverse)}
+.badge.promo{background:#3D2C3F;color:#fff;font-size:13px;padding:3px 12px}
+.promo-zone{border:2px dashed var(--color-accent-violet)}
+.showcase-zone{border:2px solid var(--accent)}
+.badge.official{background:var(--ink);color:#fff}
+.showcase-card{padding:12px 0}
+.showcase-card + .showcase-card{border-top:1px dashed var(--color-line)}
+.showcase-card video.chart-master{background:var(--color-surface-soft)}
+.promo-card{padding:12px 0}
+.promo-card + .promo-card{border-top:1px dashed var(--color-line)}
+.chart-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chart-actions button,.chart-actions .btn{flex:1}
+/* 表单（投稿/创作者中心） */
+.pf-form label{display:block;font-weight:700;margin:14px 0 4px}
+.pf-form input[type=text],.pf-form input[type=number],.pf-form textarea{display:block;width:100%;margin:4px 0 0;background:var(--color-surface-soft);border:1px solid var(--color-line);border-radius:var(--radius-btn);padding:10px 12px;min-height:45px;cursor:text}
+.pf-form textarea{height:96px}
+.pf-form .hint{color:var(--color-text-secondary);font-size:13px;margin-top:6px}
+.pf-tabs{display:flex;gap:8px;margin:0 0 14px}
+.pf-tabs button{flex:1}
+.pf-inline{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.pf-inline label{flex:1;min-width:120px}
+.pf-result{background:var(--color-success-bg);color:var(--color-success-text);border-radius:var(--radius-btn);padding:12px 14px;margin-top:14px}
+.pf-result.err{background:var(--color-feedback-bg);color:var(--color-error)}
+.pf-ledger{font-size:14px}
+.pf-ledger li{margin:6px 0;overflow-wrap:anywhere}
+.pf-totals{display:flex;gap:10px;flex-wrap:wrap}
+.pf-totals div{flex:1;min-width:100px;background:var(--color-surface-soft);border-radius:var(--radius-btn);padding:10px 12px;text-align:center}
+.pf-totals b{display:block;font-size:18px}
+.work-head h1{margin-bottom:4px}
+.confirm-box{border:2px solid var(--color-accent-violet);border-radius:var(--radius-card);padding:14px;margin-top:12px}
+/* 榜单公信区 / 申诉 / 徽章 / 矩阵 */
+.trust-zone{margin-top:28px;border-top:2px solid var(--color-line);padding-top:14px}
+.badge-code{display:block;width:100%;min-height:64px;margin:6px 0;background:var(--color-surface-soft);border:1px solid var(--color-line);border-radius:var(--radius-btn);padding:10px 12px;font-size:12px}
+.matrix-dims{display:flex;gap:14px;flex-wrap:wrap}
+.matrix-dims section{flex:1;min-width:150px}
+.matrix-dims a{margin-right:8px}

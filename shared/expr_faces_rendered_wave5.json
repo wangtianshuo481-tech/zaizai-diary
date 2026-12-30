@@ -1,0 +1,203 @@
+{
+ "version": "1.0",
+ "generatedAt": "2026-12-28",
+ "note": "图面级表情第二批 (第五波): 8 种 x 7 只, 逐张过 tools/qc_faces.py 脸部门 (校准版) 后进矩阵; REJECT 项见 excluded, 回退参数化版。合成链消费顺序: 第四波注册表 -> 本表 -> 参数化。",
+ "expressions": [
+  {
+   "id": "expr_content",
+   "name": "满足"
+  },
+  {
+   "id": "expr_wronged",
+   "name": "委屈"
+  },
+  {
+   "id": "expr_proud",
+   "name": "得意"
+  },
+  {
+   "id": "expr_kiss",
+   "name": "飞吻"
+  },
+  {
+   "id": "expr_star_eyes",
+   "name": "星星眼"
+  },
+  {
+   "id": "expr_yawn",
+   "name": "哈欠"
+  },
+  {
+   "id": "expr_annoyed",
+   "name": "无语"
+  },
+  {
+   "id": "expr_embarrassed",
+   "name": "尴尬"
+  }
+ ],
+ "characters": [
+  {
+   "id": "juanjuan",
+   "faces": {
+    "expr_content": "assets/expr_faces_rendered/juanjuan_expr_content.webp",
+    "expr_wronged": "assets/expr_faces_rendered/juanjuan_expr_wronged.webp",
+    "expr_proud": "assets/expr_faces_rendered/juanjuan_expr_proud.webp",
+    "expr_kiss": "assets/expr_faces_rendered/juanjuan_expr_kiss.webp",
+    "expr_star_eyes": "assets/expr_faces_rendered/juanjuan_expr_star_eyes.webp",
+    "expr_yawn": "assets/expr_faces_rendered/juanjuan_expr_yawn.webp",
+    "expr_annoyed": "assets/expr_faces_rendered/juanjuan_expr_annoyed.webp",
+    "expr_embarrassed": "assets/expr_faces_rendered/juanjuan_expr_embarrassed.webp"
+   },
+   "facesAlpha": {
+    "expr_content": "assets/expr_faces_rendered_alpha/juanjuan_expr_content.png",
+    "expr_wronged": "assets/expr_faces_rendered_alpha/juanjuan_expr_wronged.png",
+    "expr_proud": "assets/expr_faces_rendered_alpha/juanjuan_expr_proud.png",
+    "expr_kiss": "assets/expr_faces_rendered_alpha/juanjuan_expr_kiss.png",
+    "expr_star_eyes": "assets/expr_faces_rendered_alpha/juanjuan_expr_star_eyes.png",
+    "expr_yawn": "assets/expr_faces_rendered_alpha/juanjuan_expr_yawn.png",
+    "expr_annoyed": "assets/expr_faces_rendered_alpha/juanjuan_expr_annoyed.png",
+    "expr_embarrassed": "assets/expr_faces_rendered_alpha/juanjuan_expr_embarrassed.png"
+   }
+  },
+  {
+   "id": "doudou",
+   "faces": {
+    "expr_content": "assets/expr_faces_rendered/doudou_expr_content.webp",
+    "expr_wronged": "assets/expr_faces_rendered/doudou_expr_wronged.webp",
+    "expr_proud": "assets/expr_faces_rendered/doudou_expr_proud.webp",
+    "expr_kiss": "assets/expr_faces_rendered/doudou_expr_kiss.webp",
+    "expr_star_eyes": "assets/expr_faces_rendered/doudou_expr_star_eyes.webp",
+    "expr_yawn": "assets/expr_faces_rendered/doudou_expr_yawn.webp",
+    "expr_annoyed": "assets/expr_faces_rendered/doudou_expr_annoyed.webp",
+    "expr_embarrassed": "assets/expr_faces_rendered/doudou_expr_embarrassed.webp"
+   },
+   "facesAlpha": {
+    "expr_content": "assets/expr_faces_rendered_alpha/doudou_expr_content.png",
+    "expr_wronged": "assets/expr_faces_rendered_alpha/doudou_expr_wronged.png",
+    "expr_proud": "assets/expr_faces_rendered_alpha/doudou_expr_proud.png",
+    "expr_kiss": "assets/expr_faces_rendered_alpha/doudou_expr_kiss.png",
+    "expr_star_eyes": "assets/expr_faces_rendered_alpha/doudou_expr_star_eyes.png",
+    "expr_yawn": "assets/expr_faces_rendered_alpha/doudou_expr_yawn.png",
+    "expr_annoyed": "assets/expr_faces_rendered_alpha/doudou_expr_annoyed.png",
+    "expr_embarrassed": "assets/expr_faces_rendered_alpha/doudou_expr_embarrassed.png"
+   }
+  },
+  {
+   "id": "mitata",
+   "faces": {
+    "expr_content": "assets/expr_faces_rendered/mitata_expr_content.webp",
+    "expr_wronged": "assets/expr_faces_rendered/mitata_expr_wronged.webp",
+    "expr_proud": "assets/expr_faces_rendered/mitata_expr_proud.webp",
+    "expr_kiss": "assets/expr_faces_rendered/mitata_expr_kiss.webp",
+    "expr_star_eyes": "assets/expr_faces_rendered/mitata_expr_star_eyes.webp",
+    "expr_yawn": "assets/expr_faces_rendered/mitata_expr_yawn.webp",
+    "expr_annoyed": "assets/expr_faces_rendered/mitata_expr_annoyed.webp",
+    "expr_embarrassed": "assets/expr_faces_rendered/mitata_expr_embarrassed.webp"
+   },
+   "facesAlpha": {
+    "expr_content": "assets/expr_faces_rendered_alpha/mitata_expr_content.png",
+    "expr_wronged": "assets/expr_faces_rendered_alpha/mitata_expr_wronged.png",
+    "expr_proud": "assets/expr_faces_rendered_alpha/mitata_expr_proud.png",
+    "expr_kiss": "assets/expr_faces_rendered_alpha/mitata_expr_kiss.png",
+    "expr_star_eyes": "assets/expr_faces_rendered_alpha/mitata_expr_star_eyes.png",
+    "expr_yawn": "assets/expr_faces_rendered_alpha/mitata_expr_yawn.png",
+    "expr_annoyed": "assets/expr_faces_rendered_alpha/mitata_expr_annoyed.png",
+    "expr_embarrassed": "assets/expr_faces_rendered_alpha/mitata_expr_embarrassed.png"
+   }
+  },
+  {
+   "id": "tuanjiu",
+   "faces": {
+    "expr_content": "assets/expr_faces_rendered/tuanjiu_expr_content.webp",
+    "expr_wronged": "assets/expr_faces_rendered/tuanjiu_expr_wronged.webp",
+    "expr_proud": "assets/expr_faces_rendered/tuanjiu_expr_proud.webp",
+    "expr_kiss": "assets/expr_faces_rendered/tuanjiu_expr_kiss.webp",
+    "expr_star_eyes": "assets/expr_faces_rendered/tuanjiu_expr_star_eyes.webp",
+    "expr_yawn": "assets/expr_faces_rendered/tuanjiu_expr_yawn.webp",
+    "expr_annoyed": "assets/expr_faces_rendered/tuanjiu_expr_annoyed.webp",
+    "expr_embarrassed": "assets/expr_faces_rendered/tuanjiu_expr_embarrassed.webp"
+   },
+   "facesAlpha": {
+    "expr_content": "assets/expr_faces_rendered_alpha/tuanjiu_expr_content.png",
+    "expr_wronged": "assets/expr_faces_rendered_alpha/tuanjiu_expr_wronged.png",
+    "expr_proud": "assets/expr_faces_rendered_alpha/tuanjiu_expr_proud.png",
+    "expr_kiss": "assets/expr_faces_rendered_alpha/tuanjiu_expr_kiss.png",
+    "expr_star_eyes": "assets/expr_faces_rendered_alpha/tuanjiu_expr_star_eyes.png",
+    "expr_yawn": "assets/expr_faces_rendered_alpha/tuanjiu_expr_yawn.png",
+    "expr_annoyed": "assets/expr_faces_rendered_alpha/tuanjiu_expr_annoyed.png",
+    "expr_embarrassed": "assets/expr_faces_rendered_alpha/tuanjiu_expr_embarrassed.png"
+   }
+  },
+  {
+   "id": "mianmian",
+   "faces": {
+    "expr_content": "assets/expr_faces_rendered/mianmian_expr_content.webp",
+    "expr_wronged": "assets/expr_faces_rendered/mianmian_expr_wronged.webp",
+    "expr_proud": "assets/expr_faces_rendered/mianmian_expr_proud.webp",
+    "expr_kiss": "assets/expr_faces_rendered/mianmian_expr_kiss.webp",
+    "expr_star_eyes": "assets/expr_faces_rendered/mianmian_expr_star_eyes.webp",
+    "expr_yawn": "assets/expr_faces_rendered/mianmian_expr_yawn.webp",
+    "expr_annoyed": "assets/expr_faces_rendered/mianmian_expr_annoyed.webp",
+    "expr_embarrassed": "assets/expr_faces_rendered/mianmian_expr_embarrassed.webp"
+   },
+   "facesAlpha": {
+    "expr_content": "assets/expr_faces_rendered_alpha/mianmian_expr_content.png",
+    "expr_wronged": "assets/expr_faces_rendered_alpha/mianmian_expr_wronged.png",
+    "expr_proud": "assets/expr_faces_rendered_alpha/mianmian_expr_proud.png",
+    "expr_kiss": "assets/expr_faces_rendered_alpha/mianmian_expr_kiss.png",
+    "expr_star_eyes": "assets/expr_faces_rendered_alpha/mianmian_expr_star_eyes.png",
+    "expr_yawn": "assets/expr_faces_rendered_alpha/mianmian_expr_yawn.png",
+    "expr_annoyed": "assets/expr_faces_rendered_alpha/mianmian_expr_annoyed.png",
+    "expr_embarrassed": "assets/expr_faces_rendered_alpha/mianmian_expr_embarrassed.png"
+   }
+  },
+  {
+   "id": "wenwen",
+   "faces": {
+    "expr_content": "assets/expr_faces_rendered/wenwen_expr_content.webp",
+    "expr_wronged": "assets/expr_faces_rendered/wenwen_expr_wronged.webp",
+    "expr_proud": "assets/expr_faces_rendered/wenwen_expr_proud.webp",
+    "expr_kiss": "assets/expr_faces_rendered/wenwen_expr_kiss.webp",
+    "expr_star_eyes": "assets/expr_faces_rendered/wenwen_expr_star_eyes.webp",
+    "expr_yawn": "assets/expr_faces_rendered/wenwen_expr_yawn.webp",
+    "expr_annoyed": "assets/expr_faces_rendered/wenwen_expr_annoyed.webp",
+    "expr_embarrassed": "assets/expr_faces_rendered/wenwen_expr_embarrassed.webp"
+   },
+   "facesAlpha": {
+    "expr_content": "assets/expr_faces_rendered_alpha/wenwen_expr_content.png",
+    "expr_wronged": "assets/expr_faces_rendered_alpha/wenwen_expr_wronged.png",
+    "expr_proud": "assets/expr_faces_rendered_alpha/wenwen_expr_proud.png",
+    "expr_kiss": "assets/expr_faces_rendered_alpha/wenwen_expr_kiss.png",
+    "expr_star_eyes": "assets/expr_faces_rendered_alpha/wenwen_expr_star_eyes.png",
+    "expr_yawn": "assets/expr_faces_rendered_alpha/wenwen_expr_yawn.png",
+    "expr_annoyed": "assets/expr_faces_rendered_alpha/wenwen_expr_annoyed.png",
+    "expr_embarrassed": "assets/expr_faces_rendered_alpha/wenwen_expr_embarrassed.png"
+   }
+  },
+  {
+   "id": "pengpeng",
+   "faces": {
+    "expr_content": "assets/expr_faces_rendered/pengpeng_expr_content.webp",
+    "expr_wronged": "assets/expr_faces_rendered/pengpeng_expr_wronged.webp",
+    "expr_proud": "assets/expr_faces_rendered/pengpeng_expr_proud.webp",
+    "expr_kiss": "assets/expr_faces_rendered/pengpeng_expr_kiss.webp",
+    "expr_star_eyes": "assets/expr_faces_rendered/pengpeng_expr_star_eyes.webp",
+    "expr_yawn": "assets/expr_faces_rendered/pengpeng_expr_yawn.webp",
+    "expr_annoyed": "assets/expr_faces_rendered/pengpeng_expr_annoyed.webp",
+    "expr_embarrassed": "assets/expr_faces_rendered/pengpeng_expr_embarrassed.webp"
+   },
+   "facesAlpha": {
+    "expr_content": "assets/expr_faces_rendered_alpha/pengpeng_expr_content.png",
+    "expr_wronged": "assets/expr_faces_rendered_alpha/pengpeng_expr_wronged.png",
+    "expr_proud": "assets/expr_faces_rendered_alpha/pengpeng_expr_proud.png",
+    "expr_kiss": "assets/expr_faces_rendered_alpha/pengpeng_expr_kiss.png",
+    "expr_star_eyes": "assets/expr_faces_rendered_alpha/pengpeng_expr_star_eyes.png",
+    "expr_yawn": "assets/expr_faces_rendered_alpha/pengpeng_expr_yawn.png",
+    "expr_annoyed": "assets/expr_faces_rendered_alpha/pengpeng_expr_annoyed.png",
+    "expr_embarrassed": "assets/expr_faces_rendered_alpha/pengpeng_expr_embarrassed.png"
+   }
+  }
+ ],
+ "excluded": []
+}

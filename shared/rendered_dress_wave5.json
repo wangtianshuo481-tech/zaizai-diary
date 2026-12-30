@@ -1,0 +1,118 @@
+{
+ "version": "1.0",
+ "wave": 5,
+ "items": [
+  {
+   "id": "cat_outfit_13",
+   "name": "冬日毛衣套装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_13.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "5b400f35",
+   "cell": 0,
+   "spare": false
+  },
+  {
+   "id": "cat_outfit_14",
+   "name": "海岛度假套装",
+   "catalogCategory": "outfit",
+   "slot": "body",
+   "file": "assets/dress_items/cat_outfit_14.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "5b400f35",
+   "cell": 1,
+   "spare": false
+  },
+  {
+   "id": "cat_hand_11",
+   "name": "热狗小吃",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_11.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "5b400f35",
+   "cell": 2,
+   "spare": false
+  },
+  {
+   "id": "cat_hand_12",
+   "name": "应援棒",
+   "catalogCategory": "hand",
+   "slot": "hand",
+   "file": "assets/dress_items/cat_hand_12.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "5b400f35",
+   "cell": 3,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_09",
+   "name": "壁挂照片墙",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_09.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0d61ee8a",
+   "cell": 0,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_10",
+   "name": "猫爬架",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_10.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0d61ee8a",
+   "cell": 1,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_11",
+   "name": "暖炉小火",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_11.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0d61ee8a",
+   "cell": 2,
+   "spare": false
+  },
+  {
+   "id": "cat_furniture_12",
+   "name": "吊床摇摇",
+   "catalogCategory": "furniture",
+   "slot": "room",
+   "file": "assets/dress_items/cat_furniture_12.webp",
+   "size": [
+    972,
+    972
+   ],
+   "sourceGrid": "0d61ee8a",
+   "cell": 3,
+   "spare": false
+  }
+ ]
+}

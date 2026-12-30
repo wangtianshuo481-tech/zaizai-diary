@@ -1,0 +1,137 @@
+{
+ "version": "1.0",
+ "generatedAt": "2026-12-28",
+ "note": "全员表情细节波: 原创版图面级补缺 4 种 (大笑/难过/晕乎乎/思考中) x 7 只。",
+ "expressions": [
+  {
+   "id": "expr_joy",
+   "name": "呲牙"
+  },
+  {
+   "id": "expr_sad",
+   "name": "流泪"
+  },
+  {
+   "id": "expr_dizzy",
+   "name": "晕"
+  },
+  {
+   "id": "expr_thinking",
+   "name": "思考中"
+  }
+ ],
+ "characters": [
+  {
+   "id": "juanjuan",
+   "name": "卷卷",
+   "faces": {
+    "expr_joy": "assets/expr_faces_rendered/juanjuan_expr_joy.webp",
+    "expr_sad": "assets/expr_faces_rendered/juanjuan_expr_sad.webp",
+    "expr_dizzy": "assets/expr_faces_rendered/juanjuan_expr_dizzy.webp",
+    "expr_thinking": "assets/expr_faces_rendered/juanjuan_expr_thinking.webp"
+   },
+   "facesAlpha": {
+    "expr_joy": "assets/expr_faces_rendered_alpha/juanjuan_expr_joy.png",
+    "expr_sad": "assets/expr_faces_rendered_alpha/juanjuan_expr_sad.png",
+    "expr_dizzy": "assets/expr_faces_rendered_alpha/juanjuan_expr_dizzy.png",
+    "expr_thinking": "assets/expr_faces_rendered_alpha/juanjuan_expr_thinking.png"
+   }
+  },
+  {
+   "id": "doudou",
+   "name": "豆豆",
+   "faces": {
+    "expr_joy": "assets/expr_faces_rendered/doudou_expr_joy.webp",
+    "expr_sad": "assets/expr_faces_rendered/doudou_expr_sad.webp",
+    "expr_dizzy": "assets/expr_faces_rendered/doudou_expr_dizzy.webp",
+    "expr_thinking": "assets/expr_faces_rendered/doudou_expr_thinking.webp"
+   },
+   "facesAlpha": {
+    "expr_joy": "assets/expr_faces_rendered_alpha/doudou_expr_joy.png",
+    "expr_sad": "assets/expr_faces_rendered_alpha/doudou_expr_sad.png",
+    "expr_dizzy": "assets/expr_faces_rendered_alpha/doudou_expr_dizzy.png",
+    "expr_thinking": "assets/expr_faces_rendered_alpha/doudou_expr_thinking.png"
+   }
+  },
+  {
+   "id": "mitata",
+   "name": "蜜塌塌",
+   "faces": {
+    "expr_joy": "assets/expr_faces_rendered/mitata_expr_joy.webp",
+    "expr_sad": "assets/expr_faces_rendered/mitata_expr_sad.webp",
+    "expr_dizzy": "assets/expr_faces_rendered/mitata_expr_dizzy.webp",
+    "expr_thinking": "assets/expr_faces_rendered/mitata_expr_thinking.webp"
+   },
+   "facesAlpha": {
+    "expr_joy": "assets/expr_faces_rendered_alpha/mitata_expr_joy.png",
+    "expr_sad": "assets/expr_faces_rendered_alpha/mitata_expr_sad.png",
+    "expr_dizzy": "assets/expr_faces_rendered_alpha/mitata_expr_dizzy.png",
+    "expr_thinking": "assets/expr_faces_rendered_alpha/mitata_expr_thinking.png"
+   }
+  },
+  {
+   "id": "tuanjiu",
+   "name": "团啾",
+   "faces": {
+    "expr_joy": "assets/expr_faces_rendered/tuanjiu_expr_joy.webp",
+    "expr_sad": "assets/expr_faces_rendered/tuanjiu_expr_sad.webp",
+    "expr_dizzy": "assets/expr_faces_rendered/tuanjiu_expr_dizzy.webp",
+    "expr_thinking": "assets/expr_faces_rendered/tuanjiu_expr_thinking.webp"
+   },
+   "facesAlpha": {
+    "expr_joy": "assets/expr_faces_rendered_alpha/tuanjiu_expr_joy.png",
+    "expr_sad": "assets/expr_faces_rendered_alpha/tuanjiu_expr_sad.png",
+    "expr_dizzy": "assets/expr_faces_rendered_alpha/tuanjiu_expr_dizzy.png",
+    "expr_thinking": "assets/expr_faces_rendered_alpha/tuanjiu_expr_thinking.png"
+   }
+  },
+  {
+   "id": "mianmian",
+   "name": "棉棉",
+   "faces": {
+    "expr_joy": "assets/expr_faces_rendered/mianmian_expr_joy.webp",
+    "expr_sad": "assets/expr_faces_rendered/mianmian_expr_sad.webp",
+    "expr_dizzy": "assets/expr_faces_rendered/mianmian_expr_dizzy.webp",
+    "expr_thinking": "assets/expr_faces_rendered/mianmian_expr_thinking.webp"
+   },
+   "facesAlpha": {
+    "expr_joy": "assets/expr_faces_rendered_alpha/mianmian_expr_joy.png",
+    "expr_sad": "assets/expr_faces_rendered_alpha/mianmian_expr_sad.png",
+    "expr_dizzy": "assets/expr_faces_rendered_alpha/mianmian_expr_dizzy.png",
+    "expr_thinking": "assets/expr_faces_rendered_alpha/mianmian_expr_thinking.png"
+   }
+  },
+  {
+   "id": "wenwen",
+   "name": "温温",
+   "faces": {
+    "expr_joy": "assets/expr_faces_rendered/wenwen_expr_joy.webp",
+    "expr_sad": "assets/expr_faces_rendered/wenwen_expr_sad.webp",
+    "expr_dizzy": "assets/expr_faces_rendered/wenwen_expr_dizzy.webp",
+    "expr_thinking": "assets/expr_faces_rendered/wenwen_expr_thinking.webp"
+   },
+   "facesAlpha": {
+    "expr_joy": "assets/expr_faces_rendered_alpha/wenwen_expr_joy.png",
+    "expr_sad": "assets/expr_faces_rendered_alpha/wenwen_expr_sad.png",
+    "expr_dizzy": "assets/expr_faces_rendered_alpha/wenwen_expr_dizzy.png",
+    "expr_thinking": "assets/expr_faces_rendered_alpha/wenwen_expr_thinking.png"
+   }
+  },
+  {
+   "id": "pengpeng",
+   "name": "蓬蓬",
+   "faces": {
+    "expr_joy": "assets/expr_faces_rendered/pengpeng_expr_joy.webp",
+    "expr_sad": "assets/expr_faces_rendered/pengpeng_expr_sad.webp",
+    "expr_dizzy": "assets/expr_faces_rendered/pengpeng_expr_dizzy.webp",
+    "expr_thinking": "assets/expr_faces_rendered/pengpeng_expr_thinking.webp"
+   },
+   "facesAlpha": {
+    "expr_joy": "assets/expr_faces_rendered_alpha/pengpeng_expr_joy.png",
+    "expr_sad": "assets/expr_faces_rendered_alpha/pengpeng_expr_sad.png",
+    "expr_dizzy": "assets/expr_faces_rendered_alpha/pengpeng_expr_dizzy.png",
+    "expr_thinking": "assets/expr_faces_rendered_alpha/pengpeng_expr_thinking.png"
+   }
+  }
+ ]
+}

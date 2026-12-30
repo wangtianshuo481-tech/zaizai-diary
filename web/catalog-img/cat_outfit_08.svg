@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+<rect width="120" height="120" rx="18" fill="#F3E9DC"/>
+<ellipse cx="60" cy="70" rx="34" ry="30" fill="#FBEBDD"/>
+<circle cx="48" cy="66" r="3.4" fill="#4A3226"/><circle cx="72" cy="66" r="3.4" fill="#4A3226"/>
+<path d="M54 78 Q60 83 66 78" stroke="#4A3226" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<ellipse cx="40" cy="74" rx="5" ry="3" fill="#F6B8A0" opacity=".8"/><ellipse cx="80" cy="74" rx="5" ry="3" fill="#F6B8A0" opacity=".8"/>
+<text x="60" y="42" font-size="30" text-anchor="middle">🍳</text>
+</svg>

@@ -1,0 +1,69 @@
+{
+ "version": "1.0",
+ "generatedAt": "2026-12-28",
+ "note": "全员表情细节波质检重做: 蓬蓬 5 格 (原 wave4 抠图失败回退矢量) + 团啾生气 + 卷卷心动, 图面级重制。",
+ "characters": [
+  {
+   "id": "juanjuan",
+   "name": "卷卷",
+   "faces": {
+    "expr_shy_love": "assets/expr_faces_rendered/juanjuan_expr_shy_love.webp"
+   },
+   "facesAlpha": {
+    "expr_shy_love": "assets/expr_faces_rendered_alpha/juanjuan_expr_shy_love.png"
+   }
+  },
+  {
+   "id": "doudou",
+   "name": "豆豆",
+   "faces": {},
+   "facesAlpha": {}
+  },
+  {
+   "id": "mitata",
+   "name": "蜜塌塌",
+   "faces": {},
+   "facesAlpha": {}
+  },
+  {
+   "id": "tuanjiu",
+   "name": "团啾",
+   "faces": {
+    "expr_angry": "assets/expr_faces_rendered/tuanjiu_expr_angry.webp"
+   },
+   "facesAlpha": {
+    "expr_angry": "assets/expr_faces_rendered_alpha/tuanjiu_expr_angry.png"
+   }
+  },
+  {
+   "id": "mianmian",
+   "name": "棉棉",
+   "faces": {},
+   "facesAlpha": {}
+  },
+  {
+   "id": "wenwen",
+   "name": "温温",
+   "faces": {},
+   "facesAlpha": {}
+  },
+  {
+   "id": "pengpeng",
+   "name": "蓬蓬",
+   "faces": {
+    "expr_angry": "assets/expr_faces_rendered/pengpeng_expr_angry.webp",
+    "expr_happy": "assets/expr_faces_rendered/pengpeng_expr_happy.webp",
+    "expr_shy_love": "assets/expr_faces_rendered/pengpeng_expr_shy_love.webp",
+    "expr_surprised": "assets/expr_faces_rendered/pengpeng_expr_surprised.webp",
+    "expr_tired": "assets/expr_faces_rendered/pengpeng_expr_tired.webp"
+   },
+   "facesAlpha": {
+    "expr_angry": "assets/expr_faces_rendered_alpha/pengpeng_expr_angry.png",
+    "expr_happy": "assets/expr_faces_rendered_alpha/pengpeng_expr_happy.png",
+    "expr_shy_love": "assets/expr_faces_rendered_alpha/pengpeng_expr_shy_love.png",
+    "expr_surprised": "assets/expr_faces_rendered_alpha/pengpeng_expr_surprised.png",
+    "expr_tired": "assets/expr_faces_rendered_alpha/pengpeng_expr_tired.png"
+   }
+  }
+ ]
+}
