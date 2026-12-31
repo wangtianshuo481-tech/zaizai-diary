@@ -1,0 +1,57 @@
+{
+ "tracks": [
+  {
+   "name": "body_breath",
+   "type": "scaleY_grounded",
+   "cycle_ms": 4000,
+   "jitter_pct": 15,
+   "in_out": "40:60",
+   "amplitude_pct": 1.0,
+   "image": "body_layer.png"
+  },
+  {
+   "name": "blink",
+   "type": "crossfade",
+   "image": "blink_layer.png",
+   "segments_ms": {
+    "close": 110,
+    "hold": 30,
+    "open": 190
+   },
+   "interval_ms": [
+    3000,
+    4000
+   ],
+   "lower_lid_participation_pct": 15
+  },
+  {
+   "name": "hamster_cheek_follow",
+   "type": "rotate_small",
+   "image": "cheek_layer.png",
+   "delay_ms": 90,
+   "angle_deg_max": 2.0,
+   "overshoot": "settle 2-3 frames"
+  },
+  {
+   "name": "gaze_eye_before_head",
+   "type": "timing",
+   "eye_lead_ms": 50,
+   "gaze_hold_ms": [
+    200,
+    800
+   ],
+   "saccade_ms": [
+    20,
+    80
+   ]
+  }
+ ],
+ "poke": {
+  "first_feedback_ms_max": 100,
+  "squash_ms": 270,
+  "sy": 0.98,
+  "sx": 1.0204
+ },
+ "baked_frames": "frames/",
+ "note": "运行时多时钟按 tracks 独立调度; frames/ 为同源烘焙回退"
+}

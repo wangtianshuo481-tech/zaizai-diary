@@ -1,0 +1,1108 @@
+{
+ "character": "扇冠羽鹦鹉",
+ "species": "parrot",
+ "version": "pets-1",
+ "params": {
+  "breath_cycle_ms": 4000,
+  "breath_jitter_pct": 15,
+  "breath_in_out": "40:60",
+  "breath_amplitude_pct": 1.0,
+  "blink_ms": {
+   "close": 110,
+   "hold": 30,
+   "open": 190
+  },
+  "blink_interval_ms": [
+   3000,
+   4000
+  ],
+  "lower_lid_participation_pct": 15,
+  "follow_delay_ms": 90,
+  "eye_before_head_ms": 50,
+  "poke_first_feedback_ms_max": 100,
+  "squash_ms": 270,
+  "squash_sy": 0.98,
+  "squash_sx": 1.0204,
+  "state_transition_ms": 200,
+  "micro_pool": 6,
+  "micro_interval_s": [
+   6,
+   20
+  ],
+  "gravity_interval_s": [
+   3,
+   8
+  ]
+ },
+ "assets": {
+  "master_base_full": {
+   "file": "masters/base_full.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_blink": {
+   "file": "masters/blink.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_greeting": {
+   "file": "masters/greeting.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_agree": {
+   "file": "masters/agree.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_thanks": {
+   "file": "masters/thanks.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_dismissive": {
+   "file": "masters/dismissive.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_confused": {
+   "file": "masters/confused.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_refuse": {
+   "file": "masters/refuse.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_comfort_seek": {
+   "file": "masters/comfort_seek.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_comfort_give": {
+   "file": "masters/comfort_give.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_proud": {
+   "file": "masters/proud.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_celebrate": {
+   "file": "masters/celebrate.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_lieflat": {
+   "file": "masters/lieflat.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_busywait": {
+   "file": "masters/busywait.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_embarrassed": {
+   "file": "masters/embarrassed.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_goodnight": {
+   "file": "masters/goodnight.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_look": {
+   "file": "masters/look.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_scratch": {
+   "file": "masters/scratch.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_yawn": {
+   "file": "masters/yawn.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_stretch": {
+   "file": "masters/stretch.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_fan": {
+   "file": "masters/fan.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_peek": {
+   "file": "masters/peek.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_feed": {
+   "file": "masters/feed.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_play": {
+   "file": "masters/play.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_pat": {
+   "file": "masters/pat.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "master_base_head": {
+   "file": "masters/base_head.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "idle": {
+   "frames": "idle/frames/f_000..047.png",
+   "fps": 12,
+   "cycle_ms": 4000,
+   "gif": "idle/idle.gif",
+   "gif_bytes": 320723,
+   "gif_size": [
+    320,
+    320
+   ],
+   "gif_frames": 17,
+   "blink_events_s": [
+    1.15,
+    3.35
+   ]
+  },
+  "idle_layers": {
+   "file": "idle/layers.json",
+   "tracks": [
+    "body_breath",
+    "blink",
+    "crest_fan_follow",
+    "gaze_eye_before_head"
+   ]
+  },
+  "expr_greeting": {
+   "vertex": "expr/greeting/vertex.png",
+   "gif": "expr/greeting/anim.gif",
+   "gif_bytes": 179992,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/greeting/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "normal",
+   "gif_loop": 0,
+   "gif_frames": 15
+  },
+  "expr_agree": {
+   "vertex": "expr/agree/vertex.png",
+   "gif": "expr/agree/anim.gif",
+   "gif_bytes": 163542,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/agree/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "normal",
+   "gif_loop": 0,
+   "gif_frames": 15
+  },
+  "expr_thanks": {
+   "vertex": "expr/thanks/vertex.png",
+   "gif": "expr/thanks/anim.gif",
+   "gif_bytes": 164985,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/thanks/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "normal",
+   "gif_loop": 0,
+   "gif_frames": 15
+  },
+  "expr_dismissive": {
+   "vertex": "expr/dismissive/vertex.png",
+   "gif": "expr/dismissive/anim.gif",
+   "gif_bytes": 160125,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/dismissive/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "normal",
+   "gif_loop": 0,
+   "gif_frames": 15
+  },
+  "expr_confused": {
+   "vertex": "expr/confused/vertex.png",
+   "gif": "expr/confused/anim.gif",
+   "gif_bytes": 237730,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/confused/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "peak",
+   "gif_loop": 0,
+   "gif_frames": 22
+  },
+  "expr_refuse": {
+   "vertex": "expr/refuse/vertex.png",
+   "gif": "expr/refuse/anim.gif",
+   "gif_bytes": 164052,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/refuse/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "normal",
+   "gif_loop": 0,
+   "gif_frames": 15
+  },
+  "expr_comfort_seek": {
+   "vertex": "expr/comfort_seek/vertex.png",
+   "gif": "expr/comfort_seek/anim.gif",
+   "gif_bytes": 218884,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/comfort_seek/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "peak",
+   "gif_loop": 0,
+   "gif_frames": 22
+  },
+  "expr_comfort_give": {
+   "vertex": "expr/comfort_give/vertex.png",
+   "gif": "expr/comfort_give/anim.gif",
+   "gif_bytes": 182556,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/comfort_give/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "normal",
+   "gif_loop": 0,
+   "gif_frames": 15
+  },
+  "expr_proud": {
+   "vertex": "expr/proud/vertex.png",
+   "gif": "expr/proud/anim.gif",
+   "gif_bytes": 222409,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/proud/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "peak",
+   "gif_loop": 0,
+   "gif_frames": 22
+  },
+  "expr_celebrate": {
+   "vertex": "expr/celebrate/vertex.png",
+   "gif": "expr/celebrate/anim.gif",
+   "gif_bytes": 248550,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/celebrate/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "peak",
+   "gif_loop": 0,
+   "gif_frames": 22
+  },
+  "expr_lieflat": {
+   "vertex": "expr/lieflat/vertex.png",
+   "gif": "expr/lieflat/anim.gif",
+   "gif_bytes": 139647,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/lieflat/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "normal",
+   "gif_loop": 0,
+   "gif_frames": 15
+  },
+  "expr_busywait": {
+   "vertex": "expr/busywait/vertex.png",
+   "gif": "expr/busywait/anim.gif",
+   "gif_bytes": 200885,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/busywait/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "normal",
+   "gif_loop": 0,
+   "gif_frames": 15
+  },
+  "expr_embarrassed": {
+   "vertex": "expr/embarrassed/vertex.png",
+   "gif": "expr/embarrassed/anim.gif",
+   "gif_bytes": 224872,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/embarrassed/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "peak",
+   "gif_loop": 0,
+   "gif_frames": 22
+  },
+  "expr_goodnight": {
+   "vertex": "expr/goodnight/vertex.png",
+   "gif": "expr/goodnight/anim.gif",
+   "gif_bytes": 154568,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/goodnight/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "normal",
+   "gif_loop": 0,
+   "gif_frames": 15
+  },
+  "expr_applause": {
+   "vertex": "expr/applause/vertex.png",
+   "gif": "expr/applause/anim.gif",
+   "gif_bytes": 234285,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/applause/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "peak",
+   "gif_loop": 0,
+   "gif_frames": 22
+  },
+  "expr_fist_salute": {
+   "vertex": "expr/fist_salute/vertex.png",
+   "gif": "expr/fist_salute/anim.gif",
+   "gif_bytes": 139204,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/fist_salute/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "normal",
+   "gif_loop": 0,
+   "gif_frames": 15
+  },
+  "expr_cheer_on": {
+   "vertex": "expr/cheer_on/vertex.png",
+   "gif": "expr/cheer_on/anim.gif",
+   "gif_bytes": 273683,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/cheer_on/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "peak",
+   "gif_loop": 0,
+   "gif_frames": 22
+  },
+  "expr_spectate": {
+   "vertex": "expr/spectate/vertex.png",
+   "gif": "expr/spectate/anim.gif",
+   "gif_bytes": 169563,
+   "gif_size": [
+    240,
+    240
+   ],
+   "frames": 24,
+   "fps": 12,
+   "fx_frames": "expr/spectate/fx/fx_00..11.png",
+   "fx_size": [
+    480,
+    480
+   ],
+   "tier": "normal",
+   "gif_loop": 0,
+   "gif_frames": 15
+  },
+  "micro_look": {
+   "vertex": "micro/look/vertex.png",
+   "gif": "micro/look/anim.gif",
+   "gif_bytes": 163421,
+   "gif_size": [
+    240,
+    240
+   ]
+  },
+  "micro_scratch": {
+   "vertex": "micro/scratch/vertex.png",
+   "gif": "micro/scratch/anim.gif",
+   "gif_bytes": 162622,
+   "gif_size": [
+    240,
+    240
+   ]
+  },
+  "micro_yawn": {
+   "vertex": "micro/yawn/vertex.png",
+   "gif": "micro/yawn/anim.gif",
+   "gif_bytes": 160073,
+   "gif_size": [
+    240,
+    240
+   ]
+  },
+  "micro_stretch": {
+   "vertex": "micro/stretch/vertex.png",
+   "gif": "micro/stretch/anim.gif",
+   "gif_bytes": 183434,
+   "gif_size": [
+    240,
+    240
+   ]
+  },
+  "micro_fan": {
+   "vertex": "micro/fan/vertex.png",
+   "gif": "micro/fan/anim.gif",
+   "gif_bytes": 182430,
+   "gif_size": [
+    240,
+    240
+   ]
+  },
+  "micro_peek": {
+   "vertex": "micro/peek/vertex.png",
+   "gif": "micro/peek/anim.gif",
+   "gif_bytes": 118466,
+   "gif_size": [
+    240,
+    240
+   ]
+  },
+  "care_feed": {
+   "vertex": "care/feed/vertex.png",
+   "gif": "care/feed/anim.gif",
+   "gif_bytes": 183366,
+   "gif_size": [
+    240,
+    240
+   ]
+  },
+  "care_play": {
+   "vertex": "care/play/vertex.png",
+   "gif": "care/play/anim.gif",
+   "gif_bytes": 179217,
+   "gif_size": [
+    240,
+    240
+   ]
+  },
+  "care_pat": {
+   "vertex": "care/pat/vertex.png",
+   "gif": "care/pat/anim.gif",
+   "gif_bytes": 174666,
+   "gif_size": [
+    240,
+    240
+   ]
+  },
+  "check96": {
+   "file": "check96.png",
+   "note": "96x96 自查(非多人盲认)"
+  },
+  "master_sleep": {
+   "file": "masters/sleep.png",
+   "size": [
+    512,
+    512
+   ]
+  },
+  "micro_sleep": {
+   "vertex": "micro/sleep/vertex.png",
+   "gif": "micro/sleep/anim.gif",
+   "gif_bytes": 335466
+  }
+ },
+ "gif_spec": {
+  "size": [
+   240,
+   240
+  ],
+  "max_bytes": 512000
+ },
+ "fx_exports": {
+  "greeting": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 888325,
+   "frames": [
+    "expr/greeting/fx/fx_00.png",
+    "expr/greeting/fx/fx_01.png",
+    "expr/greeting/fx/fx_02.png",
+    "expr/greeting/fx/fx_03.png",
+    "expr/greeting/fx/fx_04.png",
+    "expr/greeting/fx/fx_05.png",
+    "expr/greeting/fx/fx_06.png",
+    "expr/greeting/fx/fx_07.png",
+    "expr/greeting/fx/fx_08.png",
+    "expr/greeting/fx/fx_09.png",
+    "expr/greeting/fx/fx_10.png",
+    "expr/greeting/fx/fx_11.png"
+   ]
+  },
+  "agree": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 847237,
+   "frames": [
+    "expr/agree/fx/fx_00.png",
+    "expr/agree/fx/fx_01.png",
+    "expr/agree/fx/fx_02.png",
+    "expr/agree/fx/fx_03.png",
+    "expr/agree/fx/fx_04.png",
+    "expr/agree/fx/fx_05.png",
+    "expr/agree/fx/fx_06.png",
+    "expr/agree/fx/fx_07.png",
+    "expr/agree/fx/fx_08.png",
+    "expr/agree/fx/fx_09.png",
+    "expr/agree/fx/fx_10.png",
+    "expr/agree/fx/fx_11.png"
+   ]
+  },
+  "thanks": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 803339,
+   "frames": [
+    "expr/thanks/fx/fx_00.png",
+    "expr/thanks/fx/fx_01.png",
+    "expr/thanks/fx/fx_02.png",
+    "expr/thanks/fx/fx_03.png",
+    "expr/thanks/fx/fx_04.png",
+    "expr/thanks/fx/fx_05.png",
+    "expr/thanks/fx/fx_06.png",
+    "expr/thanks/fx/fx_07.png",
+    "expr/thanks/fx/fx_08.png",
+    "expr/thanks/fx/fx_09.png",
+    "expr/thanks/fx/fx_10.png",
+    "expr/thanks/fx/fx_11.png"
+   ]
+  },
+  "dismissive": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 803204,
+   "frames": [
+    "expr/dismissive/fx/fx_00.png",
+    "expr/dismissive/fx/fx_01.png",
+    "expr/dismissive/fx/fx_02.png",
+    "expr/dismissive/fx/fx_03.png",
+    "expr/dismissive/fx/fx_04.png",
+    "expr/dismissive/fx/fx_05.png",
+    "expr/dismissive/fx/fx_06.png",
+    "expr/dismissive/fx/fx_07.png",
+    "expr/dismissive/fx/fx_08.png",
+    "expr/dismissive/fx/fx_09.png",
+    "expr/dismissive/fx/fx_10.png",
+    "expr/dismissive/fx/fx_11.png"
+   ]
+  },
+  "confused": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 826086,
+   "frames": [
+    "expr/confused/fx/fx_00.png",
+    "expr/confused/fx/fx_01.png",
+    "expr/confused/fx/fx_02.png",
+    "expr/confused/fx/fx_03.png",
+    "expr/confused/fx/fx_04.png",
+    "expr/confused/fx/fx_05.png",
+    "expr/confused/fx/fx_06.png",
+    "expr/confused/fx/fx_07.png",
+    "expr/confused/fx/fx_08.png",
+    "expr/confused/fx/fx_09.png",
+    "expr/confused/fx/fx_10.png",
+    "expr/confused/fx/fx_11.png"
+   ]
+  },
+  "refuse": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 834518,
+   "frames": [
+    "expr/refuse/fx/fx_00.png",
+    "expr/refuse/fx/fx_01.png",
+    "expr/refuse/fx/fx_02.png",
+    "expr/refuse/fx/fx_03.png",
+    "expr/refuse/fx/fx_04.png",
+    "expr/refuse/fx/fx_05.png",
+    "expr/refuse/fx/fx_06.png",
+    "expr/refuse/fx/fx_07.png",
+    "expr/refuse/fx/fx_08.png",
+    "expr/refuse/fx/fx_09.png",
+    "expr/refuse/fx/fx_10.png",
+    "expr/refuse/fx/fx_11.png"
+   ]
+  },
+  "comfort_seek": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 713656,
+   "frames": [
+    "expr/comfort_seek/fx/fx_00.png",
+    "expr/comfort_seek/fx/fx_01.png",
+    "expr/comfort_seek/fx/fx_02.png",
+    "expr/comfort_seek/fx/fx_03.png",
+    "expr/comfort_seek/fx/fx_04.png",
+    "expr/comfort_seek/fx/fx_05.png",
+    "expr/comfort_seek/fx/fx_06.png",
+    "expr/comfort_seek/fx/fx_07.png",
+    "expr/comfort_seek/fx/fx_08.png",
+    "expr/comfort_seek/fx/fx_09.png",
+    "expr/comfort_seek/fx/fx_10.png",
+    "expr/comfort_seek/fx/fx_11.png"
+   ]
+  },
+  "comfort_give": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 924631,
+   "frames": [
+    "expr/comfort_give/fx/fx_00.png",
+    "expr/comfort_give/fx/fx_01.png",
+    "expr/comfort_give/fx/fx_02.png",
+    "expr/comfort_give/fx/fx_03.png",
+    "expr/comfort_give/fx/fx_04.png",
+    "expr/comfort_give/fx/fx_05.png",
+    "expr/comfort_give/fx/fx_06.png",
+    "expr/comfort_give/fx/fx_07.png",
+    "expr/comfort_give/fx/fx_08.png",
+    "expr/comfort_give/fx/fx_09.png",
+    "expr/comfort_give/fx/fx_10.png",
+    "expr/comfort_give/fx/fx_11.png"
+   ]
+  },
+  "proud": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 773560,
+   "frames": [
+    "expr/proud/fx/fx_00.png",
+    "expr/proud/fx/fx_01.png",
+    "expr/proud/fx/fx_02.png",
+    "expr/proud/fx/fx_03.png",
+    "expr/proud/fx/fx_04.png",
+    "expr/proud/fx/fx_05.png",
+    "expr/proud/fx/fx_06.png",
+    "expr/proud/fx/fx_07.png",
+    "expr/proud/fx/fx_08.png",
+    "expr/proud/fx/fx_09.png",
+    "expr/proud/fx/fx_10.png",
+    "expr/proud/fx/fx_11.png"
+   ]
+  },
+  "celebrate": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 870753,
+   "frames": [
+    "expr/celebrate/fx/fx_00.png",
+    "expr/celebrate/fx/fx_01.png",
+    "expr/celebrate/fx/fx_02.png",
+    "expr/celebrate/fx/fx_03.png",
+    "expr/celebrate/fx/fx_04.png",
+    "expr/celebrate/fx/fx_05.png",
+    "expr/celebrate/fx/fx_06.png",
+    "expr/celebrate/fx/fx_07.png",
+    "expr/celebrate/fx/fx_08.png",
+    "expr/celebrate/fx/fx_09.png",
+    "expr/celebrate/fx/fx_10.png",
+    "expr/celebrate/fx/fx_11.png"
+   ]
+  },
+  "lieflat": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 675919,
+   "frames": [
+    "expr/lieflat/fx/fx_00.png",
+    "expr/lieflat/fx/fx_01.png",
+    "expr/lieflat/fx/fx_02.png",
+    "expr/lieflat/fx/fx_03.png",
+    "expr/lieflat/fx/fx_04.png",
+    "expr/lieflat/fx/fx_05.png",
+    "expr/lieflat/fx/fx_06.png",
+    "expr/lieflat/fx/fx_07.png",
+    "expr/lieflat/fx/fx_08.png",
+    "expr/lieflat/fx/fx_09.png",
+    "expr/lieflat/fx/fx_10.png",
+    "expr/lieflat/fx/fx_11.png"
+   ]
+  },
+  "busywait": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 961219,
+   "frames": [
+    "expr/busywait/fx/fx_00.png",
+    "expr/busywait/fx/fx_01.png",
+    "expr/busywait/fx/fx_02.png",
+    "expr/busywait/fx/fx_03.png",
+    "expr/busywait/fx/fx_04.png",
+    "expr/busywait/fx/fx_05.png",
+    "expr/busywait/fx/fx_06.png",
+    "expr/busywait/fx/fx_07.png",
+    "expr/busywait/fx/fx_08.png",
+    "expr/busywait/fx/fx_09.png",
+    "expr/busywait/fx/fx_10.png",
+    "expr/busywait/fx/fx_11.png"
+   ]
+  },
+  "embarrassed": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 812168,
+   "frames": [
+    "expr/embarrassed/fx/fx_00.png",
+    "expr/embarrassed/fx/fx_01.png",
+    "expr/embarrassed/fx/fx_02.png",
+    "expr/embarrassed/fx/fx_03.png",
+    "expr/embarrassed/fx/fx_04.png",
+    "expr/embarrassed/fx/fx_05.png",
+    "expr/embarrassed/fx/fx_06.png",
+    "expr/embarrassed/fx/fx_07.png",
+    "expr/embarrassed/fx/fx_08.png",
+    "expr/embarrassed/fx/fx_09.png",
+    "expr/embarrassed/fx/fx_10.png",
+    "expr/embarrassed/fx/fx_11.png"
+   ]
+  },
+  "goodnight": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 853684,
+   "frames": [
+    "expr/goodnight/fx/fx_00.png",
+    "expr/goodnight/fx/fx_01.png",
+    "expr/goodnight/fx/fx_02.png",
+    "expr/goodnight/fx/fx_03.png",
+    "expr/goodnight/fx/fx_04.png",
+    "expr/goodnight/fx/fx_05.png",
+    "expr/goodnight/fx/fx_06.png",
+    "expr/goodnight/fx/fx_07.png",
+    "expr/goodnight/fx/fx_08.png",
+    "expr/goodnight/fx/fx_09.png",
+    "expr/goodnight/fx/fx_10.png",
+    "expr/goodnight/fx/fx_11.png"
+   ]
+  },
+  "applause": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 2223787,
+   "frames": [
+    "expr/applause/fx/fx_00.png",
+    "expr/applause/fx/fx_01.png",
+    "expr/applause/fx/fx_02.png",
+    "expr/applause/fx/fx_03.png",
+    "expr/applause/fx/fx_04.png",
+    "expr/applause/fx/fx_05.png",
+    "expr/applause/fx/fx_06.png",
+    "expr/applause/fx/fx_07.png",
+    "expr/applause/fx/fx_08.png",
+    "expr/applause/fx/fx_09.png",
+    "expr/applause/fx/fx_10.png",
+    "expr/applause/fx/fx_11.png"
+   ]
+  },
+  "fist_salute": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 2100368,
+   "frames": [
+    "expr/fist_salute/fx/fx_00.png",
+    "expr/fist_salute/fx/fx_01.png",
+    "expr/fist_salute/fx/fx_02.png",
+    "expr/fist_salute/fx/fx_03.png",
+    "expr/fist_salute/fx/fx_04.png",
+    "expr/fist_salute/fx/fx_05.png",
+    "expr/fist_salute/fx/fx_06.png",
+    "expr/fist_salute/fx/fx_07.png",
+    "expr/fist_salute/fx/fx_08.png",
+    "expr/fist_salute/fx/fx_09.png",
+    "expr/fist_salute/fx/fx_10.png",
+    "expr/fist_salute/fx/fx_11.png"
+   ]
+  },
+  "cheer_on": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 2385321,
+   "frames": [
+    "expr/cheer_on/fx/fx_00.png",
+    "expr/cheer_on/fx/fx_01.png",
+    "expr/cheer_on/fx/fx_02.png",
+    "expr/cheer_on/fx/fx_03.png",
+    "expr/cheer_on/fx/fx_04.png",
+    "expr/cheer_on/fx/fx_05.png",
+    "expr/cheer_on/fx/fx_06.png",
+    "expr/cheer_on/fx/fx_07.png",
+    "expr/cheer_on/fx/fx_08.png",
+    "expr/cheer_on/fx/fx_09.png",
+    "expr/cheer_on/fx/fx_10.png",
+    "expr/cheer_on/fx/fx_11.png"
+   ]
+  },
+  "spectate": {
+   "format": "PNG",
+   "size": [
+    480,
+    480
+   ],
+   "fps": 12,
+   "zip_bytes": 2242879,
+   "frames": [
+    "expr/spectate/fx/fx_00.png",
+    "expr/spectate/fx/fx_01.png",
+    "expr/spectate/fx/fx_02.png",
+    "expr/spectate/fx/fx_03.png",
+    "expr/spectate/fx/fx_04.png",
+    "expr/spectate/fx/fx_05.png",
+    "expr/spectate/fx/fx_06.png",
+    "expr/spectate/fx/fx_07.png",
+    "expr/spectate/fx/fx_08.png",
+    "expr/spectate/fx/fx_09.png",
+    "expr/spectate/fx/fx_10.png",
+    "expr/spectate/fx/fx_11.png"
+   ]
+  }
+ }
+}
