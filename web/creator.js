@@ -29,7 +29,7 @@ function workCard(work, badges) {
   })
   return `<section class="chart-work">
     <div class="chart-row">
-      <img class="chart-thumb" src="${esc(work.design?.master || '')}" alt="${esc(work.title)}">
+      <img class="chart-thumb" src="${esc(P.media(work.design?.master || ''))}" alt="${esc(work.title)}">
       <span class="chart-main"><b>${esc(work.title)} ${work.status === 'debut' ? `<span class="badge debut">${esc(t('debut_badge'))}</span>` : ''}${work.status === 'draft' ? `<span class="badge">${esc(t('draft_badge'))}</span>` : ''}</b>
         <span class="chart-meta">${work.channel === 'platform' ? esc(t('channel_platform')) : esc(t('channel_self'))} · ${esc(t('price_line', { price: price(work.priceCents) }))}</span>
         <span class="chart-meta">${esc(stats)}</span></span>

@@ -48,7 +48,7 @@ function render() {
     ? join(rows, w => `<section class="chart-work">
     <div class="chart-row" data-do="open" data-value="${esc(w.id)}" role="link" tabindex="0">
       <span class="chart-rank${w.rank <= 3 ? ' top' : ''}">${w.rank}</span>
-      <img class="chart-thumb" src="${esc(w.design?.master || '')}" alt="${esc(w.title)}">
+      <img class="chart-thumb" src="${esc(P.media(w.design?.master || ''))}" alt="${esc(w.title)}">
       <span class="chart-main"><b>${esc(w.title)}</b>
         <span class="chart-meta">${esc(t('creator_by', { name: w.creatorName }))} · ${price(w.priceCents)}</span></span>
       <span class="chart-nums"><b>${esc(t('adopters', { n: w.adopters }))}</b>${esc(t('cheers_n', { n: w.cheers }))}</span>

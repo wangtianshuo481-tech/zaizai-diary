@@ -12,6 +12,10 @@ const ZaizaiPlatform = (() => {
   const join = (items, fn) => items.map(fn).join('')
   const price = cents => !cents ? t('free') : '¥' + (cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2))
   const day = iso => iso ? String(iso).slice(0, 10) : ''
+  // demo 生成产出的路径以 photo_demo/ 开头（photoGen 正本口径，相对于
+  // 小程序 assets/ 根）；Web 页在 web/ 下，真实文件在 web/assets/photo_demo/，
+  // 渲染时补 assets/ 前缀，否则平台页作品图必然 404（2026-12-31 移动端修复波）。
+  const media = s => typeof s === 'string' && s.startsWith('photo_demo/') ? 'assets/' + s : s
   let timer
   function toast(message) {
     const el = $('[role=status]')
@@ -91,5 +95,5 @@ const ZaizaiPlatform = (() => {
     window.__page = { render: fullRender }
     return { render: fullRender }
   }
-  return { store, I, t, $, esc, join, price, day, toast, renderHeader, findWork, isPromo, boot }
+  return { store, I, t, $, esc, join, price, day, media, toast, renderHeader, findWork, isPromo, boot }
 })()

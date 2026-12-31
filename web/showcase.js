@@ -13,7 +13,7 @@ const ZaizaiShowcase = [
       zh: '头顶一朵奶油卷，慢吞吞地把每个日子都过成晴天。',
       en: 'A swirl of cream on its head, slowly turning every day into a sunny one.'
     },
-    master: 'assets/showcase/juanjuan_3d_still_fix.webp',
+    master: 'assets/showcase/juanjuan_3d_still_fix.jpg',
     scenes: [{ src: 'assets/showcase/juanjuan_idle.mp4', type: 'video' }]
   },
   {
@@ -23,7 +23,7 @@ const ZaizaiShowcase = [
       zh: '像刚出炉的小包子，轻轻揪一揪，心情就软下来。',
       en: 'Like a fresh bun out of the steamer — give it a tiny pinch and your mood softens.'
     },
-    master: 'assets/showcase/jiutuan_3d_still.webp',
+    master: 'assets/showcase/jiutuan_3d_still.jpg',
     scenes: [{ src: 'assets/showcase/jiutuan_idle.mp4', type: 'video' }]
   },
   {
@@ -33,8 +33,8 @@ const ZaizaiShowcase = [
       zh: '头顶的蜜滴永远不会干，甜就是它看世界的方式。',
       en: 'The honey drop on its head never dries — sweetness is how it sees the world.'
     },
-    master: 'assets/showcase/mitata_3d_still.webp',
-    scenes: [{ src: 'assets/showcase/03_mitata_idle.gif', type: 'image' }]
+    master: 'assets/showcase/mitata_3d_still.jpg',
+    scenes: [{ src: 'assets/showcase/03_mitata_idle.mp4', type: 'video' }]
   },
   {
     id: 'official-tuanjiu',
@@ -43,7 +43,7 @@ const ZaizaiShowcase = [
       zh: '头顶两片小叶子，风一吹就想出发去看看远方。',
       en: 'Two little leaves on its head; every breeze makes it want to see faraway places.'
     },
-    master: 'assets/showcase/tuanjiu_3d_still.webp',
-    scenes: [{ src: 'assets/showcase/04_tuanjiu_idle.gif', type: 'image' }]
+    master: 'assets/showcase/tuanjiu_3d_still.jpg',
+    scenes: [{ src: 'assets/showcase/04_tuanjiu_idle.mp4', type: 'video' }]
   }
 ]

@@ -59,7 +59,7 @@ function render() {
     : t('c_rank_none')
   el.innerHTML = `<section class="work-head">
     <p><a href="chart.html">← ${esc(t('nav_chart'))}</a></p>
-    <img class="chart-master" src="${esc(work.design?.master || '')}" alt="${esc(work.title)}">
+    <img class="chart-master" src="${esc(P.media(work.design?.master || ''))}" alt="${esc(work.title)}">
     <h1>${esc(work.title)} ${work.status === 'debut' ? `<span class="badge debut">${esc(t('debut_badge'))}</span>` : ''}${work.status === 'draft' ? `<span class="badge">${esc(t('draft_badge'))}</span>` : ''}${inPromo ? `<span class="badge promo">${esc(t('promo_label'))}</span>` : ''}</h1>
     <p class="story">「${esc(work.story)}」</p>
     <p class="chart-meta">${esc(t('creator_by', { name: work.creatorName }))} · ${work.channel === 'platform' ? esc(t('channel_platform')) : esc(t('channel_self'))} · ${esc(t('work_story_by', { d: day(work.createdAt) }))}</p>
@@ -68,7 +68,7 @@ function render() {
     <p class="chart-meta">${esc(t('work_rank_rule'))}</p>
     ${work.status === 'debut' ? `<p class="chart-meta">${esc(t('work_debut_note'))}${work.productionCandidate ? ' · ' + esc(t('work_prod_candidate')) : ''}${work.collabCandidate ? ' · ' + esc(t('work_collab_candidate')) : ''}</p>` : ''}
     ${inPromo ? `<p class="chart-meta">${esc(t('work_promo_note'))}</p>` : ''}
-    ${scenes.length ? `<div class="chart-scenes">${join(scenes, s => `<img src="${esc(s)}" alt="${esc(work.title)}" loading="lazy">`)}</div>` : ''}
+    ${scenes.length ? `<div class="chart-scenes">${join(scenes, s => `<img src="${esc(P.media(s))}" alt="${esc(work.title)}" loading="lazy">`)}</div>` : ''}
     ${work.status === 'draft' ? `<p class="pf-result err">${esc(t('work_draft_note'))}</p>` : ''}
     ${badgeBlock(work)}
     ${appealBlock(work, me)}

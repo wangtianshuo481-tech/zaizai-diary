@@ -16,7 +16,7 @@ function workRow(work, adopted) {
   return `<section class="chart-work">
     <div class="chart-row" data-do="open" data-value="${esc(work.id)}" role="link" tabindex="0">
       <span class="chart-rank${work.rank <= 3 ? ' top' : ''}">${work.rank}</span>
-      <img class="chart-thumb" src="${esc(work.design?.master || '')}" alt="${esc(work.title)}">
+      <img class="chart-thumb" src="${esc(P.media(work.design?.master || ''))}" alt="${esc(work.title)}">
       <span class="chart-main"><b>${esc(work.title)} ${debutBadge(work)}</b>
         <span class="chart-meta">${esc(t('creator_by', { name: work.creatorName }))} · ${price(work.priceCents)}${titleBadges(work)}</span></span>
       <span class="chart-nums"><b>${esc(t('adopters', { n: work.adopters }))}</b>${esc(t('cheers_n', { n: work.cheers }))}</span>
@@ -33,7 +33,7 @@ function promoCard(promo) {
   return `<div class="promo-card">
     <div class="chart-row" data-do="open" data-value="${esc(work.id)}" role="link" tabindex="0">
       <span class="badge promo">${esc(promo.label === '推广' ? t('promo_label') : promo.label)}</span>
-      <img class="chart-thumb" src="${esc(work.design?.master || '')}" alt="${esc(work.title)}">
+      <img class="chart-thumb" src="${esc(P.media(work.design?.master || ''))}" alt="${esc(work.title)}">
       <span class="chart-main"><b>${esc(work.title)} ${debutBadge(work)}</b>
         <span class="chart-meta">${esc(t('creator_by', { name: work.creatorName }))} · ${price(work.priceCents)} · ${day(promo.startsAt)} – ${day(promo.endsAt)}</span></span>
       ${Number.isFinite(work.adopters) ? `<span class="chart-nums"><b>${esc(t('adopters', { n: work.adopters }))}</b></span>` : ''}
