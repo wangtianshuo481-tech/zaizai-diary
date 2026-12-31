@@ -78,7 +78,7 @@ function assertIpListable(chart, ipId) {
   return ip
 }
 
-function createIp(chart, { name, rightsHolder, worldview, at } = {}) {
+function createIp(chart, { name, rightsHolder, worldview, ownerId, at } = {}) {
   ensureRegistry(chart)
   const cleanName = cleanText(name, NAME_MAX, 'IP 名称')
   const cleanHolder = cleanText(rightsHolder, HOLDER_MAX, '权利方')
@@ -90,6 +90,11 @@ function createIp(chart, { name, rightsHolder, worldview, at } = {}) {
     id: chartApi.nextId(chart, 'ip'),
     name: cleanName,
     rightsHolder: cleanHolder,
+    // ownerId＝注册该 IP 的平台账号（W6 工作台归属硬门的事实源，由 store
+    // 在 registerIp 时写入当前账号 id）；直调本函数未给则为 null，归属
+    // 判定走 ownsIp 的存量回退口径。rightsHolder 是权利方名称字符串，
+    // 与账号归属是两回事，不许拿名称字符串冒充账号归属。
+    ownerId: typeof ownerId === 'string' && ownerId ? ownerId : null,
     worldview: optText(worldview, WORLDVIEW_MAX, '世界观简介'),
     characters: [],
     workIds: [],
@@ -99,6 +104,32 @@ function createIp(chart, { name, rightsHolder, worldview, at } = {}) {
   }
   chart.ips.push(ip)
   return ip
+}
+
+// IP 档案编辑（W6 工作台）：改名与世界观简介。改名与同权利方名下其他
+// IP 撞名即拒；worldview 传空串＝清空（页面如实显示未提供）。
+function updateIpProfile(chart, { ipId, name, worldview, at } = {}) {
+  const ip = getIp(chart, ipId)
+  if (name !== undefined) {
+    const cleanName = cleanText(name, NAME_MAX, 'IP 名称')
+    if (chart.ips.some(x => x.id !== ip.id && x.name === cleanName && x.rightsHolder === ip.rightsHolder)) {
+      throw new Error('该权利方名下已有同名 IP')
+    }
+    ip.name = cleanName
+  }
+  if (worldview !== undefined) ip.worldview = optText(worldview, WORLDVIEW_MAX, '世界观简介')
+  ip.updatedAt = at || new Date().toISOString()
+  return ip
+}
+
+// 归属判定（W6 工作台硬门的单一事实源）：这个账号是不是这个 IP 的
+// IP 方。有 ownerId（W6 起注册的 IP）只认 ownerId 严格相等；存量 IP
+// （ownerId 为空）回退到「该账号是这个 IP 名下至少一件作品的创作者」
+// ——作品 creatorId 是建件时落账的账号 id，不是名称字符串。
+function ownsIp(chart, ip, userId) {
+  if (!ip || !userId) return false
+  if (ip.ownerId) return ip.ownerId === userId
+  return (chart.works || []).some(w => w.ipId === ip.id && w.creatorId === userId)
 }
 
 // 权利方声明：声明人＋授权范围必填，材料引用可选（W8 审核再核材料真伪）。
@@ -224,6 +255,29 @@ const DEMO_IP = {
   }
 }
 
+// 示范 IP 运行时播种（W7）：只建实体＋挂 17 只名册角色，绝不碰作品——
+// 存量作品各有归属（别家 IP／未归属），运行时播种把它们抢挂到官方名下
+// 就是冒领。作品挂靠只属于 W1 的文件级迁移场景（attachDemoIp）。
+// 幂等：重复执行 created=false、charactersAttached=0。
+function ensureDemoRosterIp(chart, { at } = {}) {
+  ensureRegistry(chart)
+  let ip = chart.ips.find(x => x.name === DEMO_IP.name && x.rightsHolder === DEMO_IP.rightsHolder)
+  let created = false
+  if (!ip) {
+    ip = createIp(chart, { name: DEMO_IP.name, rightsHolder: DEMO_IP.rightsHolder, worldview: DEMO_IP.worldview, at })
+    created = true
+  }
+  ip.rights = { ...DEMO_IP.rights }
+  if (!ip.worldview) ip.worldview = DEMO_IP.worldview
+  let charactersAttached = 0
+  for (const rid of DEMO_ROSTER_IDS) {
+    const key = 'roster:' + rid
+    if (!ip.characters.includes(key)) { attachCharacter(chart, { ipId: ip.id, ref: { kind: 'roster', id: rid }, at }); charactersAttached++ }
+  }
+  ip.updatedAt = at || new Date().toISOString()
+  return { ip, created, charactersAttached, rosterTotal: DEMO_ROSTER_IDS.length }
+}
+
 // 建示范 IP 实体（幂等：同名同权利方已存在则复用）并把存量作品与
 // 17 只名册角色挂到其名下。返回实数账：作品挂靠数、角色挂靠数。
 function attachDemoIp(chart, { at } = {}) {
@@ -249,7 +303,7 @@ function attachDemoIp(chart, { at } = {}) {
   return { ip, created, worksAttached, charactersAttached, worksTotal: (chart.works || []).length, rosterTotal: DEMO_ROSTER_IDS.length }
 }
 
-const api = { RIGHTS_STATUSES, UNATTRIBUTED, DEMO_IP, DEMO_ROSTER_IDS, ensureRegistry, createIp, getIp, findIp, declareRights, confirmRegistration, rightsListable, assertIpListable, attachCharacter, attachWork, detachWork, ipForWork, worksOfIp, ipsByRightsStatus, migrateChartV2, rollbackMigration, attachDemoIp }
+const api = { RIGHTS_STATUSES, UNATTRIBUTED, DEMO_IP, DEMO_ROSTER_IDS, ensureRegistry, createIp, getIp, findIp, updateIpProfile, ownsIp, declareRights, confirmRegistration, rightsListable, assertIpListable, attachCharacter, attachWork, detachWork, ipForWork, worksOfIp, ipsByRightsStatus, migrateChartV2, rollbackMigration, attachDemoIp, ensureDemoRosterIp }
 if (commonJS) module.exports = api
 else (globalThis.DailyAvatar ||= {}).ip = api
 })()

@@ -18,7 +18,7 @@ function workRow(work, adopted) {
       <span class="chart-rank${work.rank <= 3 ? ' top' : ''}">${work.rank}</span>
       <img class="chart-thumb" src="${esc(P.media(work.design?.master || ''))}" alt="${esc(work.title)}">
       <span class="chart-main"><b>${esc(work.title)} ${debutBadge(work)}</b>
-        <span class="chart-meta">${esc(t('creator_by', { name: work.creatorName }))} · ${price(work.priceCents)}${titleBadges(work)}</span></span>
+        <span class="chart-meta">${work.ip && work.ip.id ? esc(t('chart_ip_line', { name: work.ip.name })) + ' · ' : ''}${esc(t('creator_by', { name: work.creatorName }))} · ${price(work.priceCents)}${titleBadges(work)}</span></span>
       <span class="chart-nums"><b>${esc(t('adopters', { n: work.adopters }))}</b>${esc(t('cheers_n', { n: work.cheers }))}</span>
     </div>
     <div class="chart-actions">
@@ -40,25 +40,33 @@ function promoCard(promo) {
     </div>
   </div>`
 }
-function showcaseCard(item) {
+function showcaseCard(item, demoIp) {
   const lang = P.I.lang === 'en' ? 'en' : 'zh'
   const scenes = (item.scenes || []).map(s => s.type === 'video'
     ? `<video class="chart-master" src="${esc(s.src)}" autoplay muted loop playsinline></video>`
     : `<img class="chart-master" src="${esc(s.src)}" alt="${esc(item.title[lang])}" loading="lazy">`).join('')
+  // 展示件并入示范 IP（W7）：卡片链进示范 IP 的角色档案页（名册内的
+  // 三只直达角色页；揪团是第 18 位可选款、不在 17 只名册内，链 IP 页）。
+  const rosterId = item.id.replace(/^official-/, '')
+  const href = demoIp ? (demoIp.characters.includes('roster:' + rosterId)
+    ? `ip.html?id=${esc(demoIp.id)}&char=${esc(rosterId)}`
+    : `ip.html?id=${esc(demoIp.id)}`) : 'ip.html'
   return `<div class="showcase-card">
     <p><span class="badge official">${esc(t('showcase_badge'))}</span><b>${esc(item.title[lang])}</b></p>
-    <img class="chart-master" src="${esc(item.master)}" alt="${esc(item.title[lang])}">
+    <a href="${href}"><img class="chart-master" src="${esc(item.master)}" alt="${esc(item.title[lang])}"></a>
     <p class="story">「${esc(item.story[lang])}」</p>
     ${scenes}
+    <p><a class="btn" href="${href}">${esc(t('char_archive_link'))} · ${esc(item.title[lang])}</a></p>
   </div>`
 }
 function render() {
   const view = store.chartView()
   const { season, works, promos } = view
+  const demoIp = store.demoIp()
   P.$('#pf-showcase').innerHTML = `<section class="showcase-zone">
-    <h2>${esc(t('showcase_zone'))}</h2>
+    <h2>${esc(t('showcase_zone'))}${demoIp ? ` · <a href="ip.html?id=${esc(demoIp.id)}">${esc(demoIp.name)}</a>` : ''}</h2>
     <p><small>${esc(t('showcase_note'))}</small></p>
-    ${join(ZaizaiShowcase, showcaseCard)}
+    ${join(ZaizaiShowcase, item => showcaseCard(item, demoIp))}
   </section>`
   const adoptedIds = view.myAdoptedWorkIds || []
   const debutWork = season.debutWorkId ? works.find(w => w.id === season.debutWorkId) : null

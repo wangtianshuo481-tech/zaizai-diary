@@ -33,13 +33,19 @@ const TITLES = [
 ]
 
 function emptyChart() {
-  return { version: 2, seq: 0, works: [], seasons: [], adoptions: [], cheers: [], promoSlots: [], ledger: [], orders: [], appeals: [], anomalies: [], badgeGrants: [], ips: [] }
+  return { version: 2, seq: 0, works: [], seasons: [], adoptions: [], cheers: [], promoSlots: [], ledger: [], orders: [], appeals: [], anomalies: [], badgeGrants: [], ips: [],
+    // W8 权利审核与下架流的账本面（状态机在 rights.js，本层只承接数据）：
+    // rightsReviews 审核处置留痕、rightsVerifications 材料核真登记、
+    // rightsCases 权利投诉案、moderationLog 全部平台处置审计日志、
+    // ledgerFreezes 分成冻结登记（只登记冻结范围，ledger 历史永不改写）、
+    // adopterNotices 已领养者告知。
+    rightsReviews: [], rightsVerifications: [], rightsCases: [], moderationLog: [], ledgerFreezes: [], adopterNotices: [] }
 }
 
 function ensureChart(db) {
   if (!db.chart || typeof db.chart !== 'object') db.chart = emptyChart()
   const c = db.chart
-  for (const k of ['works', 'seasons', 'adoptions', 'cheers', 'promoSlots', 'ledger', 'orders', 'appeals', 'anomalies', 'badgeGrants', 'ips']) {
+  for (const k of ['works', 'seasons', 'adoptions', 'cheers', 'promoSlots', 'ledger', 'orders', 'appeals', 'anomalies', 'badgeGrants', 'ips', 'rightsReviews', 'rightsVerifications', 'rightsCases', 'moderationLog', 'ledgerFreezes', 'adopterNotices']) {
     if (!Array.isArray(c[k])) c[k] = []
   }
   if (!Number.isFinite(c.seq)) c.seq = 0
@@ -53,6 +59,7 @@ function ensureChart(db) {
 // rights.status ∈ {declared, registered} 且声明人＋授权范围齐备才算可上架。
 function ipRightsListable(ip) {
   if (!ip || typeof ip !== 'object' || !ip.rights) return false
+  if (ip.status === 'taken_down') return false   // W8：IP 被下架期间不许上架（与 rights.js 下架流联动）
   const r = ip.rights
   return (r.status === 'declared' || r.status === 'registered') &&
     typeof r.declarant === 'string' && !!r.declarant.trim() &&
@@ -190,6 +197,17 @@ function setPrice(chart, { workId, creatorId, priceCents, at }) {
   return w
 }
 
+// 身世供稿改稿（IP 平台 W6）：只有创作者本人能改自家角色的身世；
+// 内容仍走 cleanBackstory 同一守门（四字段、限长、结构外字段丢弃），
+// 传空对象/全空字段＝清空为 null（页面如实显示未提供，不编造）。
+function setBackstory(chart, { workId, creatorId, backstory, at }) {
+  const w = getWork(chart, workId)
+  if (w.creatorId !== creatorId) throw new Error('只有创作者本人能改身世')
+  w.backstory = cleanBackstory(backstory)
+  w.updatedAt = at || new Date().toISOString()
+  return w
+}
+
 // 去重领养人数：同一 (workId,userId) 只算一人；创作者自领不计名次人数。
 function adopterCount(chart, workId) {
   const seen = new Set()
@@ -213,7 +231,7 @@ function workStats(chart, workId) {
 function rankWorks(chart, seasonId) {
   const sid = seasonId || (currentSeason(chart).id)
   const rows = chart.works
-    .filter(w => w.seasonId === sid && w.status !== 'draft')
+    .filter(w => w.seasonId === sid && w.status !== 'draft' && w.status !== 'taken_down')
     .map(w => ({ work: w, adopters: adopterCount(chart, w.id), cheers: cheerCount(chart, w.id) }))
   rows.sort((a, b) =>
     b.adopters - a.adopters ||
@@ -253,6 +271,7 @@ function logAnomaly(chart, { kind, workId, userId, at }) {
 function adopt(chart, { workId, userId, orderNo, at }) {
   const w = getWork(chart, workId)
   if (w.status === 'draft') throw new Error('作品尚未上榜，不能领养')
+  if (w.status === 'taken_down') throw new Error('作品已下架，暂时不能领养')
   const existing = chart.adoptions.find(a => a.workId === workId && a.userId === userId)
   if (existing) {
     logAnomaly(chart, { kind: 'duplicate_adoption', workId, userId, at })
@@ -273,6 +292,7 @@ function adopt(chart, { workId, userId, orderNo, at }) {
 function cheer(chart, { workId, userId, date, at }) {
   const w = getWork(chart, workId)
   if (w.status === 'draft') throw new Error('作品尚未上榜，不能助力')
+  if (w.status === 'taken_down') throw new Error('作品已下架，暂时不能助力')
   if (w.creatorId === userId) {
     logAnomaly(chart, { kind: 'self_cheer', workId, userId, at })
     const e = new Error('不能给自己的作品助力')
@@ -298,6 +318,7 @@ function cheer(chart, { workId, userId, date, at }) {
 // 推广必须隔日，防「上榜当天买量装热度」。次日起正常购买。
 function buyPromo(chart, { workId, buyerId, days, priceCents, orderNo, at }) {
   const w = getWork(chart, workId)
+  if (w.status === 'taken_down') throw new Error('作品已下架，不能购买推广位')
   const start = at || new Date().toISOString()
   if (String(start).slice(0, 10) === String(w.createdAt).slice(0, 10)) {
     throw new Error('参赛当日不许购买推广位：推广与参赛须隔日（时间隔离），明天再来')
@@ -346,7 +367,7 @@ function settleSeason(chart, seasonId, at) {
       if (!w.titles.includes(label)) w.titles.push(label)
     }
     award('most_adopted', ranked[0].workId)
-    const byCheer = chart.works.filter(w => w.seasonId === season.id && w.status !== 'draft')
+    const byCheer = chart.works.filter(w => w.seasonId === season.id && w.status !== 'draft' && w.status !== 'taken_down')
       .map(w => ({ id: w.id, cheers: cheerCount(chart, w.id), adopters: adopterCount(chart, w.id), createdAt: w.createdAt }))
       .sort((a, b) => b.cheers - a.cheers || b.adopters - a.adopters || (a.createdAt < b.createdAt ? -1 : 1))
     award('most_cheered', byCheer[0] && byCheer[0].cheers > 0 ? byCheer[0].id : null)
@@ -429,6 +450,7 @@ function badgeSnippet(work, badge) {
 }
 function issueBadge(chart, { workId, at }) {
   const w = getWork(chart, workId)
+  if (w.status === 'taken_down') throw new Error('作品已下架，不能生成认证徽章')
   const eligible = badgeEligible(chart, workId)
   if (!eligible) throw new Error('这件作品还没有出道或称号，暂不能生成认证徽章')
   let grant = chart.badgeGrants.find(g => g.workId === workId)
@@ -458,7 +480,7 @@ const MATRIX_DIMS = [
 const MATRIX_UNSET = '未标注'
 function matrixGroups(chart, seasonId) {
   const sid = seasonId || (currentSeason(chart).id)
-  const works = chart.works.filter(w => w.seasonId === sid && w.status !== 'draft')
+  const works = chart.works.filter(w => w.seasonId === sid && w.status !== 'draft' && w.status !== 'taken_down')
   const dims = MATRIX_DIMS.map(d => {
     const values = new Map()
     let unset = 0
@@ -563,7 +585,7 @@ function creatorLedger(chart, creatorId) {
   return { entries: rows, total }
 }
 
-const api = { PRICE_RANGE_CENTS, CREATOR_SHARE, CHEER_DAILY_CAP, GATE_MIN, GEN_MAX_ROLLS, TITLES, ANOMALY_KINDS, MATRIX_DIMS, MATRIX_UNSET, BACKSTORY_MAX, STORYLINE_MAX, emptyChart, ensureChart, nextId, currentSeason, createWork, getWork, setPrice, adopterCount, cheerCount, workStats, rankWorks, adopt, cheer, buyPromo, activePromos, settleSeason, creatorLedger, splitCents, clampPrice, logAnomaly, trustReport, fileAppeal, resolveAppeal, appealsFor, badgeEligible, issueBadge, badgeFor, matrixGroups, matrixWorks, ipRightsListable, findIp, cleanBackstory, appearancesFor, ipAppearances }
+const api = { PRICE_RANGE_CENTS, CREATOR_SHARE, CHEER_DAILY_CAP, GATE_MIN, GEN_MAX_ROLLS, TITLES, ANOMALY_KINDS, MATRIX_DIMS, MATRIX_UNSET, BACKSTORY_MAX, STORYLINE_MAX, emptyChart, ensureChart, nextId, currentSeason, createWork, getWork, setPrice, setBackstory, adopterCount, cheerCount, workStats, rankWorks, adopt, cheer, buyPromo, activePromos, settleSeason, creatorLedger, splitCents, clampPrice, logAnomaly, trustReport, fileAppeal, resolveAppeal, appealsFor, badgeEligible, issueBadge, badgeFor, matrixGroups, matrixWorks, ipRightsListable, findIp, cleanBackstory, appearancesFor, ipAppearances }
 if (commonJS) module.exports = api
 else (globalThis.DailyAvatar ||= {}).chart = api
 })()

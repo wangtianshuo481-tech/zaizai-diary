@@ -63,6 +63,10 @@ const ZaizaiPlatform = (() => {
   // boot(render, onAction)：统一接线。onAction(action, value, el) 处理页面
   // 自有 data-do；返回 true 表示已处理。语言切换/账号切换/刷新由骨架处理。
   function boot(active, render, onAction) {
+    // 示范 IP 播种（W7）：平台页打开先确保「崽崽 Diary 官方」示范 IP
+    // 与 17 只名册角色＋故事线空槽在账（幂等、已齐备只读不写）。播种
+    // 失败不许拖垮页面渲染——榜与档案退回无示范 IP 的如实呈现。
+    try { store.ensureDemoIp() } catch { /* 播种失败不阻塞渲染 */ }
     function fullRender() { renderHeader(active); render() }
     document.addEventListener('click', event => {
       const button = event.target && event.target.closest ? event.target.closest('[data-do]') : null

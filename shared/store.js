@@ -34,11 +34,19 @@ const chat = commonJS ? require('./chat') : globalThis.DailyAvatar.chat
 const travel = commonJS ? require('./travel') : globalThis.DailyAvatar.travel
 const chartPlat = commonJS ? require('./chart') : globalThis.DailyAvatar.chart
 const ipPlat = commonJS ? require('./ip') : globalThis.DailyAvatar.ip
+const rightsPlat = commonJS ? require('./rights') : globalThis.DailyAvatar.rights
 const storyPlat = commonJS ? require('./story') : globalThis.DailyAvatar.story
 const ourStoryPlat = commonJS ? require('./ourstory') : globalThis.DailyAvatar.ourstory
 const photoGen = commonJS ? require('./photoGen') : globalThis.DailyAvatar.photoGen
 const lifeStageWireCjs = commonJS ? require('./life_stage_wire') : null
 const lifeStageCjs = commonJS ? require('./life_stage') : null
+const facetsCjs = commonJS ? require('./facets') : null
+// facets（多面谱）在浏览器端按调用时取：没加载 facets.js 的页面不许因此
+// 崩掉整页，名册角色档案的性格区缺了它就只出 profiles 口吻面（如实降级）。
+function facetsApi() {
+  if (commonJS) return facetsCjs
+  return (globalThis.DailyAvatar || {}).facets || null
+}
 // 生命阶段 wire 在浏览器端按调用时取（脚本未加载的页面不许因此崩掉整页，
 // 返回 null 时 petView 不出 lifeStage 字段，呈现面不出阶段名）。
 function lifeStageApis() {
@@ -650,6 +658,55 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
     const ip = ipPlat.ipForWork(db.chart, work)
     return { ...clone(work), adopters: stats.adopters, cheers: stats.cheers, rank: row ? row.rank : null,
       ip: ip.unattributed ? { id: null, name: ipPlat.UNATTRIBUTED.name, unattributed: true } : { id: ip.id, name: ip.name, rightsHolder: ip.rightsHolder, rightsStatus: ip.rights.status } }
+  }
+
+  // —— IP 工作台（IP 平台 W6）归属与权利双硬门 ——
+  // 归属门：当前账号必须是该 IP 的 IP 方（ipPlat.ownsIp 单一事实源），
+  // 不是就抛 not_owner——工作台的一切写口都先过这道门，读口只读自家。
+  // 权利门：IP 权利未登记满（ipRightsListable 为假）时，工作台只许补
+  // 登记（declareIpRights）与归属/档案类登记动作（挂靠/摘靠/改档案）；
+  // 一切上架操作（改价、买推广位、身世供稿发布、故事建线与供稿导入）
+  // 一律抛 rights_unregistered。作品本身在权利未满时由 W1 门保持
+  // draft＋listingBlocked，本门是工作台侧的第二道锁，口径一致。
+  function wbOwnIp(db, ipId) {
+    const account = active(db)
+    const ip = ipPlat.getIp(db.chart, ipId)
+    if (!ipPlat.ownsIp(db.chart, ip, account.user.id)) {
+      const e = new Error('只能管理自家 IP')
+      e.code = 'not_owner'
+      throw e
+    }
+    return { ip, account }
+  }
+  function wbAssertListable(ip) {
+    if (!chartPlat.ipRightsListable(ip)) {
+      const e = new Error('该 IP 权利尚未登记满：先在工作台完成权利声明，登记满之前只许补登记，不许上架操作')
+      e.code = 'rights_unregistered'
+      throw e
+    }
+  }
+  function wbWorkOfIp(db, ip, workId) {
+    const w = chartPlat.getWork(db.chart, workId)
+    if (w.ipId !== ip.id) throw new Error('这只角色不属于这个 IP')
+    return w
+  }
+  // 结构化供稿 → W3 正本格式文本（与 story.parseSupply 同一格式口径，
+  // 单一正本在 story.js；此处只做序列化，校验仍由 importSupply 逐行守）。
+  // 逐集对象先过付费字段检查：供稿不许带付费字段（SPEC_V3 §9.4）。
+  function serializeSupplyEpisodes(episodes) {
+    if (!Array.isArray(episodes) || !episodes.length) throw new TypeError('供稿里没有分集')
+    const blocks = []
+    for (const ep of episodes) {
+      if (!ep || typeof ep !== 'object') throw new TypeError('分集须为对象')
+      for (const k of storyPlat.FORBIDDEN_KEYS) {
+        if (k in ep) throw new Error('供稿不许带付费字段「' + k + '」：故事内容不进付费墙、不卖加速（SPEC_V3 §9.4）')
+      }
+      const lines = ['## 第' + ep.seq + '集 ' + (ep.title || '')]
+      if (ep.sceneId) lines.push('场景：' + ep.sceneId)
+      lines.push('要点：' + (ep.points || ''))
+      blocks.push(lines.join('\n'))
+    }
+    return blocks.join('\n---\n')
   }
 
   const store = {
@@ -2088,13 +2145,91 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
     // 权利硬门在 chart.createWork 与 ipPlat.assertIpListable 双处守：
     // 未登记者不得上架，store 只做账号上下文与落盘，不另放行。
     registerIp({ name, rightsHolder, worldview } = {}) {
-      return write(db => clone(ipPlat.createIp(db.chart, { name, rightsHolder, worldview })))
+      // ownerId 落当前账号（W6）：IP 工作台的归属硬门以此为事实源；
+      // 经向导/页面注册的 IP 自带归属，ip.js 直调建的存量 IP 走 ownsIp 回退。
+      return write(db => {
+        const account = active(db)
+        return clone(ipPlat.createIp(db.chart, { name, rightsHolder, worldview, ownerId: account.user.id }))
+      })
     },
     declareIpRights(ipId, { declarant, scope, declarationRef } = {}) {
       return write(db => clone(ipPlat.declareRights(db.chart, { ipId, declarant, scope, declarationRef })))
     },
     confirmIpRegistration(ipId) {
       return write(db => clone(ipPlat.confirmRegistration(db.chart, { ipId })))
+    },
+    // —— 权利审核与下架流（IP 平台 W8）：平台运营面，不是某个用户账号
+    // 的自助动作——每个写口必须显式带 operator（处理人），状态机与
+    // 红线（无付费加速、账本不改、只冻结未结算）在 shared/rights.js。
+    // 与 W6 工作台联动：IP 被下架后 ipWorkbench 的实体 status 同步为
+    // taken_down、listable 同步为假（同一 ipRightsListable 口径）。
+    rightsReviewQueue() {
+      const db = read()
+      return clone(rightsPlat.reviewQueue(db.chart))
+    },
+    rightsReviewHistory(ipId) {
+      const db = read()
+      return clone(rightsPlat.reviewHistory(db.chart, ipId))
+    },
+    rightsApprove(ipId, { operator, note } = {}) {
+      return write(db => clone(rightsPlat.approveRegistration(db.chart, { ipId, operator, note })))
+    },
+    rightsReject(ipId, { operator, reason } = {}) {
+      return write(db => clone(rightsPlat.rejectRegistration(db.chart, { ipId, operator, reason })))
+    },
+    rightsRecordVerification(ipId, { operator, verdict, note } = {}) {
+      return write(db => clone(rightsPlat.recordVerification(db.chart, { ipId, operator, verdict, note })))
+    },
+    rightsVerifications(ipId) {
+      const db = read()
+      return clone(rightsPlat.verificationsFor(db.chart, ipId))
+    },
+    rightsFileComplaint(fields = {}) {
+      return write(db => clone(rightsPlat.fileRightsComplaint(db.chart, fields)))
+    },
+    rightsCases(filter = {}) {
+      const db = read()
+      return clone(rightsPlat.rightsCasesFor(db.chart, filter))
+    },
+    rightsDismissCase(caseId, { operator, note } = {}) {
+      return write(db => clone(rightsPlat.dismissRightsCase(db.chart, { caseId, operator, note })))
+    },
+    rightsUpholdCase(caseId, { operator, note } = {}) {
+      return write(db => clone(rightsPlat.upholdRightsCase(db.chart, { caseId, operator, note })))
+    },
+    rightsRestoreCase(caseId, { operator, note } = {}) {
+      return write(db => clone(rightsPlat.restoreRightsCase(db.chart, { caseId, operator, note })))
+    },
+    rightsTakedownWork(workId, { operator, reason } = {}) {
+      return write(db => clone(rightsPlat.takedownWork(db.chart, { workId, operator, reason })))
+    },
+    rightsRestoreWork(workId, { operator, note } = {}) {
+      return write(db => clone(rightsPlat.restoreWork(db.chart, { workId, operator, note })))
+    },
+    rightsTakedownIp(ipId, { operator, reason } = {}) {
+      return write(db => clone(rightsPlat.takedownIp(db.chart, { ipId, operator, reason })))
+    },
+    rightsRestoreIp(ipId, { operator, note } = {}) {
+      return write(db => clone(rightsPlat.restoreIp(db.chart, { ipId, operator, note })))
+    },
+    rightsModerationLog(filter = {}) {
+      const db = read()
+      return clone(rightsPlat.moderationLogFor(db.chart, filter))
+    },
+    rightsFreezes() {
+      const db = read()
+      return clone(rightsPlat.freezeHistory(db.chart))
+    },
+    rightsFrozenLedger(scope = {}) {
+      const db = read()
+      return clone(rightsPlat.frozenLedger(db.chart, scope))
+    },
+    // 已领养者侧：我收到的下架/恢复告知（下架不动小屋里的宠物，
+    // 告知口径正本在 rights.js 的 adopter*Text）。
+    myAdopterNotices() {
+      const db = read()
+      const account = active(db)
+      return clone(rightsPlat.noticesForUser(db.chart, account.user.id))
     },
     attachWorkToIp(workId, ipId) {
       return write(db => {
@@ -2116,6 +2251,34 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
       const db = read()
       return clone(db.chart.ips || [])
     },
+    // 示范 IP 播种（W7）：「崽崽 Diary 官方」是平台第一批入驻示范 IP，
+    // 17 只名册角色挂在其名下、每只一条待供稿故事线空槽（口径统一：
+    // pendingSupply，页面如实标「故事待供稿」，不许任何一只先有正文
+    // 造成口径不一）。播种只建示范 IP 自家资产，绝不挂靠存量作品
+    // （作品归属是迁移/向导的事，见 ip.ensureDemoRosterIp 口径）。
+    // 幂等：已齐备时只读不写，返回 seeded=false。
+    demoIp() {
+      const db = read()
+      const ip = (db.chart.ips || []).find(x => x.name === ipPlat.DEMO_IP.name && x.rightsHolder === ipPlat.DEMO_IP.rightsHolder)
+      return ip ? clone(ip) : null
+    },
+    ensureDemoIp() {
+      const before = read()
+      const existing = (before.chart.ips || []).find(x => x.name === ipPlat.DEMO_IP.name && x.rightsHolder === ipPlat.DEMO_IP.rightsHolder)
+      const slotsReady = existing && ipPlat.DEMO_ROSTER_IDS.every(rid =>
+        (existing.characters || []).includes('roster:' + rid) &&
+        storyPlat.storylineFor(before.chart, 'roster:' + rid))
+      if (slotsReady) return { seeded: false, ipId: existing.id, charactersAttached: 0, storySlotsCreated: 0 }
+      return write(db => {
+        ipPlat.migrateChartV2(db.chart)
+        const rep = ipPlat.ensureDemoRosterIp(db.chart)
+        let storySlotsCreated = 0
+        for (const rid of ipPlat.DEMO_ROSTER_IDS) {
+          if (storyPlat.ensureDemoStorySlot(db.chart, { rosterId: rid }).created) storySlotsCreated++
+        }
+        return { seeded: true, ipId: rep.ip.id, created: rep.created, charactersAttached: rep.charactersAttached, storySlotsCreated }
+      })
+    },
     // —— IP 档案页（IP 平台 W5）：两层档案的统一读取口。IP 页＝实体＋
     // 旗下角色（work 件走 chartWorkView、名册件走 profiles 名册名）＋
     // 故事线总览（story 视图摘要）＋出场史/领养数据（chart.ipAppearances
@@ -2130,6 +2293,30 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
       const date = localDate()
       const me = db.accounts.find(a => a.user.id === db.current)
       const reads = me ? (me.storyReads || {}) : {}
+      // 名册角色档案（W7）：名册角色不是参赛作品，没有 chart 账本可查，
+      // 它的档案料来自 profiles 差异面正本与 facets 多面谱正本——全部
+      // 现成正本直读，不许现编。身世（backstory 结构化字段）名册角色
+      // 没有供稿正本 → backstory=null，页面与作品页同口径如实标待供稿。
+      const rosterArchive = rosterId => {
+        const prof = profiles.PROFILES[rosterId]
+        if (!prof) return null
+        const fill = s => String(s).replaceAll('{name}', prof.name)
+        const fx = facetsApi()
+        const spectrum = fx ? fx.spectrumFor(rosterId) : null
+        return {
+          name: prof.name,
+          voice: prof.voice ? { tone: prof.voice.tone, quirk: prof.voice.quirk } : null,
+          scenes: (prof.scenes || []).map(s => profiles.SCENE_NAMES[s] || s),
+          micro: [...(prof.micro || [])],
+          greetSample: prof.greet && prof.greet.length ? fill(prof.greet[0]) : null,
+          eventSamples: (prof.events || []).slice(0, 2).map(fill),
+          facets: spectrum ? {
+            signature: { name: spectrum.signature.name, desc: spectrum.signature.desc },
+            contrast: spectrum.contrast ? { name: spectrum.contrast.name, desc: spectrum.contrast.desc } : null
+          } : null,
+          backstory: null
+        }
+      }
       const characters = (ip.characters || []).map(ref => {
         const cut = ref.indexOf(':')
         const kind = ref.slice(0, cut)
@@ -2139,7 +2326,7 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
           return w ? { ref, kind, workId: id, work: chartWorkView(db, w) } : { ref, kind, workId: id, missing: true }
         }
         const prof = profiles.PROFILES[id]
-        return { ref, kind: 'roster', rosterId: id, name: prof ? prof.name : id }
+        return { ref, kind: 'roster', rosterId: id, name: prof ? prof.name : id, archive: rosterArchive(id) }
       })
       const storylines = storyPlat.storylinesOfIp(db.chart, ipId).map(sl => {
         const view = storyPlat.storylineView(sl, { date, reads })
@@ -2427,6 +2614,130 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
         myAppeals: clone(chartPlat.appealsFor(c, { userId: account.user.id })),
         allAppeals: clone(chartPlat.appealsFor(c, {})),
         badges }
+    },
+    // —— IP 方工作台（IP 平台 W6）：创作者中心按 IP 视角的升级读口。
+    // 只返回当前账号自家 IP（ownsIp 过滤，别家的 IP 连看都看不到）：
+    // 每家给实体＋权利状态＋旗下角色（作品视图＋逐只出场记录
+    // appearancesFor 现算）＋故事线总览＋IP 级出场史（ipAppearances）
+    // ＋IP 级分成账（creatorLedger 里只取本 IP 作品的逐笔，合计另算，
+    // 与 ipAppearances 的钱面同源对平）。另给未挂靠的自家散件作品，
+    // 供工作台挂靠。全部只读，写口在下面一组、逐个过双硬门。
+    ipWorkbench() {
+      const db = read()
+      const account = active(db)
+      const me = account.user.id
+      const c = db.chart
+      const date = localDate()
+      const myLedger = chartPlat.creatorLedger(c, me)
+      const ips = (c.ips || []).filter(ip => ipPlat.ownsIp(c, ip, me)).map(ip => {
+        const works = ipPlat.worksOfIp(c, ip.id).map(w => ({
+          ...chartWorkView(db, w),
+          appearances: clone(chartPlat.appearancesFor(c, w.id))
+        }))
+        const workIds = new Set(works.map(w => w.id))
+        const entries = myLedger.entries.filter(e => workIds.has(e.workId))
+        const total = entries.reduce((s, l) => ({
+          gross: s.gross + l.grossCents, creator: s.creator + l.creatorCents, platform: s.platform + l.platformCents
+        }), { gross: 0, creator: 0, platform: 0 })
+        const storylines = storyPlat.storylinesOfIp(c, ip.id).map(sl => {
+          const view = storyPlat.storylineView(sl, { date, reads: {} })
+          return { id: sl.id, characterRef: sl.characterRef,
+            workId: sl.characterRef.startsWith('work:') ? sl.characterRef.slice(5) : null,
+            rosterId: sl.characterRef.startsWith('roster:') ? sl.characterRef.slice(7) : null,
+            title: sl.title, synopsis: sl.synopsis, status: sl.status, startDate: sl.startDate,
+            pendingSupply: !!sl.pendingSupply,
+            episodes: sl.episodes.map(ep => ({ seq: ep.seq, title: ep.title, sceneId: ep.sceneId || null })),
+            progress: view.progress ? { total: view.progress.total, unlocked: view.progress.unlocked,
+              finished: view.progress.finished, nextUnlockDate: view.progress.nextUnlockDate } : null }
+        })
+        return { ip: clone(ip), listable: chartPlat.ipRightsListable(ip),
+          works, storylines,
+          appearances: chartPlat.ipAppearances(c, ip.id),
+          ledger: { entries: clone(entries), total } }
+      })
+      const unattachedWorks = c.works.filter(w => w.creatorId === me && !w.ipId).map(w => chartWorkView(db, w))
+      return { me, ips, unattachedWorks }
+    },
+    // 工作台写口组：逐个先过归属门（wbOwnIp），上架类再过权利门
+    // （wbAssertListable）。补登记本身（declareIpRights）只过归属门——
+    // 它正是权利未满时唯一许做的补救动作。
+    ipWorkbenchUpdateProfile(ipId, fields = {}) {
+      return write(db => {
+        wbOwnIp(db, ipId)
+        return clone(ipPlat.updateIpProfile(db.chart, { ipId, name: fields.name, worldview: fields.worldview }))
+      })
+    },
+    ipWorkbenchDeclareRights(ipId, fields = {}) {
+      return write(db => {
+        wbOwnIp(db, ipId)
+        return clone(ipPlat.declareRights(db.chart, { ipId, declarant: fields.declarant, scope: fields.scope, declarationRef: fields.declarationRef }))
+      })
+    },
+    ipWorkbenchAttachWork(ipId, workId) {
+      return write(db => {
+        const { account } = wbOwnIp(db, ipId)
+        const w = chartPlat.getWork(db.chart, workId)
+        if (w.creatorId !== account.user.id) throw new Error('只能挂靠自家创作的角色')
+        ipPlat.attachWork(db.chart, { ipId, workId })
+        return chartWorkView(db, chartPlat.getWork(db.chart, workId))
+      })
+    },
+    ipWorkbenchDetachWork(ipId, workId) {
+      return write(db => {
+        const { ip } = wbOwnIp(db, ipId)
+        wbWorkOfIp(db, ip, workId)
+        ipPlat.detachWork(db.chart, { ipId, workId })
+        return chartWorkView(db, chartPlat.getWork(db.chart, workId))
+      })
+    },
+    ipWorkbenchSetPrice(ipId, workId, priceCents) {
+      return write(db => {
+        const { ip, account } = wbOwnIp(db, ipId)
+        wbAssertListable(ip)
+        wbWorkOfIp(db, ip, workId)
+        const work = chartPlat.setPrice(db.chart, { workId, creatorId: account.user.id, priceCents })
+        return chartWorkView(db, work)
+      })
+    },
+    ipWorkbenchBuyPromo(ipId, workId, days, priceCents) {
+      const db = read()
+      const { ip } = wbOwnIp(db, ipId)
+      wbAssertListable(ip)
+      wbWorkOfIp(db, ip, workId)
+      return store.buyPromoSlot(workId, days, priceCents)
+    },
+    ipWorkbenchSetBackstory(ipId, workId, backstory) {
+      return write(db => {
+        const { ip, account } = wbOwnIp(db, ipId)
+        wbAssertListable(ip)
+        wbWorkOfIp(db, ip, workId)
+        const work = chartPlat.setBackstory(db.chart, { workId, creatorId: account.user.id, backstory })
+        return chartWorkView(db, work)
+      })
+    },
+    ipWorkbenchCreateStoryline(ipId, workId, fields = {}) {
+      return write(db => {
+        const { ip } = wbOwnIp(db, ipId)
+        wbAssertListable(ip)
+        wbWorkOfIp(db, ip, workId)
+        return clone(storyPlat.createStoryline(db.chart, { ipId, workId,
+          title: fields.title, synopsis: fields.synopsis, startDate: fields.startDate }))
+      })
+    },
+    // 故事供稿导入（W3 importStorySupply 的工作台口）：supply 可为正本
+    // 格式文本（字符串直通）或结构化分集数组（先序列化、逐集过付费
+    // 字段检查）。导入原子性与逐行错误（err.errors）由 story.importSupply
+    // 守：任一行不过整批不落账，错误原样穿透给页面逐行回显。
+    ipWorkbenchImportSupply(ipId, storylineId, supply) {
+      return write(db => {
+        const { ip } = wbOwnIp(db, ipId)
+        wbAssertListable(ip)
+        const storyline = storyPlat.getStoryline(db.chart, storylineId)
+        if (storyline.ipId !== ip.id) throw new Error('这条故事线不属于这个 IP')
+        const text = typeof supply === 'string' ? supply : serializeSupplyEpisodes(supply && supply.episodes)
+        const r = storyPlat.importSupply(db.chart, { storylineId, text })
+        return { storyline: clone(r.storyline), imported: r.imported }
+      })
     },
     settleCurrentSeason() {
       return write(db => {
