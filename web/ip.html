@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IP 档案 · 崽崽 Diary</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="share.css">
+<link rel="stylesheet" href="platform.css">
+</head>
+<body>
+<header id="pf-header"></header>
+<div role="status" hidden></div>
+<main>
+<div id="pf-boot" role="status" style="padding:32px 20px;text-align:center;color:#444"><p style="font-size:17px;margin:0 0 8px">正在打开 IP 档案…</p><p style="margin:0">Opening IP archive…</p></div>
+<div id="pf-ip"></div>
+</main>
+<noscript>请启用 JavaScript / Please enable JavaScript</noscript>
+<script src="../shared/date.js"></script>
+<script src="../shared/states.js"></script>
+<script src="../shared/personas.js"></script>
+<script src="../shared/questions.js"></script>
+<script src="../shared/tags.js"></script>
+<script src="../shared/avatarParts.js"></script>
+<script src="../shared/characters.js"></script>
+<script src="../shared/stickerManifest.js"></script>
+<script src="../shared/rabbit.js"></script>
+<script src="../shared/manifest_jiutuan.js"></script>
+<script src="../shared/manifest_koala.js"></script>
+<script src="../shared/manifest_hedgehog.js"></script>
+<script src="../shared/manifest_elephant.js"></script>
+<script src="../shared/manifest_owl.js"></script>
+<script src="../shared/manifest_otter.js"></script>
+<script src="../shared/manifest_cat.js"></script>
+<script src="../shared/manifest_dog.js"></script>
+<script src="../shared/manifest_hamster.js"></script>
+<script src="../shared/manifest_parrot.js"></script>
+<script src="../shared/species.js"></script>
+<script src="../shared/facets.js"></script>
+<script src="../shared/lively.js"></script>
+<script src="../shared/lively_config.js"></script>
+<script src="../shared/denVisual.js"></script>
+<script src="../shared/identity.js"></script>
+<script src="../shared/overlayAnchors.js"></script>
+<script src="../shared/wornCanvas.js"></script>
+<script src="../shared/renderedDress.js"></script>
+<script src="../shared/illustratedAvatar.js"></script>
+<script src="../shared/profiles.js"></script>
+<script src="../shared/daylife.js"></script>
+<script src="../shared/pet.js"></script>
+<script src="../shared/petPersona.js"></script>
+<script src="../shared/sceneMatrix.js"></script>
+<script src="../shared/autolife.js"></script>
+<script src="../shared/chat.js"></script>
+<script src="../shared/travel.js"></script>
+<script src="../shared/imprint.js"></script>
+<script src="../shared/journey.js"></script>
+<script src="../shared/journal.js"></script>
+<script src="../shared/shop.js"></script>
+<script src="../shared/analytics.js"></script>
+<script src="../shared/paywall.js"></script>
+<script src="../shared/echo.js"></script>
+<script src="../shared/share.js"></script>
+<script src="../shared/relations.js"></script>
+<script src="../shared/copet.js"></script>
+<script src="../shared/petlink.js"></script>
+<script src="../shared/comeback.js"></script>
+<script src="../shared/ritual.js"></script>
+<script src="../shared/visiting.js"></script>
+<script src="../shared/never_disappoint.js"></script>
+<script src="../shared/memory.js"></script>
+<script src="../shared/treasure.js"></script>
+<script src="../shared/chart.js"></script>
+<script src="../shared/ip.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/photoGen.js"></script>
+<script src="../shared/store.js"></script>
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="platform.js"></script>
+<script src="ip.js"></script>
+<script>
+// 内联兜底（与 chart.html 同口径）：页面脚本成功渲染后会移除 #pf-boot；
+// 若外链脚本加载失败，到点换成双语错误提示＋重试。
+setTimeout(function () {
+  var boot = document.getElementById('pf-boot')
+  if (!boot) return
+  boot.innerHTML = '<p style="font-size:17px;margin:0 0 8px">页面加载失败了 / Page failed to load</p>' +
+    '<p style="margin:0 0 14px">需要的页面文件没能加载进来，可能是网络不稳定或连接中断。数据都还在，请重新加载试试。<br>The files this page needs did not load. Your data is still there; please reload.</p>' +
+    '<button type="button" onclick="location.reload()" style="background:#1a1a1a;color:#fff;border:0;border-radius:6px;padding:9px 22px;font-size:15px;cursor:pointer">重新加载 / Reload</button>'
+}, 1000)
+</script>
+</body>
+</html>

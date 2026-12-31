@@ -395,12 +395,51 @@ function ritualSection() {
     ${stack.rhythm.segments.length ? `<p><small>${stack.rhythm.segments.map(s => esc(s.label) + (s.state === 'now' ? '（现在）' : s.state === 'past' ? ' ✓' : '')).join('　')}</small></p>` : ''}
   </section>`
 }
+function storyEntrySection() {
+  // 今日新集入口（故事引擎线 A，W3）：领养的角色里有故事线的才出现；
+  // 今日有新集的置顶标出来，未读数与进度如实读账本（store.homeStoryEntries
+  // 走 story.js 推进器，全网同进度）。待供稿的只标待供稿，不编新集。
+  let entries = null
+  try { entries = store.homeStoryEntries(day) } catch { return '' }
+  if (!entries || !entries.length) return ''
+  return `<section class="story-entries"><h2>它们的故事</h2>
+    ${join(entries, e => `<p><b>${esc(e.title)}</b>${e.storylineTitle ? ` · ${esc(e.storylineTitle)}` : ''}
+      ${e.pendingSupply ? '<br><small>故事待供稿，供稿到位后按天更新。</small>'
+        : e.hasNewToday ? `<br><small>今日新集：第 ${e.todaySeq} 集「${esc(e.todayTitle || '')}」</small>`
+        : `<br><small>已解锁 ${e.unlocked}/${e.total} 集${e.pendingRead ? ` · ${e.pendingRead} 集还没看` : ''}</small>`}
+      <br><a class="cottage-link" href="${esc(e.href)}">去看它的故事 ›</a></p>`)}
+  </section>`
+}
+function ourStorySection() {
+  // 我们的故事（线 B，W4）：主宠与主人共同经历长出的时间线，与线 A
+  // 入口（storyEntrySection）分开呈现。数据走 store.ourStoryTimeline
+  // （与角色页同一个读取口），条目逐字来自自家账本；没有共同经历时
+  // 整区不出现，不拿空话占位。
+  if (!account.illustrated) return ''
+  let data = null
+  try { data = store.ourStoryTimeline() } catch { return '' }
+  if (!data || !data.entries.length) return ''
+  const recent = [...data.entries].reverse().slice(0, 5)
+  const row = e => {
+    const fact = !e.text && e.facts
+      ? (e.facts.variantName ? `${esc(e.facts.variantName)}${e.facts.count > 1 ? ' × ' + e.facts.count : ''}`
+        : e.facts.actionName ? `${esc(e.facts.actionName)} × ${e.facts.count}` : '')
+      : ''
+    return `<p><b>${esc(e.date)}</b> · ${esc(e.title)}${e.text ? `<br><small>${esc(e.text)}</small>` : ''}${fact ? `<br><small>${fact}</small>` : ''}</p>`
+  }
+  return `<section class="story-entries our-entries"><h2>你和${esc(data.petName || '它')}的故事</h2>
+    ${join(recent, row)}
+    <p><small>只属于你们两个的故事，不卖、不送、转不到别人手里。</small></p>
+  </section>`
+}
 function home() {
   return `${pendingLink()}
     <div class="between"><h1>你好，${esc(user.nickname)}</h1><small>${day.slice(5).replace('-',' / ')}　周${'日一二三四五六'[new Date().getDay()]}</small></div>
     ${petHome()}
     ${comebackSection()}
     ${ritualSection()}
+    ${storyEntrySection()}
+    ${ourStorySection()}
     ${echoSummary()}
     ${account.illustrated ? dayCardSection() : ''}
     <section>

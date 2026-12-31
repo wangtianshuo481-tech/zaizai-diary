@@ -33,17 +33,52 @@ const TITLES = [
 ]
 
 function emptyChart() {
-  return { version: 1, seq: 0, works: [], seasons: [], adoptions: [], cheers: [], promoSlots: [], ledger: [], orders: [], appeals: [], anomalies: [], badgeGrants: [] }
+  return { version: 2, seq: 0, works: [], seasons: [], adoptions: [], cheers: [], promoSlots: [], ledger: [], orders: [], appeals: [], anomalies: [], badgeGrants: [], ips: [] }
 }
 
 function ensureChart(db) {
   if (!db.chart || typeof db.chart !== 'object') db.chart = emptyChart()
   const c = db.chart
-  for (const k of ['works', 'seasons', 'adoptions', 'cheers', 'promoSlots', 'ledger', 'orders', 'appeals', 'anomalies', 'badgeGrants']) {
+  for (const k of ['works', 'seasons', 'adoptions', 'cheers', 'promoSlots', 'ledger', 'orders', 'appeals', 'anomalies', 'badgeGrants', 'ips']) {
     if (!Array.isArray(c[k])) c[k] = []
   }
   if (!Number.isFinite(c.seq)) c.seq = 0
+  if (!Number.isFinite(c.version) || c.version < 2) c.version = 2
   return c
+}
+
+// —— IP 权利硬门（IP 平台 W1）：作品挂靠 IP 时，该 IP 的权利登记未达
+// 「已声明」即不许上架（live）。规范判定在 ip.js 的 rightsListable，
+// 本函数是同一口径的数据级实现（chart 不反向依赖 ip，避免循环依赖）：
+// rights.status ∈ {declared, registered} 且声明人＋授权范围齐备才算可上架。
+function ipRightsListable(ip) {
+  if (!ip || typeof ip !== 'object' || !ip.rights) return false
+  const r = ip.rights
+  return (r.status === 'declared' || r.status === 'registered') &&
+    typeof r.declarant === 'string' && !!r.declarant.trim() &&
+    typeof r.scope === 'string' && !!r.scope.trim()
+}
+
+function findIp(chart, ipId) {
+  return (chart.ips || []).find(x => x.id === ipId) || null
+}
+
+// 角色身世结构化字段（W1）：出身/年龄/来历/重要经历。IP 方供稿、我方不编造；
+// 缺省 null（页面如实显示未提供）。只收文字字段并限长，结构外字段丢弃。
+const BACKSTORY_MAX = { origin: 120, age: 40, background: 600, milestones: 600 }
+function cleanBackstory(value) {
+  if (value == null) return null
+  if (typeof value !== 'object' || Array.isArray(value)) throw new TypeError('身世须为结构化对象')
+  const out = {}
+  for (const k of Object.keys(BACKSTORY_MAX)) {
+    const v = value[k]
+    if (v == null || v === '') { out[k] = null; continue }
+    if (typeof v !== 'string') throw new TypeError('身世.' + k + ' 须为文字')
+    const t = v.trim()
+    if (Array.from(t).length > BACKSTORY_MAX[k]) throw new Error('身世.' + k + ' 最多 ' + BACKSTORY_MAX[k] + ' 字')
+    out[k] = t || null
+  }
+  return Object.values(out).some(v => v) ? out : null
 }
 
 function nextId(chart, prefix) {
@@ -77,9 +112,22 @@ function currentSeason(chart, at) {
   return s
 }
 
+const STORYLINE_MAX = 300
+// 线 A 故事大纲先行登记（IP 平台 W2）：IP 方在注册向导里登记的故事大纲
+// 文本（可后补、可为空）。分集结构与推进器是 W3 故事引擎的事，本层只做
+// 登记落账：限长清洗后存 work.storylineOutline，缺省 null（未登记如实为空）。
+function cleanStorylineOutline(value) {
+  if (value == null || value === '') return null
+  if (typeof value !== 'string') throw new TypeError('故事大纲须为文字')
+  const v = value.trim()
+  if (!v) return null
+  if (Array.from(v).length > STORYLINE_MAX) throw new Error('故事大纲最多 ' + STORYLINE_MAX + ' 字')
+  return v
+}
+
 // 建参赛件。channel='platform' 须带 gateScore 且 ≥GATE_MIN 才许 live；
 // 未过门只能 draft（重 roll 由 store 侧生成函数负责，本层只守门）。
-function createWork(chart, { creatorId, creatorName, title, story, channel, sourceRef, design, genTaskId, gateScore, priceCents, at, species, persona, region }) {
+function createWork(chart, { creatorId, creatorName, title, story, channel, sourceRef, design, genTaskId, gateScore, priceCents, at, species, persona, region, ipId, backstory, storylineOutline }) {
   if (!creatorId) throw new Error('缺少创作者')
   if (!['platform', 'self'].includes(channel)) throw new RangeError('投稿通道无效')
   const cleanTitle = cleanText(title, TITLE_MAX, '作品名')
@@ -94,8 +142,23 @@ function createWork(chart, { creatorId, creatorName, title, story, channel, sour
     if (!Number.isFinite(gateScore)) throw new Error('平台创作须带审美门分数')
     if (gateScore < GATE_MIN) status = 'draft'
   }
+  // IP 归属与权利硬门：挂靠 IP 必须真实存在；其权利未登记者不许上架——
+  // 只回 draft 并在 listingBlocked 写明原因，不许静默放行也不冒充已上架。
+  // 无 ipId 的存量/散件作品保持旧行为，归属如实为「未归属」（见 ip.js）。
+  let listingBlocked = null
+  let cleanIpId = null
+  if (ipId != null && ipId !== '') {
+    const ip = findIp(chart, ipId)
+    if (!ip) throw new Error('所属 IP 不存在')
+    cleanIpId = ip.id
+    if (!ipRightsListable(ip)) {
+      status = 'draft'
+      listingBlocked = 'rights_unregistered'
+    }
+  }
   const work = {
     id: nextId(chart, 'w'), creatorId, creatorName: creatorName || '创作者',
+    ipId: cleanIpId, backstory: cleanBackstory(backstory), storylineOutline: cleanStorylineOutline(storylineOutline), listingBlocked,
     title: cleanTitle, story: cleanStory, channel,
     sourceRef: sourceRef || null,
     design: { master: design.master, scenes },
@@ -385,8 +448,8 @@ function badgeFor(chart, workId) {
 
 // —— 搜索矩阵（合成第七节第 3 条：品种×性格×地区页面矩阵吃搜索流量）：
 // 按作品现有字段拼维度：species/persona/region 是作品的可选标注字段，
-// 投稿管线现未采集这三项——缺字段的作品如实归入「未标注」桶并在视图里
-// 标注该维度未采集，绝不拿别的数据冒充。维度值只从真实作品里长出来。
+// 自 IP 平台 W2 起在注册向导第 3 步采集落库；缺字段的存量作品如实归入
+// 「未标注」桶并在视图里标注，绝不拿别的数据冒充。维度值只从真实作品里长出来。
 const MATRIX_DIMS = [
   { key: 'species', label: '物种' },
   { key: 'persona', label: '性格' },
@@ -423,13 +486,84 @@ function matrixWorks(chart, { seasonId, species, persona, region } = {}) {
   })
 }
 
+// —— 出场记录聚合（IP 平台 W5）：档案页的只读视图，数据全部由现有账本
+// 现算，不新建任何计数。口径：赛季归属取 work.seasonId（建件时落账的当季），
+// 名次走该季 rankWorks 现算（草稿件不在榜面 → rank=null 如实）；称号以
+// season.titles 的结算记录为准（带季名溯源），不从 work.titles 反推；
+// 出道以 work.status/debutAt 与 season.debutWorkId 双向对账；钱面只汇
+// ledger 里该作品的 adoption 逐笔（gross=creator+platform 逐笔对平），
+// promo 收入全归平台、单列 promoCents，不混进领养分成。
+function appearancesFor(chart, workId) {
+  const w = getWork(chart, workId)
+  const money = { adoptionEntries: 0, grossCents: 0, creatorCents: 0, platformCents: 0, promoCents: 0 }
+  for (const l of chart.ledger) {
+    if (l.workId !== workId) continue
+    if (l.kind === 'adoption') {
+      money.adoptionEntries += 1
+      money.grossCents += l.grossCents
+      money.creatorCents += l.creatorCents
+      money.platformCents += l.platformCents
+    } else if (l.kind === 'promo') {
+      money.promoCents += l.grossCents
+    }
+  }
+  const season = chart.seasons.find(s => s.id === w.seasonId) || null
+  let seasonRow = null
+  if (season) {
+    const row = rankWorks(chart, season.id).find(r => r.workId === workId)
+    seasonRow = { seasonId: season.id, name: season.name, theme: season.theme || null,
+      status: season.status, startsAt: season.startsAt, endsAt: season.endsAt,
+      rank: row ? row.rank : null, isDebut: season.debutWorkId === workId }
+  }
+  const titles = []
+  for (const s of chart.seasons) {
+    for (const t of (s.titles || [])) {
+      if (t.workId === workId) titles.push({ key: t.key, label: t.label, seasonId: s.id, seasonName: s.name })
+    }
+  }
+  const debut = w.status === 'debut'
+    ? { at: w.debutAt, seasonId: w.seasonId, seasonName: season ? season.name : null,
+        productionCandidate: !!w.productionCandidate, collabCandidate: !!w.collabCandidate }
+    : null
+  return { workId, adopters: adopterCount(chart, workId), cheers: cheerCount(chart, workId),
+    season: seasonRow, titles, debut, money }
+}
+
+// IP 级出场史：旗下每件作品 appearancesFor 后汇总。领养/助力合计是
+// 「逐角色去重计数之和」（同一人领养同 IP 两只角色计 2），呈现层须按
+// 此口径标注，不许冒充 IP 级去重人数。
+function ipAppearances(chart, ipId) {
+  const works = chart.works.filter(w => w.ipId === ipId)
+  const totals = { works: works.length, adopters: 0, cheers: 0, adoptionEntries: 0, grossCents: 0, creatorCents: 0, platformCents: 0 }
+  const seasonMap = new Map()
+  const titles = []
+  const debuts = []
+  for (const w of works) {
+    const a = appearancesFor(chart, w.id)
+    totals.adopters += a.adopters
+    totals.cheers += a.cheers
+    totals.adoptionEntries += a.money.adoptionEntries
+    totals.grossCents += a.money.grossCents
+    totals.creatorCents += a.money.creatorCents
+    totals.platformCents += a.money.platformCents
+    if (a.season) {
+      const cur = seasonMap.get(a.season.seasonId) || { seasonId: a.season.seasonId, name: a.season.name, status: a.season.status, works: 0 }
+      cur.works += 1
+      seasonMap.set(a.season.seasonId, cur)
+    }
+    for (const t of a.titles) titles.push({ ...t, workId: w.id, workTitle: w.title })
+    if (a.debut) debuts.push({ workId: w.id, workTitle: w.title, ...a.debut })
+  }
+  return { ipId, totals, seasons: [...seasonMap.values()], titles, debuts }
+}
+
 function creatorLedger(chart, creatorId) {
   const rows = chart.ledger.filter(l => l.creatorId === creatorId)
   const total = rows.reduce((s, l) => ({ gross: s.gross + l.grossCents, creator: s.creator + l.creatorCents, platform: s.platform + l.platformCents }), { gross: 0, creator: 0, platform: 0 })
   return { entries: rows, total }
 }
 
-const api = { PRICE_RANGE_CENTS, CREATOR_SHARE, CHEER_DAILY_CAP, GATE_MIN, GEN_MAX_ROLLS, TITLES, ANOMALY_KINDS, MATRIX_DIMS, MATRIX_UNSET, emptyChart, ensureChart, currentSeason, createWork, getWork, setPrice, adopterCount, cheerCount, workStats, rankWorks, adopt, cheer, buyPromo, activePromos, settleSeason, creatorLedger, splitCents, clampPrice, logAnomaly, trustReport, fileAppeal, resolveAppeal, appealsFor, badgeEligible, issueBadge, badgeFor, matrixGroups, matrixWorks }
+const api = { PRICE_RANGE_CENTS, CREATOR_SHARE, CHEER_DAILY_CAP, GATE_MIN, GEN_MAX_ROLLS, TITLES, ANOMALY_KINDS, MATRIX_DIMS, MATRIX_UNSET, BACKSTORY_MAX, STORYLINE_MAX, emptyChart, ensureChart, nextId, currentSeason, createWork, getWork, setPrice, adopterCount, cheerCount, workStats, rankWorks, adopt, cheer, buyPromo, activePromos, settleSeason, creatorLedger, splitCents, clampPrice, logAnomaly, trustReport, fileAppeal, resolveAppeal, appealsFor, badgeEligible, issueBadge, badgeFor, matrixGroups, matrixWorks, ipRightsListable, findIp, cleanBackstory, appearancesFor, ipAppearances }
 if (commonJS) module.exports = api
 else (globalThis.DailyAvatar ||= {}).chart = api
 })()

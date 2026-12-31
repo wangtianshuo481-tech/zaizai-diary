@@ -2,9 +2,9 @@
 // 榜单矩阵页（全球榜合成第七节第 3 条：页面矩阵吃搜索流量）：按 物种×性格
 // ×地区 三个维度给常设榜生成子页面视图（?species=&persona=&region=）。
 // 维度值只从作品的真实标注字段长出来（shared/chart.js matrixGroups）：
-// 投稿管线目前未采集这三项，作品如实归「未标注」桶、页面明示该维度未
-// 采集——绝不拿别的数据冒充维度值。行数据走 store.chartMatrix（与主榜
-// 同一排序口径：名次只数去重领养人数）。
+// 三项标注自 IP 平台 W2 起在注册向导第 3 步采集落库；未标注的存量作品
+// 如实归「未标注」桶、页面明示——绝不拿别的数据冒充维度值。行数据走
+// store.chartMatrix（与主榜同一排序口径：名次只数去重领养人数）。
 const P = ZaizaiPlatform
 const { store, t, esc, join, price } = P
 const params = new URLSearchParams(location.search)

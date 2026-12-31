@@ -33,6 +33,9 @@ const autolife = commonJS ? require('./autolife') : globalThis.DailyAvatar.autol
 const chat = commonJS ? require('./chat') : globalThis.DailyAvatar.chat
 const travel = commonJS ? require('./travel') : globalThis.DailyAvatar.travel
 const chartPlat = commonJS ? require('./chart') : globalThis.DailyAvatar.chart
+const ipPlat = commonJS ? require('./ip') : globalThis.DailyAvatar.ip
+const storyPlat = commonJS ? require('./story') : globalThis.DailyAvatar.story
+const ourStoryPlat = commonJS ? require('./ourstory') : globalThis.DailyAvatar.ourstory
 const photoGen = commonJS ? require('./photoGen') : globalThis.DailyAvatar.photoGen
 const lifeStageWireCjs = commonJS ? require('./life_stage_wire') : null
 const lifeStageCjs = commonJS ? require('./life_stage') : null
@@ -110,6 +113,7 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
     db.echoBatches ||= {}
     db.shareSnapshots ||= []
     chartPlat.ensureChart(db)
+    if (storyPlat) storyPlat.ensureStory(db.chart)
     relations.createRelations(db)
     copet.createCoPets(db)
     petlink.createPetLinks(db)
@@ -128,6 +132,7 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
       a.pet.imprint ??= null
       a.pet.firstNote ??= ''
       a.adoptedWorks ??= []
+      a.storyReads ??= {}
       migrateAccount(a)
       normalizePets(a)
     }
@@ -324,6 +329,20 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
       collection: account.pet.collection || [],
       chatFacts: account.pet.chatMemory?.facts || [],
       petlinkEntries: petlink.createPetLinks(db).journalEntries(account.user.id) })
+  }
+  // 主人互动故事（线 B，shared/ourstory.js 是合同正本）：只从这对主宠
+  // 自己的账本纯派生（照料/收藏/聊天 facts＋可选 petlink 共同记忆），
+  // 不落副本、不设写口、不可迁移——读取永远以当前账号自己的账本为源，
+  // 别的账号拿同一只角色也派生不出这一对的条目。petlink 共同记忆只
+  // 属于主宠的好友账本，领养来的角色不挂这份（withPetlink=false 时
+  // 如实不带，不许把主宠的结伴经历安到领养角色头上）。
+  function ourStoryTimelineFor(db, account, petState, { petKey, petName, rosterId, withPetlink }) {
+    const petlinkEntries = withPetlink
+      ? petlink.createPetLinks(db).journalEntries(account.user.id) : []
+    return ourStoryPlat.buildTimeline({ ownerId: account.user.id, petKey, petName,
+      rosterId: rosterId || null, personaType: petState.personaType || null,
+      history: petState.history || [], collection: petState.collection || [],
+      chatFacts: petState.chatMemory?.facts || [], petlinkEntries })
   }
   // 宝物（B2 第三件，shared/treasure.js 是合同正本）：达标判定只认真实
   // 共同经历（照料史天数＋记忆事件数，宝物自身派生事件剔除）；授予在
@@ -628,7 +647,9 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
     const stats = chartPlat.workStats(db.chart, work.id)
     const ranked = chartPlat.rankWorks(db.chart, work.seasonId)
     const row = ranked.find(r => r.workId === work.id)
-    return { ...clone(work), adopters: stats.adopters, cheers: stats.cheers, rank: row ? row.rank : null }
+    const ip = ipPlat.ipForWork(db.chart, work)
+    return { ...clone(work), adopters: stats.adopters, cheers: stats.cheers, rank: row ? row.rank : null,
+      ip: ip.unattributed ? { id: null, name: ipPlat.UNATTRIBUTED.name, unattributed: true } : { id: ip.id, name: ip.name, rightsHolder: ip.rightsHolder, rightsStatus: ip.rights.status } }
   }
 
   const store = {
@@ -2063,7 +2084,186 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
         trust: chartPlat.trustReport(c),
         myAdoptedWorkIds: me ? (me.adoptedWorks || []).map(x => x.workId) : [] }
     },
-    submitPlatformWork({ title, story, sourceRef, priceCents, designOverride, genSource } = {}) {
+    // —— IP 实体（IP 平台 W1）：注册 IP、权利声明/确认、作品挂靠。
+    // 权利硬门在 chart.createWork 与 ipPlat.assertIpListable 双处守：
+    // 未登记者不得上架，store 只做账号上下文与落盘，不另放行。
+    registerIp({ name, rightsHolder, worldview } = {}) {
+      return write(db => clone(ipPlat.createIp(db.chart, { name, rightsHolder, worldview })))
+    },
+    declareIpRights(ipId, { declarant, scope, declarationRef } = {}) {
+      return write(db => clone(ipPlat.declareRights(db.chart, { ipId, declarant, scope, declarationRef })))
+    },
+    confirmIpRegistration(ipId) {
+      return write(db => clone(ipPlat.confirmRegistration(db.chart, { ipId })))
+    },
+    attachWorkToIp(workId, ipId) {
+      return write(db => {
+        ipPlat.attachWork(db.chart, { ipId, workId })
+        return chartWorkView(db, chartPlat.getWork(db.chart, workId))
+      })
+    },
+    // 名册角色挂靠（W5 补线）：示范 IP 的 17 只名册角色归属以 ip 实体为准，
+    // 档案页旗下角色列表靠它可达；与 attachWorkToIp 同口径透传 ip 层。
+    attachIpCharacter(ipId, ref) {
+      return write(db => clone(ipPlat.attachCharacter(db.chart, { ipId, ref })))
+    },
+    ipView(ipId) {
+      const db = read()
+      const ip = ipPlat.getIp(db.chart, ipId)
+      return { ...clone(ip), works: ipPlat.worksOfIp(db.chart, ipId).map(w => chartWorkView(db, w)) }
+    },
+    listIps() {
+      const db = read()
+      return clone(db.chart.ips || [])
+    },
+    // —— IP 档案页（IP 平台 W5）：两层档案的统一读取口。IP 页＝实体＋
+    // 旗下角色（work 件走 chartWorkView、名册件走 profiles 名册名）＋
+    // 故事线总览（story 视图摘要）＋出场史/领养数据（chart.ipAppearances
+    // 账本现算）；角色页出场记录走 appearancesForWork。全部只读、不落账。
+    appearancesForWork(workId) {
+      const db = read()
+      return clone(chartPlat.appearancesFor(db.chart, workId))
+    },
+    ipArchiveView(ipId) {
+      const db = read()
+      const ip = ipPlat.getIp(db.chart, ipId)
+      const date = localDate()
+      const me = db.accounts.find(a => a.user.id === db.current)
+      const reads = me ? (me.storyReads || {}) : {}
+      const characters = (ip.characters || []).map(ref => {
+        const cut = ref.indexOf(':')
+        const kind = ref.slice(0, cut)
+        const id = ref.slice(cut + 1)
+        if (kind === 'work') {
+          const w = db.chart.works.find(x => x.id === id)
+          return w ? { ref, kind, workId: id, work: chartWorkView(db, w) } : { ref, kind, workId: id, missing: true }
+        }
+        const prof = profiles.PROFILES[id]
+        return { ref, kind: 'roster', rosterId: id, name: prof ? prof.name : id }
+      })
+      const storylines = storyPlat.storylinesOfIp(db.chart, ipId).map(sl => {
+        const view = storyPlat.storylineView(sl, { date, reads })
+        return { characterRef: sl.characterRef, pendingSupply: view.pendingSupply,
+          storyline: view.storyline,
+          progress: view.progress ? { total: view.progress.total, unlocked: view.progress.unlocked,
+            read: view.progress.read, finished: view.progress.finished, nextUnlockDate: view.progress.nextUnlockDate } : null }
+      })
+      return { ip: clone(ip), characters, storylines,
+        works: ipPlat.worksOfIp(db.chart, ipId).map(w => chartWorkView(db, w)),
+        appearances: chartPlat.ipAppearances(db.chart, ipId) }
+    },
+    // —— 故事引擎（IP 平台 W3，线 A）：建线、供稿导入、推进与已读全走
+    // story.js 单一口径。推进只认日历（全网同进度、确定性），已读是当前
+    // 账号自己的书签（account.storyReads），不影响解锁也不影响他人。
+    // 故事内容不进付费墙、不锁集、不卖加速（SPEC_V3 §9.4）：本组接口
+    // 没有任何价格参数，story 层再以 FORBIDDEN_KEYS 结构性拒绝付费字段。
+    createStoryline({ ipId, workId, rosterId, title, synopsis, startDate } = {}) {
+      return write(db => clone(storyPlat.createStoryline(db.chart, { ipId, workId, rosterId, title, synopsis, startDate })))
+    },
+    importStorySupply(storylineId, text) {
+      return write(db => {
+        const r = storyPlat.importSupply(db.chart, { storylineId, text })
+        return { storyline: clone(r.storyline), imported: r.imported }
+      })
+    },
+    ensureDemoStorySlot(rosterId) {
+      return write(db => {
+        const r = storyPlat.ensureDemoStorySlot(db.chart, { rosterId })
+        return { storyline: clone(r.storyline), created: r.created }
+      })
+    },
+    storyViewForWork(workId, dateStr) {
+      const db = read()
+      const date = dateStr || localDate()
+      const work = chartPlat.getWork(db.chart, workId)
+      const storyline = storyPlat.storylineFor(db.chart, 'work:' + workId)
+      const me = db.accounts.find(a => a.user.id === db.current)
+      const view = storyPlat.storylineView(storyline, { date, reads: me ? (me.storyReads || {}) : {} })
+      for (const ep of [...view.episodes, ...(view.todayEpisode ? [view.todayEpisode] : [])]) {
+        ep.sceneName = ep.sceneId ? (profiles.SCENE_NAMES[ep.sceneId] || ep.sceneId) : null
+      }
+      const feed = storyPlat.dayFeed({ storyline, date, petKey: 'work:' + workId, petName: work.title })
+      return { ...view, workId, date, filler: feed.filler, feedKind: feed.kind }
+    },
+    markStoryEpisodeRead(workId, seq, dateStr) {
+      return write(db => {
+        const account = active(db)
+        const storyline = storyPlat.storylineFor(db.chart, 'work:' + workId)
+        if (!storyline) throw new Error('这只角色还没有故事线')
+        account.storyReads ??= {}
+        storyPlat.markRead(account.storyReads, { storyline, seq, date: dateStr || localDate() })
+        return storyPlat.readProgress(account.storyReads, { storyline, date: dateStr || localDate() })
+      })
+    },
+    // 小屋首页「今日新集」入口数据源：我领养的角色里，有故事线的逐只给
+    // 摘要（今日是否有新集、未读数、进度、待供稿如实标记）；没故事线的
+    // 角色不进此列表（它们只有日常，不冒充有故事）。
+    homeStoryEntries(dateStr) {
+      const db = read()
+      const date = dateStr || localDate()
+      const me = db.accounts.find(a => a.user.id === db.current)
+      if (!me) return []
+      const entries = []
+      for (const adopted of me.adoptedWorks || []) {
+        const storyline = storyPlat.storylineFor(db.chart, 'work:' + adopted.workId)
+        if (!storyline) continue
+        const work = chartPlat.getWork(db.chart, adopted.workId)
+        const rp = storyPlat.readProgress(me.storyReads || {}, { storyline, date })
+        entries.push({ workId: adopted.workId, title: work.title, storylineId: storyline.id,
+          storylineTitle: storyline.title, pendingSupply: !!storyline.pendingSupply,
+          hasNewToday: rp.hasNewToday, todaySeq: rp.todaySeq,
+          todayTitle: rp.todaySeq != null ? (storyline.episodes[rp.todaySeq - 1] || {}).title || null : null,
+          pendingRead: rp.pendingRead, unlocked: rp.unlocked, total: rp.total,
+          href: 'work.html?id=' + adopted.workId })
+      }
+      return entries
+    },
+    // —— 主人互动故事线（IP 平台 W4，线 B）：与线 A 分开呈现的同一读取口。
+    // 角色页（ourStoryForWork / combinedStoryForWork）与小屋
+    // （ourStoryTimeline）共用这组接口，底层都是 ourstory.js 对当前账号
+    // 自家账本的纯派生。线 B 不进付费墙、不做关系估值、不可迁移不可
+    // 买卖：本组接口没有写口、没有价格参数、没有导出/转让口。
+    // 主宠的线 B（小屋面）：没领养主宠时如实返回空。
+    ourStoryTimeline() {
+      const db = read()
+      const account = active(db)
+      if (!account.illustrated) return { petKey: null, petName: null, entries: [] }
+      const entries = ourStoryTimelineFor(db, account, account.pet, {
+        petKey: petKeyOf(account), petName: petNameOf(account),
+        rosterId: account.illustrated?.libraryId || null, withPetlink: true })
+      return { petKey: petKeyOf(account), petName: petNameOf(account), entries: clone(entries) }
+    },
+    // 角色页的线 B：只有「领养过这只角色的当前账号」才有——条目长在
+    // 领养者与这只角色共同的账本上；没领养（含创作者本人、路人）一律
+    // 返回 adopted:false 与空时间线，不许窥见任何人的线 B。
+    ourStoryForWork(workId) {
+      const db = read()
+      const account = active(db)
+      const work = chartPlat.getWork(db.chart, workId)
+      const adopted = (account.adoptedWorks || []).find(x => x.workId === workId)
+      if (!adopted) return { adopted: false, workId, petKey: 'work:' + workId, entries: [] }
+      const entry = (account.pets || []).find(p => p.petId === adopted.petId)
+      if (!entry) return { adopted: true, workId, petKey: 'work:' + workId, entries: [] }
+      const entries = ourStoryTimelineFor(db, account, entry.pet, {
+        petKey: 'work:' + workId,
+        petName: entry.illustrated?.cubName || work.title,
+        rosterId: entry.illustrated?.libraryId || null, withPetlink: false })
+      return { adopted: true, workId, petKey: 'work:' + workId,
+        petName: entry.illustrated?.cubName || work.title, entries: clone(entries) }
+    },
+    // 角色页合并视图：线 A（IP 正传，全网同进度）＋线 B（我们的故事，
+    // 仅领养者本人）同列一表逐项标 line，两线分开呈现互不冒充。
+    combinedStoryForWork(workId, dateStr) {
+      const db = read()
+      const date = dateStr || localDate()
+      const account = db.accounts.find(a => a.user.id === db.current)
+      const storyline = storyPlat.storylineFor(db.chart, 'work:' + workId)
+      const viewA = storyPlat.storylineView(storyline, { date, reads: account ? (account.storyReads || {}) : {} })
+      const mine = account ? store.ourStoryForWork(workId) : { adopted: false, entries: [] }
+      const combined = ourStoryPlat.combinedView({ storyline, date, timeline: mine.entries })
+      return { workId, date, adopted: mine.adopted, lineA: viewA, lineB: mine.entries, combined }
+    },
+    submitPlatformWork({ title, story, sourceRef, priceCents, designOverride, genSource, ipId, backstory, storylineOutline, species, persona, region } = {}) {
       if (!sourceRef) throw new Error('先上传你的创作，它才能变成宠物')
       // designOverride：远程 provider（如 pollinations）已在页面侧生成并预载
       // 成功的主图设计，仍过同一审美门（代理门）判分，不过门回草稿；来源经
@@ -2081,18 +2281,37 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
         const work = chartPlat.createWork(db.chart, {
           creatorId: account.user.id, creatorName: account.user.nickname,
           title, story, channel: 'platform', sourceRef,
-          design: gen.design, genTaskId: gen.genTaskId, gateScore: gen.gateScore, priceCents })
+          design: gen.design, genTaskId: gen.genTaskId, gateScore: gen.gateScore, priceCents, ipId, backstory, storylineOutline, species, persona, region })
         return { work: chartWorkView(db, work), gatePassed: gen.gatePassed, gateScore: gen.gateScore, rolls: gen.rolls, genSource: gen.genSource }
       })
     },
-    submitSelfWork({ title, story, master, scenes, priceCents } = {}) {
+    submitSelfWork({ title, story, master, scenes, priceCents, ipId, backstory, storylineOutline, species, persona, region } = {}) {
       return write(db => {
         const account = active(db)
         const work = chartPlat.createWork(db.chart, {
           creatorId: account.user.id, creatorName: account.user.nickname,
-          title, story, channel: 'self', design: { master, scenes }, priceCents })
+          title, story, channel: 'self', design: { master, scenes }, priceCents, ipId, backstory, storylineOutline, species, persona, region })
         return { work: chartWorkView(db, work) }
       })
+    },
+    // —— IP 注册建模向导（IP 平台 W2）：四步一口收口——
+    // ① 注册 IP（newIp 新建，或 ipId 选已有）→ ② 权利登记声明（rights 给齐
+    // 才声明；不给/给不齐不声明，旗下作品由 W1 硬门回 draft＋listingBlocked，
+    // 本层不放行）→ ③ 建模双通道（platform 走 photoGen 管线＋审美门／self
+    // 自带成品）→ ④ 定故事（backstory 结构化＋storylineOutline 大纲登记）＋
+    // 三维标注（species/persona/region）＋定价上架（价格范围由 chart 守）。
+    // 返回 { ip, work, gatePassed?, gateScore?, rolls?, genSource? }：ip 为
+    // 向导结束时的 IP 视图（含 rights 状态），work 为作品视图（含 ip 归属、
+    // listingBlocked 与 rank）。Web 向导与小程序向导共用本口，不各写一份。
+    ipWizardSubmit({ newIp, ipId, rights, channel, title, story, priceCents, sourceRef, designOverride, genSource, master, scenes, backstory, storylineOutline, species, persona, region } = {}) {
+      let targetIpId = ipId || null
+      if (newIp) targetIpId = store.registerIp(newIp).id
+      if (rights && targetIpId) store.declareIpRights(targetIpId, rights)
+      const common = { title, story, priceCents, ipId: targetIpId, backstory, storylineOutline, species, persona, region }
+      const res = channel === 'self'
+        ? store.submitSelfWork({ ...common, master, scenes })
+        : store.submitPlatformWork({ ...common, sourceRef, designOverride, genSource })
+      return { ip: targetIpId ? store.ipView(targetIpId) : null, ...res }
     },
     setWorkPrice(workId, priceCents) {
       return write(db => {

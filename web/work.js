@@ -39,6 +39,121 @@ function appealBlock(work, me) {
   </section>`
 }
 
+// 所属 IP 行（W5 两层档案的连接）：有归属链到 IP 档案页；无归属如实标
+// 未归属，不拿创作者名冒充 IP。归属以 work.ipId 为准，IP 实体走 listIps。
+function ipLine(work) {
+  if (!work.ipId) return `<p class="chart-meta">${esc(t('work_ip_line'))}：${esc(t('work_ip_none'))}</p>`
+  let ip = null
+  try { ip = (store.listIps() || []).find(x => x.id === work.ipId) || null } catch { ip = null }
+  if (!ip) return `<p class="chart-meta">${esc(t('work_ip_line'))}：${esc(t('work_ip_none'))}</p>`
+  return `<p class="chart-meta">${esc(t('work_ip_line'))}：<a href="ip.html?id=${esc(ip.id)}">${esc(ip.name)}</a> · ${esc(t('ip_holder_line', { name: ip.rightsHolder }))}</p>`
+}
+
+// 身世区（W5）：backstory 是 IP 方供稿的结构化字段（出身/年龄/来历/重要
+// 经历），有哪项显哪项；正本为空如实标「身世待 IP 方供稿」，绝不代编。
+function backstoryBlock(work) {
+  const bs = work.backstory
+  if (!bs) {
+    return `<section class="trust-zone">
+      <h2>${esc(t('bs_zone'))}</h2>
+      <p><b>${esc(t('bs_missing'))}</b></p>
+      <p><small>${esc(t('bs_missing_sub'))}</small></p>
+    </section>`
+  }
+  const row = (key, label) => bs[key] ? `<li><b>${esc(label)}</b> · ${esc(bs[key])}</li>` : ''
+  return `<section class="trust-zone">
+    <h2>${esc(t('bs_zone'))}</h2>
+    <ul class="pf-ledger">
+      ${row('origin', t('bs_origin'))}
+      ${row('age', t('bs_age'))}
+      ${row('background', t('bs_background'))}
+      ${row('milestones', t('bs_milestones'))}
+    </ul>
+  </section>`
+}
+
+// 出场记录区（W5）：赛季/名次/称号/出道/领养分成全部由 chart 账本现算
+// （store.appearancesForWork），与账本逐笔对平；无账目如实显示无账目。
+function appearancesBlock(work) {
+  let a = null
+  try { a = store.appearancesForWork(work.id) } catch { return '' }
+  if (!a) return ''
+  const s = a.season
+  return `<section class="trust-zone">
+    <h2>${esc(t('app_zone'))}</h2>
+    ${s ? `<p class="chart-meta">${esc(t('app_season_line', { name: s.name, theme: s.theme || '' }))} · ${esc(t(s.status === 'open' ? 'ip_hist_season_open' : 'ip_hist_season_settled'))}</p>
+    <p class="chart-meta">${s.rank ? esc(t('app_rank_line', { rank: t('rank_n', { n: s.rank }), adopters: t('adopters', { n: a.adopters }), cheers: t('cheers_n', { n: a.cheers }) })) : esc(t('app_rank_none'))}</p>`
+    : `<p class="chart-meta">${esc(t('app_season_none'))}</p>`}
+    ${a.titles.length ? `<p>${join(a.titles, x => `<span class="badge">${esc(x.label)}</span>`)}</p>` : `<p class="chart-meta">${esc(t('app_titles_none'))}</p>`}
+    ${a.debut ? `<p class="chart-meta">${esc(t('app_debut_line', { d: day(a.debut.at), season: a.debut.seasonName || '' }))}${a.debut.productionCandidate ? ' · ' + esc(t('work_prod_candidate')) : ''}${a.debut.collabCandidate ? ' · ' + esc(t('work_collab_candidate')) : ''}</p>` : ''}
+    ${a.money.grossCents ? `<p class="chart-meta">${esc(t('app_money_line', { gross: price(a.money.grossCents), creator: price(a.money.creatorCents), platform: price(a.money.platformCents) }))}</p>` : `<p class="chart-meta">${esc(t('app_money_none'))}</p>`}
+  </section>`
+}
+
+// 故事线区（线 A，W3）：有故事线才出现。待供稿如实标待供稿；连载中按
+// 推进器呈现——今日新集置顶、已解锁集可读可标已读、未解锁集只露标题与
+// 解锁日（要点不露）。故事免费：本区没有任何付费/加速入口。
+function storyBlock(work) {
+  let view = null
+  try { view = store.storyViewForWork(work.id) } catch { return '' }
+  if (!view || !view.hasStoryline) return ''
+  if (view.pendingSupply) {
+    return `<section class="trust-zone story-zone">
+      <h2>${esc(t('story_zone'))}</h2>
+      <p><b>${esc(t('story_pending'))}</b></p>
+      <p><small>${esc(t('story_pending_sub'))}</small></p>
+    </section>`
+  }
+  const p = view.progress
+  const today = view.todayEpisode
+  const epRow = ep => {
+    if (ep.state === 'locked') {
+      return `<li><b>${esc(t('story_ep_n', { n: ep.seq }))} · ${esc(ep.title)}</b> <small>${esc(t('story_locked_until', { d: ep.unlockDate }))}</small></li>`
+    }
+    return `<li><b>${esc(t('story_ep_n', { n: ep.seq }))} · ${esc(ep.title)}</b>${ep.state === 'today' ? ` <span class="badge">${esc(t('story_today_new'))}</span>` : ''}
+      ${ep.sceneName ? `<br><small>${esc(t('story_scene', { s: ep.sceneName }))}</small>` : ''}
+      <br>${esc(ep.points)}
+      <br><small>${ep.read ? esc(t('story_read_done')) : esc(t('story_notyet'))}</small>${ep.read ? '' : ` <button type="button" data-do="story-read" data-value="${ep.seq}">${esc(t('story_read_btn'))}</button>`}</li>`
+  }
+  return `<section class="trust-zone story-zone">
+    <h2>${esc(t('story_zone'))}${view.storyline.title ? ' · ' + esc(view.storyline.title) : ''}</h2>
+    ${view.storyline.synopsis ? `<p>${esc(view.storyline.synopsis)}</p>` : ''}
+    <p class="chart-meta">${esc(t('story_progress', { u: p.unlocked, t: p.total, r: p.read }))}${p.nextUnlockDate ? ' · ' + esc(t('story_next_unlock', { d: p.nextUnlockDate })) : (p.finished ? ' · ' + esc(t('story_finished')) : '')}</p>
+    ${today ? `<p><b>${esc(t('story_today_new'))}：${esc(t('story_ep_n', { n: today.seq }))} · ${esc(today.title)}</b></p>` : ''}
+    <ul class="pf-ledger">${join(view.episodes, epRow)}</ul>
+    <p><small>${esc(t('story_free_note'))}</small></p>
+  </section>`
+}
+
+// 我们的故事区（线 B，W4）：与线 A 分开的一区——线 A 是 IP 的正传、
+// 所有人同进度；线 B 只长在「领养者 × 这只角色」这一对的账本上。
+// 没领养的人（含创作者本人）看不到任何条目，只看到一句如实说明；
+// 条目正文逐字来自自家账本（store.ourStoryForWork 走 ourstory.js）。
+function ourStoryBlock(work, adopted, mine) {
+  let mine2 = null
+  try { mine2 = store.ourStoryForWork(work.id) } catch { return '' }
+  if (!mine2 || !mine2.adopted) {
+    if (mine || work.status === 'draft') return ''
+    return `<section class="trust-zone story-zone our-zone">
+      <h2>${esc(t('our_zone'))}</h2>
+      <p><small>${esc(t('our_note'))}</small></p>
+    </section>`
+  }
+  const entries = mine2.entries || []
+  const row = e => {
+    const fact = !e.text && e.facts
+      ? (e.facts.variantName ? `${esc(e.facts.variantName)}${e.facts.count > 1 ? ' × ' + e.facts.count : ''}`
+        : e.facts.actionName ? `${esc(e.facts.actionName)} × ${e.facts.count}` : '')
+      : ''
+    return `<li><b>${esc(e.date)}</b> · ${esc(e.title)}${e.text ? `<br>${esc(e.text)}` : ''}${fact ? `<br>${fact}` : ''}</li>`
+  }
+  return `<section class="trust-zone story-zone our-zone">
+    <h2>${esc(t('our_zone'))}</h2>
+    <p><small>${esc(t('our_sub'))}</small></p>
+    ${entries.length ? `<ul class="pf-ledger">${join([...entries].reverse(), row)}</ul>` : `<p><small>${esc(t('our_empty'))}</small></p>`}
+  </section>`
+}
+
 function render() {
   const { work } = P.findWork(workId)
   const el = P.$('#pf-work')
@@ -63,6 +178,7 @@ function render() {
     <h1>${esc(work.title)} ${work.status === 'debut' ? `<span class="badge debut">${esc(t('debut_badge'))}</span>` : ''}${work.status === 'draft' ? `<span class="badge">${esc(t('draft_badge'))}</span>` : ''}${inPromo ? `<span class="badge promo">${esc(t('promo_label'))}</span>` : ''}</h1>
     <p class="story">「${esc(work.story)}」</p>
     <p class="chart-meta">${esc(t('creator_by', { name: work.creatorName }))} · ${work.channel === 'platform' ? esc(t('channel_platform')) : esc(t('channel_self'))} · ${esc(t('work_story_by', { d: day(work.createdAt) }))}</p>
+    ${ipLine(work)}
     ${join(work.titles || [], label => `<span class="badge">${esc(P.I.titleText(label))}</span>`)}
     <p class="chart-meta">${esc(rankLine)} · ${esc(t('price_line', { price: price(work.priceCents) }))}</p>
     <p class="chart-meta">${esc(t('work_rank_rule'))}</p>
@@ -70,6 +186,10 @@ function render() {
     ${inPromo ? `<p class="chart-meta">${esc(t('work_promo_note'))}</p>` : ''}
     ${scenes.length ? `<div class="chart-scenes">${join(scenes, s => `<img src="${esc(P.media(s))}" alt="${esc(work.title)}" loading="lazy">`)}</div>` : ''}
     ${work.status === 'draft' ? `<p class="pf-result err">${esc(t('work_draft_note'))}</p>` : ''}
+    ${backstoryBlock(work)}
+    ${storyBlock(work)}
+    ${ourStoryBlock(work, adopted, mine)}
+    ${appearancesBlock(work)}
     ${badgeBlock(work)}
     ${appealBlock(work, me)}
     ${mine ? `<p class="chart-meta">${esc(t('work_own_note'))}</p><p><a class="btn" href="creator.html">${esc(t('work_go_creator'))}</a></p>` : ''}
@@ -103,6 +223,12 @@ P.boot('chart', render, (action, value) => {
   if (action === 'cheer') {
     store.cheerWork(workId)
     P.toast(t('cheer_ok'))
+    render()
+    return true
+  }
+  if (action === 'story-read') {
+    store.markStoryEpisodeRead(workId, Number(value))
+    P.toast(t('story_read_done'))
     render()
     return true
   }
