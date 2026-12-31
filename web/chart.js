@@ -59,6 +59,41 @@ function showcaseCard(item, demoIp) {
     <p><a class="btn" href="${href}">${esc(t('char_archive_link'))} · ${esc(item.title[lang])}</a></p>
   </div>`
 }
+function predictRow(row, predictedIds) {
+  const work = row.work
+  if (!work) return ''
+  const predicted = predictedIds.includes(work.id)
+  return `<section class="chart-work">
+    <div class="chart-row" data-do="open" data-value="${esc(work.id)}" role="link" tabindex="0">
+      <span class="chart-rank${row.rank <= 3 ? ' top' : ''}">${row.rank}</span>
+      <img class="chart-thumb" src="${esc(P.media(work.design?.master || ''))}" alt="${esc(work.title)}">
+      <span class="chart-main"><b>${esc(work.title)} ${debutBadge(work)}</b>
+        <span class="chart-meta">${esc(t('creator_by', { name: work.creatorName }))} · ${price(work.priceCents)}</span></span>
+      <span class="chart-nums"><b>${esc(t('predictors_n', { n: row.predictors }))}</b>${esc(t('adopters', { n: row.adopters }))}</span>
+    </div>
+    <div class="chart-actions">
+      <a class="btn" href="work.html?id=${encodeURIComponent(work.id)}">${esc(t('result_view_work'))}</a>
+      <button type="button" data-do="predict" data-value="${esc(work.id)}"${predicted ? ' disabled' : ''}>${esc(t(predicted ? 'predict_done' : 'predict_btn'))}</button>
+    </div>
+  </section>`
+}
+function guardRow(row) {
+  const work = row.work
+  if (!work) return ''
+  return `<section class="chart-work">
+    <div class="chart-row" data-do="open" data-value="${esc(work.id)}" role="link" tabindex="0">
+      <span class="chart-rank${row.rank <= 3 ? ' top' : ''}">${row.rank}</span>
+      <img class="chart-thumb" src="${esc(P.media(work.design?.master || ''))}" alt="${esc(work.title)}">
+      <span class="chart-main"><b>${esc(work.title)} ${debutBadge(work)}</b>
+        <span class="chart-meta">${esc(t('creator_by', { name: work.creatorName }))} · ${price(work.priceCents)}</span></span>
+      <span class="chart-nums"><b>${esc(t('cheers_n', { n: row.cheers }))}</b>${esc(t('adopters', { n: row.adopters }))}</span>
+    </div>
+    <div class="chart-actions">
+      <a class="btn" href="work.html?id=${encodeURIComponent(work.id)}">${esc(t('result_view_work'))}</a>
+      <button type="button" data-do="cheer" data-value="${esc(work.id)}">${esc(t('cheer_btn'))}</button>
+    </div>
+  </section>`
+}
 function render() {
   const view = store.chartView()
   const { season, works, promos } = view
@@ -86,7 +121,20 @@ function render() {
     <p><small>${esc(t('chart_promo_note'))}</small></p>
     ${join(promos, promoCard)}
   </section>` : ''
-  P.$('#pf-list').innerHTML = `<h2>${esc(t('chart_natural'))}</h2>` + (works.length
+  // 双轨票榜（W9）：预测型新星榜是主榜（页面第一位），守护型日票榜并行；
+  // 两榜只量眼光与守护，不决定名次——下面 pf-list 的赛季领养名次才是
+  // 出道与称号的结算口径，三者分工写在各区注脚里，不许读成三套名次。
+  const predictedIds = view.myPredictedWorkIds || []
+  P.$('#pf-predict').innerHTML = `<h2>${esc(t('predict_zone'))}</h2><p><small>${esc(t('predict_note'))}</small></p>` +
+    ((view.predictions || []).length
+      ? join(view.predictions, r => predictRow(r, predictedIds))
+      : `<p class="empty">${esc(t('chart_empty'))}</p>`) +
+    ((view.prophets || []).length ? `<h3>${esc(t('prophet_zone'))}</h3><ul class="pf-ledger">${join(view.prophets.slice(0, 10), p => `<li>${esc(t('rank_n', { n: p.rank }))} · ${esc(p.userId)} · ${esc(t('prophet_line', { score: p.eyeScore, picks: p.picks }))}</li>`)}</ul>` : '')
+  P.$('#pf-guard').innerHTML = `<h2>${esc(t('guard_zone'))}</h2><p><small>${esc(t('guard_note'))}</small></p>` +
+    ((view.guardians || []).length
+      ? join(view.guardians, guardRow)
+      : `<p class="empty">${esc(t('chart_empty'))}</p>`)
+  P.$('#pf-list').innerHTML = `<h2>${esc(t('chart_adopt_rank'))}</h2>` + (works.length
     ? join(works, w => workRow(w, adoptedIds.includes(w.id)))
     : `<p class="empty">${esc(t('chart_empty'))}</p>`)
   // 榜单公信区：计数口径＋异常剔除战报，数字全部来自 store.chartView().trust
@@ -104,6 +152,9 @@ function render() {
     </div>
     <p><small>${esc(t('trust_appeals_line', { total: trust.appealsTotal, open: trust.appealsOpen }))}</small></p>
     ${trust.recentAnomalies.length ? `<h3>${esc(t('trust_recent'))}</h3><ul class="pf-ledger">${join(trust.recentAnomalies, a => `<li>${esc(day(a.at))} · ${esc(kindLabel(a.kind))}</li>`)}</ul>` : `<p><small>${esc(t('trust_none'))}</small></p>`}
+    ${view.audit ? `<h3>${esc(t('audit_zone'))}</h3>` + (trust.flaggedWorks && trust.flaggedWorks.length
+      ? `<p><small>${esc(t('audit_flagged', { works: trust.flaggedWorks.map(id => { const w = works.find(x => x.id === id); return w ? w.title : id }).join('、') }))}</small></p>`
+      : `<p><small>${esc(t('audit_clean'))}</small></p>`) : ''}
   </section>`
   }
 }
@@ -112,6 +163,12 @@ P.boot('chart', render, (action, value) => {
   if (action === 'cheer') {
     store.cheerWork(value)
     P.toast(t('cheer_ok'))
+    render()
+    return true
+  }
+  if (action === 'predict') {
+    store.predictWork(value)
+    P.toast(t('predict_ok'))
     render()
     return true
   }

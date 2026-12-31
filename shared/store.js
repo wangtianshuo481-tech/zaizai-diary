@@ -657,6 +657,8 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
     const row = ranked.find(r => r.workId === work.id)
     const ip = ipPlat.ipForWork(db.chart, work)
     return { ...clone(work), adopters: stats.adopters, cheers: stats.cheers, rank: row ? row.rank : null,
+      predictors: chartPlat.predictorCount(db.chart, work.id),
+      shareTier: chartPlat.shareTierForPrice(work.priceCents),
       ip: ip.unattributed ? { id: null, name: ipPlat.UNATTRIBUTED.name, unattributed: true } : { id: ip.id, name: ip.name, rightsHolder: ip.rightsHolder, rightsStatus: ip.rights.status } }
   }
 
@@ -2137,9 +2139,52 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
       })
       const promos = chartPlat.activePromos(c).map(p => ({ ...p, work: clone(chartPlat.getWork(c, p.workId)) }))
       const me = db.accounts.find(a => a.user.id === db.current)
+      // 双轨票榜（W9 对标合成修正）：预测型新星榜是主榜、守护型日票榜
+      // 并行；两者都是票榜，不决定名次与出道——赛季名次仍只在 works
+      // （rankWorks 领养口径）里。伯乐榜与票源审计同面返回，公开可查。
+      const boardRows = rows => rows.map(r => ({ ...r, work: clone(chartPlat.getWork(c, r.workId)) }))
       return { season: clone(season), works, promos,
+        predictions: boardRows(chartPlat.predictionBoard(c, season.id)),
+        guardians: boardRows(chartPlat.guardianBoard(c, season.id)),
+        prophets: chartPlat.prophetBoard(c, season.id),
+        audit: chartPlat.voteAudit(c, season.id),
         trust: chartPlat.trustReport(c),
-        myAdoptedWorkIds: me ? (me.adoptedWorks || []).map(x => x.workId) : [] }
+        myAdoptedWorkIds: me ? (me.adoptedWorks || []).map(x => x.workId) : [],
+        myPredictedWorkIds: me ? (c.predictions || []).filter(p => p.userId === me.user.id).map(p => p.workId) : [] }
+    },
+    // 预言（预测票）：免费、每人每日全场 ≤1、同一作品只能押一次；
+    // 拦截补记口径与 cheerWork 同（chart 层记账被 write 回滚后在此补记）。
+    predictWork(workId) {
+      try {
+        return write(db => {
+          const account = active(db)
+          chartPlat.predict(db.chart, { workId, userId: account.user.id, date: localDate() })
+          return chartWorkView(db, chartPlat.getWork(db.chart, workId))
+        })
+      } catch (e) {
+        if (e && e.anomalyKind) {
+          try {
+            write(db => {
+              const account = active(db)
+              // 必须 return 落账行：write() 会 clone(change 结果)，回调返回
+              // undefined 会让 clone 抛错、整笔补记在落盘前死掉（W9 实测抓出，
+              // 此前 cheer 补记同病同修）。
+              return chartPlat.logAnomaly(db.chart, { kind: e.anomalyKind, workId, userId: account.user.id, at: now() })
+            })
+          } catch { /* 补记失败不掩盖原始错误 */ }
+        }
+        throw e
+      }
+    },
+    // 发现货架（W9）：新作窗＋四维货架，行里带作品视图供页面直接渲染。
+    shelfView() {
+      const db = read()
+      const c = db.chart
+      const view = chartPlat.shelfView(c, {})
+      const enrich = row => ({ ...row, work: chartWorkView(db, chartPlat.getWork(c, row.workId)) })
+      return { ...view,
+        newWorks: view.newWorks.map(enrich),
+        shelves: view.shelves.map(s => ({ ...s, groups: s.groups.map(g => ({ ...g, works: g.works.map(enrich) })) })) }
     },
     // —— IP 实体（IP 平台 W1）：注册 IP、权利声明/确认、作品挂靠。
     // 权利硬门在 chart.createWork 与 ipPlat.assertIpListable 双处守：
@@ -2450,7 +2495,7 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
       const combined = ourStoryPlat.combinedView({ storyline, date, timeline: mine.entries })
       return { workId, date, adopted: mine.adopted, lineA: viewA, lineB: mine.entries, combined }
     },
-    submitPlatformWork({ title, story, sourceRef, priceCents, designOverride, genSource, ipId, backstory, storylineOutline, species, persona, region } = {}) {
+    submitPlatformWork({ title, story, sourceRef, priceCents, designOverride, genSource, ipId, backstory, storylineOutline, species, persona, region, genres } = {}) {
       if (!sourceRef) throw new Error('先上传你的创作，它才能变成宠物')
       // designOverride：远程 provider（如 pollinations）已在页面侧生成并预载
       // 成功的主图设计，仍过同一审美门（代理门）判分，不过门回草稿；来源经
@@ -2468,16 +2513,16 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
         const work = chartPlat.createWork(db.chart, {
           creatorId: account.user.id, creatorName: account.user.nickname,
           title, story, channel: 'platform', sourceRef,
-          design: gen.design, genTaskId: gen.genTaskId, gateScore: gen.gateScore, priceCents, ipId, backstory, storylineOutline, species, persona, region })
+          design: gen.design, genTaskId: gen.genTaskId, gateScore: gen.gateScore, priceCents, ipId, backstory, storylineOutline, species, persona, region, genres })
         return { work: chartWorkView(db, work), gatePassed: gen.gatePassed, gateScore: gen.gateScore, rolls: gen.rolls, genSource: gen.genSource }
       })
     },
-    submitSelfWork({ title, story, master, scenes, priceCents, ipId, backstory, storylineOutline, species, persona, region } = {}) {
+    submitSelfWork({ title, story, master, scenes, priceCents, ipId, backstory, storylineOutline, species, persona, region, genres } = {}) {
       return write(db => {
         const account = active(db)
         const work = chartPlat.createWork(db.chart, {
           creatorId: account.user.id, creatorName: account.user.nickname,
-          title, story, channel: 'self', design: { master, scenes }, priceCents, ipId, backstory, storylineOutline, species, persona, region })
+          title, story, channel: 'self', design: { master, scenes }, priceCents, ipId, backstory, storylineOutline, species, persona, region, genres })
         return { work: chartWorkView(db, work) }
       })
     },
@@ -2490,11 +2535,11 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
     // 返回 { ip, work, gatePassed?, gateScore?, rolls?, genSource? }：ip 为
     // 向导结束时的 IP 视图（含 rights 状态），work 为作品视图（含 ip 归属、
     // listingBlocked 与 rank）。Web 向导与小程序向导共用本口，不各写一份。
-    ipWizardSubmit({ newIp, ipId, rights, channel, title, story, priceCents, sourceRef, designOverride, genSource, master, scenes, backstory, storylineOutline, species, persona, region } = {}) {
+    ipWizardSubmit({ newIp, ipId, rights, channel, title, story, priceCents, sourceRef, designOverride, genSource, master, scenes, backstory, storylineOutline, species, persona, region, genres } = {}) {
       let targetIpId = ipId || null
       if (newIp) targetIpId = store.registerIp(newIp).id
       if (rights && targetIpId) store.declareIpRights(targetIpId, rights)
-      const common = { title, story, priceCents, ipId: targetIpId, backstory, storylineOutline, species, persona, region }
+      const common = { title, story, priceCents, ipId: targetIpId, backstory, storylineOutline, species, persona, region, genres }
       const res = channel === 'self'
         ? store.submitSelfWork({ ...common, master, scenes })
         : store.submitPlatformWork({ ...common, sourceRef, designOverride, genSource })
@@ -2548,7 +2593,10 @@ function createStore(adapter = createMemoryAdapter(), onEvent) {
           try {
             write(db => {
               const account = active(db)
-              chartPlat.logAnomaly(db.chart, { kind: e.anomalyKind, workId, userId: account.user.id, at: now() })
+              // 必须 return 落账行：write() 会 clone(change 结果)，回调返回
+              // undefined 会让 clone 抛错、整笔补记在落盘前死掉（W9 实测抓出，
+              // 此前 cheer 补记同病同修）。
+              return chartPlat.logAnomaly(db.chart, { kind: e.anomalyKind, workId, userId: account.user.id, at: now() })
             })
           } catch { /* 补记失败不掩盖原始错误 */ }
         }

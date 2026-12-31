@@ -43,6 +43,7 @@ function workCard(work, badges) {
         <label>${esc(t('c_price_edit'))}<input type="text" id="price-${esc(work.id)}" value="${work.priceCents ? (work.priceCents / 100) : ''}" placeholder="0–99" inputmode="decimal"></label>
         <button type="button" data-do="price" data-value="${esc(work.id)}">${esc(t('c_price_btn'))}</button>
       </div>
+      ${work.shareTier ? `<p class="hint">${esc(t('share_tier_line', { tier: work.shareTier.label, rate: Math.round(work.shareTier.rate * 100) }))}</p>` : ''}
       <div class="pf-inline">
         <label>${esc(t('c_promo_days'))}<input type="text" id="days-${esc(work.id)}" value="3" inputmode="numeric"></label>
         <button type="button" data-do="promo" data-value="${esc(work.id)}">${esc(t('c_promo_btn'))}</button>
@@ -159,6 +160,7 @@ function wbWorkBlock(cur, work) {
         <button type="button" data-do="wb-price" data-value="${esc(work.id)}" ${cur.listable ? '' : 'disabled'}>${esc(t('c_price_btn'))}</button>
         <button type="button" data-do="wb-detach" data-value="${esc(work.id)}">${esc(t('wb_detach_btn'))}</button>
       </div>
+      ${work.shareTier ? `<p class="hint">${esc(t('share_tier_line', { tier: work.shareTier.label, rate: Math.round(work.shareTier.rate * 100) }))}</p>` : ''}
       ${cur.listable ? '' : `<p class="hint">${esc(t('wb_locked_action'))}</p>`}
     </div>
     <div class="pf-form">

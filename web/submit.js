@@ -19,6 +19,7 @@ const state = {
   platform: { title: '', story: '', sourceRef: '', provider: 'demo' },
   self: { title: '', story: '', master: '', scenes: '' },
   story: { origin: '', age: '', background: '', milestones: '', outline: '', species: '', persona: '', region: '' },
+  genres: [],
   price: '',
   result: null // { ok, html }
 }
@@ -37,6 +38,8 @@ function readForm() {
   state.ip.declarant = val('ip-declarant'); state.ip.scope = val('ip-scope'); state.ip.ref = val('ip-ref')
   const ag = P.$('#ip-agree'); if (ag) state.ip.agree = !!ag.checked
   for (const k of Object.keys(state.story)) state.story[k] = val('st-' + k)
+  const boxes = typeof document.querySelectorAll === 'function' ? document.querySelectorAll('input[data-genre]') : []
+  if (boxes.length) state.genres = [...boxes].filter(b => b.checked).map(b => b.value)
 }
 function field(label, id, value, ph, extra) {
   return `<label>${esc(label)}<input type="text" id="${id}" value="${esc(value)}" placeholder="${esc(ph)}" ${extra || ''}></label>`
@@ -111,6 +114,9 @@ function render() {
       ${field(t('wiz_persona'), 'st-persona', state.story.persona, t('wiz_persona_ph'))}
       ${field(t('wiz_region'), 'st-region', state.story.region, t('wiz_region_ph'))}
       <p class="hint">${esc(t('wiz_tags_note'))}</p>
+      <fieldset><legend>${esc(t('wiz_genres'))}</legend>
+      ${((globalThis.DailyAvatar && globalThis.DailyAvatar.chart && globalThis.DailyAvatar.chart.STORY_GENRES) || []).map(g => `<label class="chk"><input type="checkbox" data-genre value="${esc(g)}"${state.genres.includes(g) ? ' checked' : ''}> ${esc(g)}</label>`).join('')}
+      <p class="hint">${esc(t('wiz_genres_note'))}</p></fieldset>
     </div>
 
     <h2>${esc(t('wiz_step4'))}</h2>
@@ -131,7 +137,8 @@ function storyPayload() {
   return {
     backstory: Object.keys(bs).length ? bs : undefined,
     storylineOutline: s.outline || undefined,
-    species: s.species || undefined, persona: s.persona || undefined, region: s.region || undefined
+    species: s.species || undefined, persona: s.persona || undefined, region: s.region || undefined,
+    genres: state.genres.length ? [...state.genres] : undefined
   }
 }
 function rightsPayload() {

@@ -34,6 +34,7 @@ const ZaizaiPlatform = (() => {
       `<nav class="pf-nav" aria-label="platform">` +
       `<a class="btn${active === 'chart' ? ' active' : ''}" href="chart.html">${esc(t('nav_chart'))}</a>` +
       `<a class="btn${active === 'matrix' ? ' active' : ''}" href="matrix.html">${esc(t('nav_matrix'))}</a>` +
+      `<a class="btn${active === 'shelf' ? ' active' : ''}" href="shelf.html">${esc(t('nav_shelf'))}</a>` +
       `<a class="btn${active === 'submit' ? ' active' : ''}" href="submit.html">${esc(t('nav_submit'))}</a>` +
       `<a class="btn${active === 'creator' ? ' active' : ''}" href="creator.html">${esc(t('nav_creator'))}</a>` +
       `<a class="btn" href="index.html">${esc(t('nav_home'))}</a></nav>` +
